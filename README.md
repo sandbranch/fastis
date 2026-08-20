@@ -17,6 +17,8 @@
 
 ## 🦺 Installation
 
+(did migration from github work?)
+
 You can download and install Jorts from various sources:
 
 [![Get it on AppCenter](https://appcenter.elementary.io/badge.svg?new)](https://appcenter.elementary.io/io.github.elly_code.jorts) 
