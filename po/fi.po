@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-19 19:00+0300\n"
+"POT-Creation-Date: 2026-08-22 12:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Akseli Lahtinen <akselmo@akselmo.dev>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,7 +15,7 @@ msgstr ""
 msgid "Jorts"
 msgstr "Jorts"
 
-#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:49
+#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
 msgid "Sticky notes"
 msgstr "Tarralaput"
 
@@ -28,7 +28,7 @@ msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr "teksti;raakateksti;muistio;muistiinpanot;tarralaput;laput;post-it"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
-#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:35
+#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
 msgstr "Uusi tarralappu"
 
@@ -40,8 +40,9 @@ msgstr "Asetukset"
 msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
-msgstr "Ei farkut taikka shortsit, mutta Jortsit! "
-"Pieni tarralappu applikaatio informaation näyttämiseen."
+msgstr ""
+"Ei farkut taikka shortsit, mutta Jortsit! Pieni tarralappu applikaatio "
+"informaation näyttämiseen."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
@@ -67,226 +68,159 @@ msgstr "Yksityinen: Kokeile suttumoodia!"
 msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
-msgstr "Voit asentaa applikaation myös Windowsille, sillä emme vaadi admin-oikeuksia."
+msgstr ""
+"Voit asentaa applikaation myös Windowsille, sillä emme vaadi admin-oikeuksia."
 "Joten voit käyttää tätä vaikka töissä!"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr "Tämä applikaatio on tehty rakkaudella ja ilman LLM työkaluja."
 
-#: data/jorts.metainfo.xml.in.in:33
+#: data/jorts.metainfo.xml.in.in:34
 msgid "Lainsce + Stella and Charlie"
 msgstr "Lainsce + Stella ja Charlie"
 
-#: data/jorts.metainfo.xml.in.in:50
+#: data/jorts.metainfo.xml.in.in:51
 msgid "Sticky note"
 msgstr "Tarralappu"
 
-#: data/jorts.metainfo.xml.in.in:51
+#: data/jorts.metainfo.xml.in.in:52
 msgid "Stickies"
 msgstr "Tarrat"
 
-#: data/jorts.metainfo.xml.in.in:52
+#: data/jorts.metainfo.xml.in.in:53
 msgid "Colourful"
 msgstr "Värikäs"
 
-#: data/jorts.metainfo.xml.in.in:53
+#: data/jorts.metainfo.xml.in.in:54
 msgid "Notes"
 msgstr "Muistiinpanot"
 
-#: data/jorts.metainfo.xml.in.in:54
+#: data/jorts.metainfo.xml.in.in:55
 msgid "Cute"
 msgstr "Söpö"
 
-#: data/jorts.metainfo.xml.in.in:55
+#: data/jorts.metainfo.xml.in.in:56
 msgid "Desktop"
 msgstr "Työpöytä"
 
-#: data/jorts.metainfo.xml.in.in:56
+#: data/jorts.metainfo.xml.in.in:57
 msgid "Reminder"
 msgstr "Muistutus"
 
-#: data/jorts.metainfo.xml.in.in:57
+#: data/jorts.metainfo.xml.in.in:58
 msgid "Utility"
 msgstr "Apuohjelma"
 
-#: data/jorts.metainfo.xml.in.in:58
+#: data/jorts.metainfo.xml.in.in:59
 msgid "Pantheon"
 msgstr "Pantheon"
 
-#: data/jorts.metainfo.xml.in.in:59
+#: data/jorts.metainfo.xml.in.in:60
 msgid "elementary OS"
 msgstr "elementary OS"
 
-#: data/jorts.metainfo.xml.in.in:74
+#: data/jorts.metainfo.xml.in.in:75
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Tarralappu jossa on \"Mustikka\" teema"
 
-#: data/jorts.metainfo.xml.in.in:78
+#: data/jorts.metainfo.xml.in.in:79
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
 msgstr "Striimaatko? Vai kurkkiiko joku olkasi yli? Kokeile Suttu Moodia!"
 
-#: data/jorts.metainfo.xml.in.in:82
+#: data/jorts.metainfo.xml.in.in:83
 msgid "Look! Ascii art in a sticky note!"
 msgstr "ASCII taidetta tarralapussa!"
 
-#: data/jorts.metainfo.xml.in.in:86
+#: data/jorts.metainfo.xml.in.in:87
 msgid "The preferences dialog in light mode"
 msgstr "Asetusdialogi päivätilassa"
 
-#: data/jorts.metainfo.xml.in.in:90
+#: data/jorts.metainfo.xml.in.in:91
 msgid "The preferences dialog in dark mode"
 msgstr "Asetusdialogi yötilassa"
 
-#: data/jorts.metainfo.xml.in.in:98
-msgid "A lot of tiny goodies"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:100
-msgid "Alas, back to default icon, but pride is forever"
+#: data/jorts.metainfo.xml.in.in:99
+msgid "Jorts Of Rebirth and Life"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:101
-msgid "Added experimental automated windows installers"
+msgid "Updated runtime. Now using the latest of gnomes"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:102
-msgid "Small style fixes by @Geopjr!"
+msgid "Under the hood migration to Codeberg"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:103 data/jorts.metainfo.xml.in.in:120
-msgid "Updated Spanish translation thanks to Eli!"
+#: data/jorts.metainfo.xml.in.in:108
+msgid "A lot of tiny goodies"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:104
-msgid "Updated Italian translation thanks to Seth!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:105
-msgid "Updated French and German translations"
+#: data/jorts.metainfo.xml.in.in:110
+msgid "Alas, back to default icon, but pride is forever"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:111
-msgid "The Unyielding Jorts"
+msgid "Added experimental automated windows installers"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:113
-msgid "Lovely Pride variant thanks to @wpkelso!"
+#: data/jorts.metainfo.xml.in.in:112
+msgid "Small style fixes by @Geopjr!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:113 data/jorts.metainfo.xml.in.in:130
+msgid "Updated Spanish translation thanks to Eli!"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:114
-msgid "Added indent for lists with help from @MysterieCatDev!"
+msgid "Updated Italian translation thanks to Seth!"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:115
+msgid "Updated French and German translations"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:121
+msgid "The Unyielding Jorts"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:123
+msgid "Lovely Pride variant thanks to @wpkelso!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:124
+msgid "Added indent for lists with help from @MysterieCatDev!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:125
 msgid "Added feature to restore last deleted note"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:116
+#: data/jorts.metainfo.xml.in.in:126
 msgid "Refreshed preference dialog appearance"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:117
+#: data/jorts.metainfo.xml.in.in:127
 msgid ""
 "Issue with appcenter and flathub build differences fixed thanks to "
 "@ryonakano!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:118
+#: data/jorts.metainfo.xml.in.in:128
 msgid "Added Danish translation thanks to @pracedru!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:119
+#: data/jorts.metainfo.xml.in.in:129
 msgid "Added Croatian translation thanks to @milotype!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:126
-msgid "Minor touchups"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:131
-msgid "Jorts of Spring"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:133
-msgid "New color: Latte!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:134
-msgid "Added Preferences and Quit to the note right-click"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:135
-msgid "A lot of under-the-hood spring cleaning"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:141
-msgid "Organization change"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:143
-msgid "From ellie-commons to elly-code"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:145 data/jorts.metainfo.xml.in.in:167
-msgid "Guests stars: 😎"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:147
-msgid "Updated sv-SE translation thanks to @yeager!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:148
-msgid "Added vietnamese translation thanks to @hthienloc!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:157
-msgid "4.0.0 Jorts of Hyperspace! 🚀"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:159
-msgid "Version 4 to align with Gtk version"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:160
-msgid "Added button to toggle lists, and ability to customize them"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:161
-msgid "Ctrl+Scroll to zoom-in, zoom-out"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:162
-msgid "More zoom options"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:163
-msgid "Keyboard shortcuts work from popover now"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:164
-msgid "A couple visual bugfixes as well!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:165
-msgid "Various under the hood performance improvements"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:169
-msgid "Updated JA translation thanks to @ryonakano!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:170
-msgid "You, the user, for liking this lil app!"
-msgstr ""
-
-#: src/Application.vala:251
+#: src/Application.vala:231
 msgid "Create a new note"
 msgstr "Luo uusi muistiinpano"
 
-#: src/Application.vala:252
+#: src/Application.vala:232
 msgid "Show preferences"
 msgstr "Näytä asetukset"
 
@@ -657,19 +591,19 @@ msgstr "Sulje"
 msgid "Close preferences"
 msgstr "Sulje asetukset"
 
-#: src/Widgets/ActionBar.vala:48
+#: src/Widgets/ActionBar.vala:49
 msgid "Delete sticky note"
 msgstr "Poista tarralappu"
 
-#: src/Widgets/ActionBar.vala:62
+#: src/Widgets/ActionBar.vala:63
 msgid "Toggle list"
 msgstr "Lista päälle/pois"
 
-#: src/Widgets/ActionBar.vala:76
+#: src/Widgets/ActionBar.vala:77
 msgid "Insert emoji"
 msgstr "Lisää emoji"
 
-#: src/Widgets/ActionBar.vala:90
+#: src/Widgets/ActionBar.vala:91
 msgid "Preferences for this sticky note"
 msgstr "Tämän tarralapun asetukset"
 
@@ -677,6 +611,14 @@ msgstr "Tämän tarralapun asetukset"
 #: src/Widgets/EditableLabel.vala:40
 msgid "Click to edit the title"
 msgstr "Napsauta muokataksesi otsikkoa"
+
+#: src/Widgets/HyperTextView.vala:238
+msgid "Follow Link"
+msgstr ""
+
+#: src/Widgets/HyperTextView.vala:239
+msgid "Control + Click"
+msgstr ""
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
 msgid "Default"
@@ -728,12 +670,12 @@ msgstr "<b>Jortsisi asetukset</b>"
 #. TRANSLATORS: "%s" is replaced by a specific sticky note title
 #. Ex: "To remember - Jorts"
 #. The text is shown in overviews of all open windows, accompanying the window
-#: src/Windows/StickyNoteWindow.vala:152 src/Windows/StickyNoteWindow.vala:192
+#: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
 #, c-format
 msgid "%s - Jorts (Development)"
 msgstr "%s - Jorts (Kehitys)"
 
-#: src/Windows/StickyNoteWindow.vala:154 src/Windows/StickyNoteWindow.vala:194
+#: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
 #, c-format
 msgid "%s - Jorts"
 msgstr "%s - Jorts"

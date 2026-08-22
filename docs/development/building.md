@@ -80,14 +80,14 @@ ninja extra-pot ; ninja extra-update-po
 
 Note that Jorts assume it is in a sandbox by default
 
-To install, use `ninja install`, then execute with `io.github.elly_code.jorts`
+To install, use `ninja install`, then execute with `page.codeberg.elly_code.jorts`
 
 ```bash
 ninja install
 ```
 
 ```bash
-io.github.elly_code.jorts
+page.codeberg.elly_code.jorts
 ```
 
 you can also just run the binary in builddir if you do not wish to install

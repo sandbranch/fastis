@@ -1,14 +1,14 @@
-id: io.github.elly_code.jorts
+id: page.codeberg.elly_code.jorts
 runtime: io.elementary.Platform
 runtime-version: '8.2'
 sdk: io.elementary.Sdk
-command: io.github.elly_code.jorts
+command: page.codeberg.elly_code.jorts
 
 finish-args:
-  - '--socket=wayland'
-  - '--socket=fallback-x11'
-  - '--share=ipc'
-  - '--device=dri'
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
 
 cleanup:
   - /include
@@ -23,6 +23,7 @@ modules:
     config-opts:
       - --buildtype=release
       - -Dicon_variant=default
+      - -Dlatte=false
     sources:
       - type: dir
         path: .

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-18 22:22+0200\n"
+"POT-Creation-Date: 2026-08-22 12:29+0200\n"
 "PO-Revision-Date: 2026-05-11 18:46+0200\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: \n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Jorts"
 msgstr "Jorts"
 
-#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:49
+#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
 msgid "Sticky notes"
 msgstr "Ljepljive bilješke"
 
@@ -34,7 +34,7 @@ msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr "tekst;običan;neformatiran tekst;notepad;bilješke;fiksirano;post-it;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
-#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:35
+#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
 msgstr "Nova ljepljiva bilješka"
 
@@ -81,55 +81,55 @@ msgstr ""
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:33
+#: data/jorts.metainfo.xml.in.in:34
 msgid "Lainsce + Stella and Charlie"
 msgstr "Lainsce + Stella i Charlie"
 
-#: data/jorts.metainfo.xml.in.in:50
+#: data/jorts.metainfo.xml.in.in:51
 msgid "Sticky note"
 msgstr "Ljepljiva bilješka"
 
-#: data/jorts.metainfo.xml.in.in:51
+#: data/jorts.metainfo.xml.in.in:52
 msgid "Stickies"
 msgstr "Naljepnice"
 
-#: data/jorts.metainfo.xml.in.in:52
+#: data/jorts.metainfo.xml.in.in:53
 msgid "Colourful"
 msgstr "Šareno"
 
-#: data/jorts.metainfo.xml.in.in:53
+#: data/jorts.metainfo.xml.in.in:54
 msgid "Notes"
 msgstr "Bilješke"
 
-#: data/jorts.metainfo.xml.in.in:54
+#: data/jorts.metainfo.xml.in.in:55
 msgid "Cute"
 msgstr "Slatko"
 
-#: data/jorts.metainfo.xml.in.in:55
+#: data/jorts.metainfo.xml.in.in:56
 msgid "Desktop"
 msgstr "Radna površina"
 
-#: data/jorts.metainfo.xml.in.in:56
+#: data/jorts.metainfo.xml.in.in:57
 msgid "Reminder"
 msgstr "Podsjetnik"
 
-#: data/jorts.metainfo.xml.in.in:57
+#: data/jorts.metainfo.xml.in.in:58
 msgid "Utility"
 msgstr "Uslužni program"
 
-#: data/jorts.metainfo.xml.in.in:58
+#: data/jorts.metainfo.xml.in.in:59
 msgid "Pantheon"
 msgstr "Pantheon"
 
-#: data/jorts.metainfo.xml.in.in:59
+#: data/jorts.metainfo.xml.in.in:60
 msgid "elementary OS"
 msgstr "elementary OS"
 
-#: data/jorts.metainfo.xml.in.in:74
+#: data/jorts.metainfo.xml.in.in:75
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Ljepljiva bilješka s temom „Borovnica”"
 
-#: data/jorts.metainfo.xml.in.in:78
+#: data/jorts.metainfo.xml.in.in:79
 #, fuzzy
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
@@ -137,185 +137,100 @@ msgid ""
 msgstr ""
 "Streaming? Brineš se da netko gleda iza tvojih leđa? Isprobaj scribbly modus!"
 
-#: data/jorts.metainfo.xml.in.in:82
+#: data/jorts.metainfo.xml.in.in:83
 msgid "Look! Ascii art in a sticky note!"
 msgstr "Pogledaj! ASCII slika na ljepljivoj bilješci!"
 
-#: data/jorts.metainfo.xml.in.in:86
+#: data/jorts.metainfo.xml.in.in:87
 msgid "The preferences dialog in light mode"
 msgstr "Dijalog s postavkama u svijetlom modusu"
 
-#: data/jorts.metainfo.xml.in.in:90
+#: data/jorts.metainfo.xml.in.in:91
 msgid "The preferences dialog in dark mode"
 msgstr "Dijalog s postavkama u tamnom modusu"
 
-#: data/jorts.metainfo.xml.in.in:98
-msgid "A lot of tiny goodies"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:100
-msgid "Alas, back to default icon, but pride is forever"
+#: data/jorts.metainfo.xml.in.in:99
+msgid "Jorts Of Rebirth and Life"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:101
-msgid "Added experimental automated windows installers"
+msgid "Updated runtime. Now using the latest of gnomes"
 msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:102
+msgid "Under the hood migration to Codeberg"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:108
+msgid "A lot of tiny goodies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:110
+msgid "Alas, back to default icon, but pride is forever"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:111
+msgid "Added experimental automated windows installers"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:112
 msgid "Small style fixes by @Geopjr!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:103 data/jorts.metainfo.xml.in.in:120
+#: data/jorts.metainfo.xml.in.in:113 data/jorts.metainfo.xml.in.in:130
 msgid "Updated Spanish translation thanks to Eli!"
 msgstr "Ažurirani španjolski prijevod zahvaljujući Eli!"
 
-#: data/jorts.metainfo.xml.in.in:104
+#: data/jorts.metainfo.xml.in.in:114
 #, fuzzy
 msgid "Updated Italian translation thanks to Seth!"
 msgstr "Ažurirani španjolski prijevod zahvaljujući Eli!"
 
-#: data/jorts.metainfo.xml.in.in:105
+#: data/jorts.metainfo.xml.in.in:115
 msgid "Updated French and German translations"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:111
+#: data/jorts.metainfo.xml.in.in:121
 msgid "The Unyielding Jorts"
 msgstr "Nepokolebljivi jorts"
 
-#: data/jorts.metainfo.xml.in.in:113
+#: data/jorts.metainfo.xml.in.in:123
 msgid "Lovely Pride variant thanks to @wpkelso!"
 msgstr "Lijepa varijanta Pride zahvaljujući @wpkelso!"
 
-#: data/jorts.metainfo.xml.in.in:114
+#: data/jorts.metainfo.xml.in.in:124
 #, fuzzy
 msgid "Added indent for lists with help from @MysterieCatDev!"
 msgstr "Dodani su tabelirani popisi zahvaljujući @MysterieCatDev!"
 
-#: data/jorts.metainfo.xml.in.in:115
+#: data/jorts.metainfo.xml.in.in:125
 msgid "Added feature to restore last deleted note"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:116
+#: data/jorts.metainfo.xml.in.in:126
 #, fuzzy
 msgid "Refreshed preference dialog appearance"
 msgstr "Dijalog s postavkama u tamnom modusu"
 
-#: data/jorts.metainfo.xml.in.in:117
+#: data/jorts.metainfo.xml.in.in:127
 msgid ""
 "Issue with appcenter and flathub build differences fixed thanks to "
 "@ryonakano!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:118
+#: data/jorts.metainfo.xml.in.in:128
 msgid "Added Danish translation thanks to @pracedru!"
 msgstr "Dodan danski prijevod zahvaljujući @pracedru!"
 
-#: data/jorts.metainfo.xml.in.in:119
+#: data/jorts.metainfo.xml.in.in:129
 msgid "Added Croatian translation thanks to @milotype!"
 msgstr "Dodan je hrvatski prijevod, hvala @milotype!"
 
-#: data/jorts.metainfo.xml.in.in:126
-msgid "Minor touchups"
-msgstr "Manji popravci"
-
-#: data/jorts.metainfo.xml.in.in:131
-msgid "Jorts of Spring"
-msgstr "Jorts proljeća"
-
-#: data/jorts.metainfo.xml.in.in:133
-msgid "New color: Latte!"
-msgstr "Nova boja: Latte!"
-
-#: data/jorts.metainfo.xml.in.in:134
-#, fuzzy
-msgid "Added Preferences and Quit to the note right-click"
-msgstr "Dodao sam postavke i izađi u bilješku desnim klikom"
-
-#: data/jorts.metainfo.xml.in.in:135
-#, fuzzy
-msgid "A lot of under-the-hood spring cleaning"
-msgstr "Puno proljetnog čišćenja ispod haube"
-
-#: data/jorts.metainfo.xml.in.in:141
-#, fuzzy
-msgid "Organization change"
-msgstr "Promjena organizacije"
-
-#: data/jorts.metainfo.xml.in.in:143
-#, fuzzy
-msgid "From ellie-commons to elly-code"
-msgstr "Od ellie-commons do elly-code"
-
-#: data/jorts.metainfo.xml.in.in:145 data/jorts.metainfo.xml.in.in:167
-#, fuzzy
-msgid "Guests stars: 😎"
-msgstr "😎 Gostujuće zvijezde:"
-
-#: data/jorts.metainfo.xml.in.in:147
-#, fuzzy
-msgid "Updated sv-SE translation thanks to @yeager!"
-msgstr "Ažurirani sv-SE prijevod zahvaljujući @yeager!"
-
-#: data/jorts.metainfo.xml.in.in:148
-#, fuzzy
-msgid "Added vietnamese translation thanks to @hthienloc!"
-msgstr "Dodan vijetnamski prijevod zahvaljujući @hthienloc!"
-
-#: data/jorts.metainfo.xml.in.in:157
-#, fuzzy
-msgid "4.0.0 Jorts of Hyperspace! 🚀"
-msgstr "🚀 4.0.0 Jorti hipersvemira!"
-
-#: data/jorts.metainfo.xml.in.in:159
-#, fuzzy
-msgid "Version 4 to align with Gtk version"
-msgstr "Verzija 4 za usklađivanje s Gtk verzijom"
-
-#: data/jorts.metainfo.xml.in.in:160
-#, fuzzy
-msgid "Added button to toggle lists, and ability to customize them"
-msgstr "Dodani gumbi za liste prekidača i mogućnost njihove prilagodbe"
-
-#: data/jorts.metainfo.xml.in.in:161
-#, fuzzy
-msgid "Ctrl+Scroll to zoom-in, zoom-out"
-msgstr "Ctrl+Skrolaj za zumiranje, zumiraj dalje"
-
-#: data/jorts.metainfo.xml.in.in:162
-#, fuzzy
-msgid "More zoom options"
-msgstr "Više opcija za zumiranje"
-
-#: data/jorts.metainfo.xml.in.in:163
-#, fuzzy
-msgid "Keyboard shortcuts work from popover now"
-msgstr "Prečaci na tipkovnici sada rade iz popover okova"
-
-#: data/jorts.metainfo.xml.in.in:164
-#, fuzzy
-msgid "A couple visual bugfixes as well!"
-msgstr "I nekoliko vizualnih ispravaka bugova!"
-
-#: data/jorts.metainfo.xml.in.in:165
-#, fuzzy
-msgid "Various under the hood performance improvements"
-msgstr "Razna poboljšanja performansi ispod haube"
-
-#: data/jorts.metainfo.xml.in.in:169
-#, fuzzy
-msgid "Updated JA translation thanks to @ryonakano!"
-msgstr "Ažurirani JA prijevod zahvaljujući @ryonakano!"
-
-#: data/jorts.metainfo.xml.in.in:170
-#, fuzzy
-msgid "You, the user, for liking this lil app!"
-msgstr "Ti, korisnice, što ti se sviđa ova mala aplikacija!"
-
-#: src/Application.vala:251
+#: src/Application.vala:231
 msgid "Create a new note"
 msgstr "Stvori novu bilješku"
 
-#: src/Application.vala:252
+#: src/Application.vala:232
 msgid "Show preferences"
 msgstr "Prikaži postavke"
 
@@ -695,19 +610,19 @@ msgstr "Zatvori"
 msgid "Close preferences"
 msgstr "Zatvori postavke"
 
-#: src/Widgets/ActionBar.vala:48
+#: src/Widgets/ActionBar.vala:49
 msgid "Delete sticky note"
 msgstr "Izbriši ljepljivu bilješku"
 
-#: src/Widgets/ActionBar.vala:62
+#: src/Widgets/ActionBar.vala:63
 msgid "Toggle list"
 msgstr "Uključi/Isključi popis"
 
-#: src/Widgets/ActionBar.vala:76
+#: src/Widgets/ActionBar.vala:77
 msgid "Insert emoji"
 msgstr "Umetni emoji"
 
-#: src/Widgets/ActionBar.vala:90
+#: src/Widgets/ActionBar.vala:91
 msgid "Preferences for this sticky note"
 msgstr "Postavke za ovu ljepljivu bilješku"
 
@@ -715,6 +630,14 @@ msgstr "Postavke za ovu ljepljivu bilješku"
 #: src/Widgets/EditableLabel.vala:40
 msgid "Click to edit the title"
 msgstr "Klikni za uređivanje naslova"
+
+#: src/Widgets/HyperTextView.vala:238
+msgid "Follow Link"
+msgstr ""
+
+#: src/Widgets/HyperTextView.vala:239
+msgid "Control + Click"
+msgstr ""
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
 msgid "Default"
@@ -766,15 +689,92 @@ msgstr "<b>Postavke za tvoju Jorts aplikaciju</b>"
 #. TRANSLATORS: "%s" is replaced by a specific sticky note title
 #. Ex: "To remember - Jorts"
 #. The text is shown in overviews of all open windows, accompanying the window
-#: src/Windows/StickyNoteWindow.vala:152 src/Windows/StickyNoteWindow.vala:192
+#: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
 #, c-format
 msgid "%s - Jorts (Development)"
 msgstr "%s – Jorts (razvoj)"
 
-#: src/Windows/StickyNoteWindow.vala:154 src/Windows/StickyNoteWindow.vala:194
+#: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
 #, c-format
 msgid "%s - Jorts"
 msgstr "%s – Jorts"
+
+#~ msgid "Minor touchups"
+#~ msgstr "Manji popravci"
+
+#~ msgid "Jorts of Spring"
+#~ msgstr "Jorts proljeća"
+
+#~ msgid "New color: Latte!"
+#~ msgstr "Nova boja: Latte!"
+
+#, fuzzy
+#~ msgid "Added Preferences and Quit to the note right-click"
+#~ msgstr "Dodao sam postavke i izađi u bilješku desnim klikom"
+
+#, fuzzy
+#~ msgid "A lot of under-the-hood spring cleaning"
+#~ msgstr "Puno proljetnog čišćenja ispod haube"
+
+#, fuzzy
+#~ msgid "Organization change"
+#~ msgstr "Promjena organizacije"
+
+#, fuzzy
+#~ msgid "From ellie-commons to elly-code"
+#~ msgstr "Od ellie-commons do elly-code"
+
+#, fuzzy
+#~ msgid "Guests stars: 😎"
+#~ msgstr "😎 Gostujuće zvijezde:"
+
+#, fuzzy
+#~ msgid "Updated sv-SE translation thanks to @yeager!"
+#~ msgstr "Ažurirani sv-SE prijevod zahvaljujući @yeager!"
+
+#, fuzzy
+#~ msgid "Added vietnamese translation thanks to @hthienloc!"
+#~ msgstr "Dodan vijetnamski prijevod zahvaljujući @hthienloc!"
+
+#, fuzzy
+#~ msgid "4.0.0 Jorts of Hyperspace! 🚀"
+#~ msgstr "🚀 4.0.0 Jorti hipersvemira!"
+
+#, fuzzy
+#~ msgid "Version 4 to align with Gtk version"
+#~ msgstr "Verzija 4 za usklađivanje s Gtk verzijom"
+
+#, fuzzy
+#~ msgid "Added button to toggle lists, and ability to customize them"
+#~ msgstr "Dodani gumbi za liste prekidača i mogućnost njihove prilagodbe"
+
+#, fuzzy
+#~ msgid "Ctrl+Scroll to zoom-in, zoom-out"
+#~ msgstr "Ctrl+Skrolaj za zumiranje, zumiraj dalje"
+
+#, fuzzy
+#~ msgid "More zoom options"
+#~ msgstr "Više opcija za zumiranje"
+
+#, fuzzy
+#~ msgid "Keyboard shortcuts work from popover now"
+#~ msgstr "Prečaci na tipkovnici sada rade iz popover okova"
+
+#, fuzzy
+#~ msgid "A couple visual bugfixes as well!"
+#~ msgstr "I nekoliko vizualnih ispravaka bugova!"
+
+#, fuzzy
+#~ msgid "Various under the hood performance improvements"
+#~ msgstr "Razna poboljšanja performansi ispod haube"
+
+#, fuzzy
+#~ msgid "Updated JA translation thanks to @ryonakano!"
+#~ msgstr "Ažurirani JA prijevod zahvaljujući @ryonakano!"
+
+#, fuzzy
+#~ msgid "You, the user, for liking this lil app!"
+#~ msgstr "Ti, korisnice, što ti se sviđa ova mala aplikacija!"
 
 #, fuzzy
 #~ msgid "action_show_preferences"

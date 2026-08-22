@@ -1,0 +1,31 @@
+#
+# This is danger
+#
+id: page.codeberg.elly_code.jorts.devel
+# elementary SDK is not available on Flathub, so use the elementary BaseApp instead
+base: io.elementary.BaseApp
+base-version: 'circe-25.08'
+runtime: org.gnome.Platform
+runtime-version: '49'
+sdk: org.gnome.Sdk
+command: page.codeberg.elly_code.jorts.devel
+
+tags: ['devel']
+desktop-file-name-suffix: ' (Development)'
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+
+modules:
+  - name: jorts
+    buildsystem: meson
+    config-opts:
+      - --buildtype=debug
+      - -Dicon_variant=default
+      - -Ddevelopment=true
+    sources:
+      - type: dir
+        path: .

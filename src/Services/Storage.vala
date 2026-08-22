@@ -20,6 +20,12 @@ public class Jorts.Storage : Object {
     private File datadir;
     private string savefile_path;
 
+    // Remove after a while
+    private const string[] LEGACY_SUBFOLDER = {"io.github.ellie_commons.jorts",
+                                                "io.github.elly_code.jorts",
+                                                "io.github.ellie_commons.jorts.devel",
+                                                "io.github.elly_code.jorts.devel"};
+
     /**
     * Convenience property wrapping load() and save()
     */
@@ -30,14 +36,36 @@ public class Jorts.Storage : Object {
 
     /*************************************************/
     construct {
+
         var path_data = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), APP_ID);
         datadir = File.new_for_path (path_data);
+
+        // TODO: Remove the below cruft after a while
+        // Datadir subfolder with old appid should be renamed
+        foreach (string old_appid_folder_name in LEGACY_SUBFOLDER) {
+
+            var old_appid_path_data = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name);
+            var old_appid_folder = File.new_for_path (old_appid_path_data);
+
+            if (old_appid_folder.query_exists ()) {
+                try {
+                    old_appid_folder.move (datadir, GLib.FileCopyFlags.OVERWRITE);
+                    print ("\nSucessfully moved old storage location (was %s)", old_appid_path_data);
+
+                } catch (Error e) {
+                    warning ("Failed to move storage location: %s\n", e.message);
+                }
+            }
+        }
+
         savefile_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, FILENAME);
         print ("\nAll your notes are safe at: %s\n", savefile_path);
 
         ensure_datadir ();
 
         // TODO: Remove the below cruft after a while
+        // Move files saved at root of datadir instead of in an APPID subfolder
+        // We save in a subfolder always so no matter the packaging everything is tidy
         var old_storage_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), FILENAME);
         var old_storage_file = File.new_for_path (old_storage_path);
         var savefile = File.new_for_path (savefile_path);
