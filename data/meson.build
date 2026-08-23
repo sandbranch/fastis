@@ -67,7 +67,7 @@ desktop_file_in = configure_file(
 desktop_file = i18n.merge_file(
     input: desktop_file_in,
     output: app_id + '.desktop',
-    po_dir: meson.project_source_root() / 'po' / 'extra',
+    po_dir: meson.project_source_root() / 'po',
     type: 'desktop',
     install: true,
     install_dir: datadir / 'applications',
@@ -87,7 +87,7 @@ appstream_file_in = configure_file(
 appstream_file = i18n.merge_file(
     input: appstream_file_in,
     output: app_id + '.metainfo.xml',
-    po_dir: meson.project_source_root() / 'po' / 'extra',
+    po_dir: meson.project_source_root() / 'po',
     type: 'xml',
     install: true,
     install_dir: datadir / 'metainfo',
