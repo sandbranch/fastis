@@ -14,11 +14,6 @@ publisher = 'elly-code'
 app_id = 'page.codeberg.elly_code.' + app_name
 app_path = '/page/codeberg/elly-code/' + app_name
 
-# Bin this once 8.3 is out
-if get_option('latte')
-    add_project_arguments('--define=LATTE', language: 'vala')
-endif
-
 #================================
 # Preparation
 
@@ -114,7 +109,7 @@ subdir('data')
 subdir('src')
 
 if windows
-    subdir('windows')
+    subdir('build-aux' / 'windows')
 endif
 
 subdir('tests')

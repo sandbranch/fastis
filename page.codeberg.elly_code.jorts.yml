@@ -1,6 +1,6 @@
 id: page.codeberg.elly_code.jorts
 runtime: io.elementary.Platform
-runtime-version: '8.2'
+runtime-version: '9'
 sdk: io.elementary.Sdk
 command: page.codeberg.elly_code.jorts
 
@@ -23,7 +23,6 @@ modules:
     config-opts:
       - --buildtype=release
       - -Dicon_variant=default
-      - -Dlatte=false
     sources:
       - type: dir
         path: .

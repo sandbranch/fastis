@@ -56,10 +56,7 @@ public class Jorts.ColorBox : Gtk.Box {
         append (grape_button);
         append (cocoa_button);
         append (slate_button);
-
-#if LATTE
         append (latte_button);
-#endif
 
         //append (auto_button);
 
