@@ -77,8 +77,12 @@ public class Jorts.NoteManager : Object {
             var random_data = new NoteData ();
 
             // One chance at the golden sticky
-            random_data = Jorts.Utils.golden_sticky (random_data);
+            var is_golden_sticky = Jorts.Utils.golden_sticky (ref random_data);
             note = new StickyNoteWindow (application, random_data);
+
+            if (is_golden_sticky) {
+                note.add_css_class (STYLE_GOLDENSTICKY);
+            }
         }
 
         /* LETSGO */

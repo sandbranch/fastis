@@ -31,6 +31,7 @@ namespace Jorts {
     const string STYLE_ANIMATED          = "animated";
     const string STYLE_THEMED            = "themed";
     const string STYLE_THEMEDBUTTON      = "themedbutton";
+    const string STYLE_GOLDENSTICKY      = "goldensticky";
 
     // We need to say stop at some point
     const int ZOOM_MAX                   = 300;

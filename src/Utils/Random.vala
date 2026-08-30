@@ -105,18 +105,20 @@ namespace Jorts.Utils {
     * Hey! Looking in the source code is cheating!
     * Only for new notes which are not the first one
     */
-    public NoteData golden_sticky (NoteData blank_slate) {
+    public bool golden_sticky (ref NoteData blank_slate) {
 
         var random_in_range = Random.int_range (0, 1000);
 
-        // ONE IN THOUSAND
-        if (random_in_range == 1) {
+        // ONE IN THOUSAND ONE IN THOUSAND
+        if (random_in_range != 1) {
+            return false;
+        }
 
-            print ("🔥🔥🔥GOLDEN STICKY🔥🔥🔥");
-            //TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
-            // You can skip if too much, but i would prefer addressing people in their native language
-            blank_slate.title = _("🔥WOW Congratulations!🔥");
-            blank_slate.content = _(
+        print ("🔥🔥🔥GOLDEN STICKY🔥🔥🔥");
+        //TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
+        // You can skip if too much, but i would prefer addressing people in their native language
+        blank_slate.title = _("🔥WOW Congratulations!🔥");
+        blank_slate.content = _(
 """You have found the Golden Sticky Note!
 
 CRAZY BUT TRU: This message appears once in a thousand times!
@@ -125,9 +127,8 @@ Nobody will believe you hehehe ;)
 I hope my little app brings you a lot of joy
 Have a great day!🎇
 """);
-            blank_slate.theme = Jorts.Themes.BANANA;
-        }
+        blank_slate.theme = Jorts.Themes.BANANA;
+        return true;
 
-        return blank_slate;
     }
 }

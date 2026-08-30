@@ -172,3 +172,7 @@ window.devel {
 	border-width: 2px;
 	border-color: @warning_color;
 }
+
+window.goldensticky {
+    background: linear-gradient(to bottom right, #d19e1d 0%, #ffd86e 50%, #e3a812 100%);
+}
