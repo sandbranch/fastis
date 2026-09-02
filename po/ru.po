@@ -27,8 +27,8 @@ msgstr "Пишите на маленьких разноцветных квадр
 #: data/jorts.desktop.in.in:13
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr ""
-"текст; простой;text;plain;plaintext;notepad;notes;sticky;post-it;текст;"
-"блокнот;заметка;заметки;"
+"текст; простой;text;plain;plaintext;notepad;notes;sticky;post-"
+"it;текст;блокнот;заметка;заметки;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
 #: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36

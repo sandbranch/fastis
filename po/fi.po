@@ -69,8 +69,8 @@ msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
 msgstr ""
-"Voit asentaa applikaation myös Windowsille, sillä emme vaadi admin-oikeuksia."
-"Joten voit käyttää tätä vaikka töissä!"
+"Voit asentaa applikaation myös Windowsille, sillä emme vaadi admin-"
+"oikeuksia.Joten voit käyttää tätä vaikka töissä!"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
