@@ -1,0 +1,675 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the page.codeberg.elly_code.jorts package.
+# Languages add-on <noreply-addon-languages@weblate.org>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: page.codeberg.elly_code.jorts\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-22 12:29+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
+msgid "Jorts"
+msgstr ""
+
+#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
+msgid "Sticky notes"
+msgstr ""
+
+#: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
+msgid "Write on colourful little squares"
+msgstr ""
+
+#: data/jorts.desktop.in.in:13
+msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
+msgstr ""
+
+#. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
+#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
+msgid "New sticky note"
+msgstr ""
+
+#: data/jorts.desktop.in.in:23 src/Widgets/TextView.vala:81
+msgid "Show Preferences"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:12
+msgid ""
+"Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
+"application, to display any sort of short term information on your screen."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:13
+msgid "Features include:"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:15
+msgid "Colourful: Eleven pretty pastel themes"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:16
+msgid "Cute: Each new note has a funny or cute random (editable) title"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:17
+msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:18
+msgid "Private: Try the scribbles mode!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:20
+msgid ""
+"Windows installers are also available, and require no admin rights. So you "
+"can even use this at work!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:21
+msgid "This app is made lovingly and without any LLM intervention."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:34
+msgid "Lainsce + Stella and Charlie"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:51
+msgid "Sticky note"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:52
+msgid "Stickies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:53
+msgid "Colourful"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:54
+msgid "Notes"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:55
+msgid "Cute"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:56
+msgid "Desktop"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:57
+msgid "Reminder"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:58
+msgid "Utility"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:59
+msgid "Pantheon"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:60
+msgid "elementary OS"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:75
+msgid "A sticky note with the \"Blueberry\" theme"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:79
+msgid ""
+"Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
+"Mode!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:83
+msgid "Look! Ascii art in a sticky note!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:87
+msgid "The preferences dialog in light mode"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:91
+msgid "The preferences dialog in dark mode"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:99
+msgid "Jorts Of Rebirth and Life"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:101
+msgid "Updated runtime. Now using the latest of gnomes"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:102
+msgid "Under the hood migration to Codeberg"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:108
+msgid "A lot of tiny goodies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:110
+msgid "Alas, back to default icon, but pride is forever"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:111
+msgid "Added experimental automated windows installers"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:112
+msgid "Small style fixes by @Geopjr!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:113 data/jorts.metainfo.xml.in.in:130
+msgid "Updated Spanish translation thanks to Eli!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:114
+msgid "Updated Italian translation thanks to Seth!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:115
+msgid "Updated French and German translations"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:121
+msgid "The Unyielding Jorts"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:123
+msgid "Lovely Pride variant thanks to @wpkelso!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:124
+msgid "Added indent for lists with help from @MysterieCatDev!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:125
+msgid "Added feature to restore last deleted note"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:126
+msgid "Refreshed preference dialog appearance"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:127
+msgid ""
+"Issue with appcenter and flathub build differences fixed thanks to "
+"@ryonakano!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:128
+msgid "Added Danish translation thanks to @pracedru!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:129
+msgid "Added Croatian translation thanks to @milotype!"
+msgstr ""
+
+#: src/Application.vala:231
+msgid "Create a new note"
+msgstr ""
+
+#: src/Application.vala:232
+msgid "Show preferences"
+msgstr ""
+
+#: src/Objects/ListPrefix.vala:53
+msgid "(Disabled)"
+msgstr ""
+
+#: src/Objects/ListPrefix.vala:54
+msgid " • List item"
+msgstr ""
+
+#: src/Objects/ListPrefix.vala:55
+msgid " - List item"
+msgstr ""
+
+#: src/Objects/ListPrefix.vala:56
+msgid " ~ List item"
+msgstr ""
+
+#: src/Objects/ListPrefix.vala:57
+msgid " . List item"
+msgstr ""
+
+#: src/Objects/NoteData.vala:46
+msgid "Forgot title!"
+msgstr ""
+
+#. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
+#. They are shown in a tooltip when the user hovers over a little colored pillbutton
+#: src/Objects/Themes.vala:66 src/Objects/Themes.vala:78
+msgid "Blueberry"
+msgstr ""
+
+#: src/Objects/Themes.vala:67
+msgid "Mint"
+msgstr ""
+
+#: src/Objects/Themes.vala:68
+msgid "Lime"
+msgstr ""
+
+#: src/Objects/Themes.vala:69
+msgid "Banana"
+msgstr ""
+
+#: src/Objects/Themes.vala:70
+msgid "Orange"
+msgstr ""
+
+#: src/Objects/Themes.vala:71
+msgid "Strawberry"
+msgstr ""
+
+#: src/Objects/Themes.vala:72
+msgid "Bubblegum"
+msgstr ""
+
+#: src/Objects/Themes.vala:73
+msgid "Grape"
+msgstr ""
+
+#: src/Objects/Themes.vala:74
+msgid "Cocoa"
+msgstr ""
+
+#: src/Objects/Themes.vala:75
+msgid "Slate"
+msgstr ""
+
+#: src/Objects/Themes.vala:76
+msgid "Latte"
+msgstr ""
+
+#: src/Objects/Themes.vala:77
+msgid "No preference, random each time"
+msgstr ""
+
+#: src/Utils/Autostart.vala:25
+msgid "Set Jorts to start with the computer"
+msgstr ""
+
+#: src/Utils/Autostart.vala:42
+msgid "Remove Jorts from system autostart"
+msgstr ""
+
+#. TRANSLATORS: The below strings are for random titles in new sticky notes. Please keep short!
+#. It does not need to match source 1:1 - avoid anything that could be rude or cold sounding
+#: src/Utils/Random.vala:27
+msgid "All my best friends"
+msgstr ""
+
+#: src/Utils/Random.vala:28
+msgid "My secret recipe"
+msgstr ""
+
+#: src/Utils/Random.vala:29
+msgid "My todo list"
+msgstr ""
+
+#: src/Utils/Random.vala:30
+msgid "Super secret to not tell anyone"
+msgstr ""
+
+#: src/Utils/Random.vala:31
+msgid "My grocery list"
+msgstr ""
+
+#. TRANSLATORS: What is meant are reflective thoughts, random thoughts
+#: src/Utils/Random.vala:33
+msgid "Shower thoughts"
+msgstr ""
+
+#: src/Utils/Random.vala:34
+msgid "My fav fanfics"
+msgstr ""
+
+#: src/Utils/Random.vala:35
+msgid "My fav dinosaurs"
+msgstr ""
+
+#: src/Utils/Random.vala:36
+msgid "My evil mastermind plan"
+msgstr ""
+
+#: src/Utils/Random.vala:37
+msgid "What made me smile today"
+msgstr ""
+
+#: src/Utils/Random.vala:38
+msgid "Hello world!"
+msgstr ""
+
+#: src/Utils/Random.vala:39
+msgid "New sticky, new me"
+msgstr ""
+
+#: src/Utils/Random.vala:40
+msgid "Pirate treasure location"
+msgstr ""
+
+#: src/Utils/Random.vala:41
+msgid "To remember"
+msgstr ""
+
+#: src/Utils/Random.vala:42
+msgid "Dear Diary,"
+msgstr ""
+
+#: src/Utils/Random.vala:43
+msgid "Have a nice day! :)"
+msgstr ""
+
+#: src/Utils/Random.vala:44
+msgid "My meds schedule"
+msgstr ""
+
+#: src/Utils/Random.vala:45
+msgid "Household chores"
+msgstr ""
+
+#: src/Utils/Random.vala:46
+msgid "My cats favourite mischiefs"
+msgstr ""
+
+#: src/Utils/Random.vala:47
+msgid "My dogs favourite toys"
+msgstr ""
+
+#: src/Utils/Random.vala:48
+msgid "How cool my birds are"
+msgstr ""
+
+#: src/Utils/Random.vala:49
+msgid "Suspects in the Last Cookie affair"
+msgstr ""
+
+#: src/Utils/Random.vala:50
+msgid "Words my parrots know"
+msgstr ""
+
+#: src/Utils/Random.vala:51
+msgid "Original compliments to give out"
+msgstr ""
+
+#: src/Utils/Random.vala:52
+msgid "My dream Pokemon team"
+msgstr ""
+
+#: src/Utils/Random.vala:53
+msgid "My little notes"
+msgstr ""
+
+#: src/Utils/Random.vala:54
+msgid "Surprise gift list"
+msgstr ""
+
+#: src/Utils/Random.vala:55
+msgid "Brainstorming notes"
+msgstr ""
+
+#: src/Utils/Random.vala:56
+msgid "To bring to the party"
+msgstr ""
+
+#: src/Utils/Random.vala:57
+msgid "My amazing mixtape"
+msgstr ""
+
+#: src/Utils/Random.vala:58
+msgid "Margin scribbles"
+msgstr ""
+
+#: src/Utils/Random.vala:59
+msgid "My fav songs to sing along"
+msgstr ""
+
+#: src/Utils/Random.vala:60
+msgid "When to water which plant"
+msgstr ""
+
+#: src/Utils/Random.vala:61
+msgid "Top 10 anime betrayals"
+msgstr ""
+
+#: src/Utils/Random.vala:62
+msgid "Amazing ascii art!"
+msgstr ""
+
+#: src/Utils/Random.vala:63
+msgid "For the barbecue"
+msgstr ""
+
+#: src/Utils/Random.vala:64
+msgid "My favourite bands"
+msgstr ""
+
+#: src/Utils/Random.vala:65
+msgid "Best ingredients for salad"
+msgstr ""
+
+#: src/Utils/Random.vala:66
+msgid "Books to read"
+msgstr ""
+
+#: src/Utils/Random.vala:67
+msgid "Places to visit"
+msgstr ""
+
+#: src/Utils/Random.vala:68
+msgid "Hobbies to try out"
+msgstr ""
+
+#: src/Utils/Random.vala:69
+msgid "Who would win against Goku"
+msgstr ""
+
+#: src/Utils/Random.vala:70
+msgid "To plant in the garden"
+msgstr ""
+
+#: src/Utils/Random.vala:71
+msgid "Meals this week"
+msgstr ""
+
+#: src/Utils/Random.vala:72
+msgid "Everyone's pizza order"
+msgstr ""
+
+#: src/Utils/Random.vala:73
+msgid "Today selfcare to do"
+msgstr ""
+
+#: src/Utils/Random.vala:74
+msgid "Important affirmations to remember"
+msgstr ""
+
+#: src/Utils/Random.vala:75
+msgid "The coolest linux apps"
+msgstr ""
+
+#: src/Utils/Random.vala:76
+msgid "My favourite dishes"
+msgstr ""
+
+#: src/Utils/Random.vala:77
+msgid "My funniest jokes"
+msgstr ""
+
+#: src/Utils/Random.vala:78
+msgid "The perfect breakfast"
+msgstr ""
+
+#: src/Utils/Random.vala:79
+msgid "What makes me smile"
+msgstr ""
+
+#: src/Utils/Random.vala:80
+msgid "Most interesting characters"
+msgstr ""
+
+#: src/Utils/Random.vala:81
+msgid "Activities to do with friends"
+msgstr ""
+
+#. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
+#. You can skip if too much, but i would prefer addressing people in their native language
+#: src/Utils/Random.vala:118
+msgid "🔥WOW Congratulations!🔥"
+msgstr ""
+
+#: src/Utils/Random.vala:120
+msgid ""
+"You have found the Golden Sticky Note!\n"
+"\n"
+"CRAZY BUT TRU: This message appears once in a thousand times!\n"
+"Nobody will believe you hehehe ;)\n"
+"\n"
+"I hope my little app brings you a lot of joy\n"
+"Have a great day!🎇\n"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:59
+msgid "List item prefix"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:77
+msgid "Scribble unfocused notes (Ctrl+H)"
+msgstr ""
+
+#. TRANSLATORS: Instead of bottom bar you can also use "Action bar" or "button bar"
+#: src/Views/PreferencesView.vala:95
+msgid "Hide bottom bar (Ctrl+T)"
+msgstr ""
+
+#. TRANSLATORS: Button to restore sticky notes the application
+#: src/Views/PreferencesView.vala:109
+msgid "Restore note"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:112
+msgid "Restore the last deleted sticky note"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:143
+msgid "Show notes on log in"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:144
+msgid "May be out of sync with system settings in some cases"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:162
+msgid "Support us!"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:171
+msgid "Close"
+msgstr ""
+
+#: src/Views/PreferencesView.vala:174
+msgid "Close preferences"
+msgstr ""
+
+#: src/Widgets/ActionBar.vala:49
+msgid "Delete sticky note"
+msgstr ""
+
+#: src/Widgets/ActionBar.vala:63
+msgid "Toggle list"
+msgstr ""
+
+#: src/Widgets/ActionBar.vala:77
+msgid "Insert emoji"
+msgstr ""
+
+#: src/Widgets/ActionBar.vala:91
+msgid "Preferences for this sticky note"
+msgstr ""
+
+#. TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
+#: src/Widgets/EditableLabel.vala:40
+msgid "Click to edit the title"
+msgstr ""
+
+#: src/Widgets/HyperTextView.vala:238
+msgid "Follow Link"
+msgstr ""
+
+#: src/Widgets/HyperTextView.vala:239
+msgid "Control + Click"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
+msgid "Default"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
+msgid "Use default text font"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:49
+msgid "Monospace"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:52
+msgid "Use monospaced font"
+msgstr ""
+
+#. TRANSLATORS: %d is replaced by a number. Ex: 100, to display 100%
+#. It must stay as "%d" in the translation so the app can replace it with the current zoom level.
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:24
+#, c-format
+msgid "%d%%"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:48
+msgid "Zoom out"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:56
+msgid "Default zoom level"
+msgstr ""
+
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:64
+msgid "Zoom in"
+msgstr ""
+
+#: src/Widgets/TextView.vala:86
+msgid "Quit Jorts"
+msgstr ""
+
+#: src/Windows/PreferenceWindow.vala:38
+msgid "Preferences - Jorts"
+msgstr ""
+
+#: src/Windows/PreferenceWindow.vala:40
+msgid "<b>Preferences for your Jorts</b>"
+msgstr ""
+
+#. TRANSLATORS: "%s" is replaced by a specific sticky note title
+#. Ex: "To remember - Jorts"
+#. The text is shown in overviews of all open windows, accompanying the window
+#: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
+#, c-format
+msgid "%s - Jorts (Development)"
+msgstr ""
+
+#: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
+#, c-format
+msgid "%s - Jorts"
+msgstr ""
