@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-22 12:29+0200\n"
+"POT-Creation-Date: 2026-09-03 20:11+0000\n"
 "PO-Revision-Date: 2026-05-11 18:46+0200\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: \n"
@@ -17,28 +17,29 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
-#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
+#: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
 msgstr "Jorts"
 
-#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
+#: data/jorts.desktop.in.in:5
 msgid "Sticky notes"
 msgstr "Ljepljive bilješke"
 
-#: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
+#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
 msgstr "Piši na šarenim malim kvadratićima"
 
-#: data/jorts.desktop.in.in:13
+#: data/jorts.desktop.in.in:12
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr "tekst;običan;neformatiran tekst;notepad;bilješke;fiksirano;post-it;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
-#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
+#: data/jorts.desktop.in.in:17 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
 msgstr "Nova ljepljiva bilješka"
 
-#: data/jorts.desktop.in.in:23 src/Widgets/TextView.vala:81
+#. Alternate way to access preferences
+#: data/jorts.desktop.in.in:22 src/Widgets/TextView.vala:81
 msgid "Show Preferences"
 msgstr "Prikaži postavke"
 
@@ -81,55 +82,11 @@ msgstr ""
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:34
-msgid "Lainsce + Stella and Charlie"
-msgstr "Lainsce + Stella i Charlie"
-
-#: data/jorts.metainfo.xml.in.in:51
-msgid "Sticky note"
-msgstr "Ljepljiva bilješka"
-
-#: data/jorts.metainfo.xml.in.in:52
-msgid "Stickies"
-msgstr "Naljepnice"
-
-#: data/jorts.metainfo.xml.in.in:53
-msgid "Colourful"
-msgstr "Šareno"
-
-#: data/jorts.metainfo.xml.in.in:54
-msgid "Notes"
-msgstr "Bilješke"
-
-#: data/jorts.metainfo.xml.in.in:55
-msgid "Cute"
-msgstr "Slatko"
-
-#: data/jorts.metainfo.xml.in.in:56
-msgid "Desktop"
-msgstr "Radna površina"
-
-#: data/jorts.metainfo.xml.in.in:57
-msgid "Reminder"
-msgstr "Podsjetnik"
-
-#: data/jorts.metainfo.xml.in.in:58
-msgid "Utility"
-msgstr "Uslužni program"
-
-#: data/jorts.metainfo.xml.in.in:59
-msgid "Pantheon"
-msgstr "Pantheon"
-
-#: data/jorts.metainfo.xml.in.in:60
-msgid "elementary OS"
-msgstr "elementary OS"
-
-#: data/jorts.metainfo.xml.in.in:75
+#: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Ljepljiva bilješka s temom „Borovnica”"
 
-#: data/jorts.metainfo.xml.in.in:79
+#: data/jorts.metainfo.xml.in.in:80
 #, fuzzy
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
@@ -137,94 +94,17 @@ msgid ""
 msgstr ""
 "Streaming? Brineš se da netko gleda iza tvojih leđa? Isprobaj scribbly modus!"
 
-#: data/jorts.metainfo.xml.in.in:83
+#: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
 msgstr "Pogledaj! ASCII slika na ljepljivoj bilješci!"
 
-#: data/jorts.metainfo.xml.in.in:87
+#: data/jorts.metainfo.xml.in.in:88
 msgid "The preferences dialog in light mode"
 msgstr "Dijalog s postavkama u svijetlom modusu"
 
-#: data/jorts.metainfo.xml.in.in:91
+#: data/jorts.metainfo.xml.in.in:92
 msgid "The preferences dialog in dark mode"
 msgstr "Dijalog s postavkama u tamnom modusu"
-
-#: data/jorts.metainfo.xml.in.in:99
-msgid "Jorts Of Rebirth and Life"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:101
-msgid "Updated runtime. Now using the latest of gnomes"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:102
-msgid "Under the hood migration to Codeberg"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:108
-msgid "A lot of tiny goodies"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:110
-msgid "Alas, back to default icon, but pride is forever"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:111
-msgid "Added experimental automated windows installers"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:112
-msgid "Small style fixes by @Geopjr!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:113 data/jorts.metainfo.xml.in.in:130
-msgid "Updated Spanish translation thanks to Eli!"
-msgstr "Ažurirani španjolski prijevod zahvaljujući Eli!"
-
-#: data/jorts.metainfo.xml.in.in:114
-#, fuzzy
-msgid "Updated Italian translation thanks to Seth!"
-msgstr "Ažurirani španjolski prijevod zahvaljujući Eli!"
-
-#: data/jorts.metainfo.xml.in.in:115
-msgid "Updated French and German translations"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:121
-msgid "The Unyielding Jorts"
-msgstr "Nepokolebljivi jorts"
-
-#: data/jorts.metainfo.xml.in.in:123
-msgid "Lovely Pride variant thanks to @wpkelso!"
-msgstr "Lijepa varijanta Pride zahvaljujući @wpkelso!"
-
-#: data/jorts.metainfo.xml.in.in:124
-#, fuzzy
-msgid "Added indent for lists with help from @MysterieCatDev!"
-msgstr "Dodani su tabelirani popisi zahvaljujući @MysterieCatDev!"
-
-#: data/jorts.metainfo.xml.in.in:125
-msgid "Added feature to restore last deleted note"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:126
-#, fuzzy
-msgid "Refreshed preference dialog appearance"
-msgstr "Dijalog s postavkama u tamnom modusu"
-
-#: data/jorts.metainfo.xml.in.in:127
-msgid ""
-"Issue with appcenter and flathub build differences fixed thanks to "
-"@ryonakano!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:128
-msgid "Added Danish translation thanks to @pracedru!"
-msgstr "Dodan danski prijevod zahvaljujući @pracedru!"
-
-#: data/jorts.metainfo.xml.in.in:129
-msgid "Added Croatian translation thanks to @milotype!"
-msgstr "Dodan je hrvatski prijevod, hvala @milotype!"
 
 #: src/Application.vala:231
 msgid "Create a new note"
@@ -259,6 +139,7 @@ msgstr "Prefiks stavke popisa"
 msgid " . List item"
 msgstr "Prefiks stavke popisa"
 
+#. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
 msgid "Forgot title!"
 msgstr "Zaboravio/la sam naslov!"
@@ -542,11 +423,11 @@ msgstr "Aktivnosti s prijateljima"
 
 #. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
 #. You can skip if too much, but i would prefer addressing people in their native language
-#: src/Utils/Random.vala:118
+#: src/Utils/Random.vala:120
 msgid "🔥WOW Congratulations!🔥"
 msgstr "🔥WOW čestitke!🔥"
 
-#: src/Utils/Random.vala:120
+#: src/Utils/Random.vala:122
 msgid ""
 "You have found the Golden Sticky Note!\n"
 "\n"
@@ -579,6 +460,9 @@ msgstr "Tekst zabilješka nefokusiranih bilješki (Ctrl+H)"
 msgid "Hide bottom bar (Ctrl+T)"
 msgstr "Sakrij donju traku"
 
+#. *********************************************
+#. Restore_last
+#. *********************************************
 #. TRANSLATORS: Button to restore sticky notes the application
 #: src/Views/PreferencesView.vala:109
 msgid "Restore note"
@@ -678,6 +562,9 @@ msgstr "Uvećaj prikaz"
 msgid "Quit Jorts"
 msgstr "Zatvori Jorts"
 
+#. ******************************************
+#. HEADERBAR BS
+#. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
 msgid "Preferences - Jorts"
 msgstr "Postavke – Jorts"
@@ -698,6 +585,66 @@ msgstr "%s – Jorts (razvoj)"
 #, c-format
 msgid "%s - Jorts"
 msgstr "%s – Jorts"
+
+#~ msgid "Lainsce + Stella and Charlie"
+#~ msgstr "Lainsce + Stella i Charlie"
+
+#~ msgid "Sticky note"
+#~ msgstr "Ljepljiva bilješka"
+
+#~ msgid "Stickies"
+#~ msgstr "Naljepnice"
+
+#~ msgid "Colourful"
+#~ msgstr "Šareno"
+
+#~ msgid "Notes"
+#~ msgstr "Bilješke"
+
+#~ msgid "Cute"
+#~ msgstr "Slatko"
+
+#~ msgid "Desktop"
+#~ msgstr "Radna površina"
+
+#~ msgid "Reminder"
+#~ msgstr "Podsjetnik"
+
+#~ msgid "Utility"
+#~ msgstr "Uslužni program"
+
+#~ msgid "Pantheon"
+#~ msgstr "Pantheon"
+
+#~ msgid "elementary OS"
+#~ msgstr "elementary OS"
+
+#~ msgid "Updated Spanish translation thanks to Eli!"
+#~ msgstr "Ažurirani španjolski prijevod zahvaljujući Eli!"
+
+#, fuzzy
+#~ msgid "Updated Italian translation thanks to Seth!"
+#~ msgstr "Ažurirani španjolski prijevod zahvaljujući Eli!"
+
+#~ msgid "The Unyielding Jorts"
+#~ msgstr "Nepokolebljivi jorts"
+
+#~ msgid "Lovely Pride variant thanks to @wpkelso!"
+#~ msgstr "Lijepa varijanta Pride zahvaljujući @wpkelso!"
+
+#, fuzzy
+#~ msgid "Added indent for lists with help from @MysterieCatDev!"
+#~ msgstr "Dodani su tabelirani popisi zahvaljujući @MysterieCatDev!"
+
+#, fuzzy
+#~ msgid "Refreshed preference dialog appearance"
+#~ msgstr "Dijalog s postavkama u tamnom modusu"
+
+#~ msgid "Added Danish translation thanks to @pracedru!"
+#~ msgstr "Dodan danski prijevod zahvaljujući @pracedru!"
+
+#~ msgid "Added Croatian translation thanks to @milotype!"
+#~ msgstr "Dodan je hrvatski prijevod, hvala @milotype!"
 
 #~ msgid "Minor touchups"
 #~ msgstr "Manji popravci"

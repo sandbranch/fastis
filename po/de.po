@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-22 12:29+0200\n"
+"POT-Creation-Date: 2026-09-03 20:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11,28 +11,29 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
+#: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
 msgstr "Jorts"
 
-#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
+#: data/jorts.desktop.in.in:5
 msgid "Sticky notes"
 msgstr "Haftnotizen"
 
-#: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
+#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
 msgstr "Schreibe auf bunte kleine Quadrate"
 
-#: data/jorts.desktop.in.in:13
+#: data/jorts.desktop.in.in:12
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr "Text;einfach;Klartext;Notizblock;Notizen;Haftnotizen;Post-it;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
-#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
+#: data/jorts.desktop.in.in:17 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
 msgstr "Neue Haftnotiz"
 
-#: data/jorts.desktop.in.in:23 src/Widgets/TextView.vala:81
+#. Alternate way to access preferences
+#: data/jorts.desktop.in.in:22 src/Widgets/TextView.vala:81
 msgid "Show Preferences"
 msgstr "Präferenzen anzeigen"
 
@@ -82,55 +83,11 @@ msgstr ""
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr "Diese App wurde mit viel Liebe und ganz ohne LLM-Eingriff erstellt."
 
-#: data/jorts.metainfo.xml.in.in:34
-msgid "Lainsce + Stella and Charlie"
-msgstr "Lainsce + Stella und Charlie"
-
-#: data/jorts.metainfo.xml.in.in:51
-msgid "Sticky note"
-msgstr "Haftnotizen"
-
-#: data/jorts.metainfo.xml.in.in:52
-msgid "Stickies"
-msgstr "Haftnotizen"
-
-#: data/jorts.metainfo.xml.in.in:53
-msgid "Colourful"
-msgstr "Buntes"
-
-#: data/jorts.metainfo.xml.in.in:54
-msgid "Notes"
-msgstr "Anmerkungen"
-
-#: data/jorts.metainfo.xml.in.in:55
-msgid "Cute"
-msgstr "Niedlich"
-
-#: data/jorts.metainfo.xml.in.in:56
-msgid "Desktop"
-msgstr "Schreibtisch"
-
-#: data/jorts.metainfo.xml.in.in:57
-msgid "Reminder"
-msgstr "Erinnerung"
-
-#: data/jorts.metainfo.xml.in.in:58
-msgid "Utility"
-msgstr "Dienstprogramm"
-
-#: data/jorts.metainfo.xml.in.in:59
-msgid "Pantheon"
-msgstr "Pantheon"
-
-#: data/jorts.metainfo.xml.in.in:60
-msgid "elementary OS"
-msgstr "grundlegendes Betriebssystem"
-
-#: data/jorts.metainfo.xml.in.in:75
+#: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Eine Haftnotiz mit dem Thema \"Blaubeere\""
 
-#: data/jorts.metainfo.xml.in.in:79
+#: data/jorts.metainfo.xml.in.in:80
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
@@ -138,96 +95,17 @@ msgstr ""
 "Streaming? Hast du Angst, dass dir jemand über die Schulter schaut? Probier "
 "den Kritzel-Modus aus!"
 
-#: data/jorts.metainfo.xml.in.in:83
+#: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
 msgstr "Guck! Ascii-Kunst auf einem Klebezettel!"
 
-#: data/jorts.metainfo.xml.in.in:87
+#: data/jorts.metainfo.xml.in.in:88
 msgid "The preferences dialog in light mode"
 msgstr "Der Einstellungsdialog im Lichtmodus"
 
-#: data/jorts.metainfo.xml.in.in:91
+#: data/jorts.metainfo.xml.in.in:92
 msgid "The preferences dialog in dark mode"
 msgstr "Der Einstellungsdialog im dunklen Modus"
-
-#: data/jorts.metainfo.xml.in.in:99
-msgid "Jorts Of Rebirth and Life"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:101
-msgid "Updated runtime. Now using the latest of gnomes"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:102
-msgid "Under the hood migration to Codeberg"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:108
-msgid "A lot of tiny goodies"
-msgstr "Eine menge kleine tolle sachen"
-
-#: data/jorts.metainfo.xml.in.in:110
-msgid "Alas, back to default icon, but pride is forever"
-msgstr "Tja, zurück zu Standard-Icon, aber Pride bleibt für immer"
-
-#: data/jorts.metainfo.xml.in.in:111
-msgid "Added experimental automated windows installers"
-msgstr ""
-"Experimentelle automatisierte Windows-Installationsprogramme hinzugefügt"
-
-#: data/jorts.metainfo.xml.in.in:112
-msgid "Small style fixes by @Geopjr!"
-msgstr "Kleine Style änderungen dank @Geopjr!"
-
-#: data/jorts.metainfo.xml.in.in:113 data/jorts.metainfo.xml.in.in:130
-msgid "Updated Spanish translation thanks to Eli!"
-msgstr "Aktualisierte spanische Übersetzung dank Eli!"
-
-#: data/jorts.metainfo.xml.in.in:114
-msgid "Updated Italian translation thanks to Seth!"
-msgstr "Aktualisierte italienische Übersetzung dank Seth!"
-
-#: data/jorts.metainfo.xml.in.in:115
-msgid "Updated French and German translations"
-msgstr "Aktualisierte Übersetzungen ins Französische und Deutsche"
-
-#: data/jorts.metainfo.xml.in.in:121
-msgid "The Unyielding Jorts"
-msgstr "Die Unnachgiebigen Jorts"
-
-#: data/jorts.metainfo.xml.in.in:123
-msgid "Lovely Pride variant thanks to @wpkelso!"
-msgstr "Tolle Pride-Variante, danke an @wpkelso!"
-
-#: data/jorts.metainfo.xml.in.in:124
-msgid "Added indent for lists with help from @MysterieCatDev!"
-msgstr ""
-"Mit Unterstützung von @MysterieCatDev wurde die Einrückung bei Listen "
-"hinzugefügt!"
-
-#: data/jorts.metainfo.xml.in.in:125
-msgid "Added feature to restore last deleted note"
-msgstr "Mit Hilfe von @MysterieCatDev Einrückung für Listen hinzugefügt!"
-
-#: data/jorts.metainfo.xml.in.in:126
-msgid "Refreshed preference dialog appearance"
-msgstr "Überarbeitetes Erscheinungsbild des Einstellungsdialogs"
-
-#: data/jorts.metainfo.xml.in.in:127
-msgid ""
-"Issue with appcenter and flathub build differences fixed thanks to "
-"@ryonakano!"
-msgstr ""
-"Problem mit den Build-Unterschieden zwischen AppCenter und Flathub dank "
-"@ryonakano! behoben!"
-
-#: data/jorts.metainfo.xml.in.in:128
-msgid "Added Danish translation thanks to @pracedru!"
-msgstr "Dank @pracedru wurde eine dänische Übersetzung hinzugefügt!"
-
-#: data/jorts.metainfo.xml.in.in:129
-msgid "Added Croatian translation thanks to @milotype!"
-msgstr "Dank @milotype wurde eine kroatische Übersetzung hinzugefügt!"
 
 #: src/Application.vala:231
 msgid "Create a new note"
@@ -257,6 +135,7 @@ msgstr " ~ Listenelement"
 msgid " . List item"
 msgstr " . Listenelement"
 
+#. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
 msgid "Forgot title!"
 msgstr "Titel vergessen!"
@@ -540,11 +419,11 @@ msgstr "Aktivitäten mit Freunden"
 
 #. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
 #. You can skip if too much, but i would prefer addressing people in their native language
-#: src/Utils/Random.vala:118
+#: src/Utils/Random.vala:120
 msgid "🔥WOW Congratulations!🔥"
 msgstr "🔥WOW Herzlichen Glückwunsch!🔥"
 
-#: src/Utils/Random.vala:120
+#: src/Utils/Random.vala:122
 msgid ""
 "You have found the Golden Sticky Note!\n"
 "\n"
@@ -575,6 +454,9 @@ msgstr "Text von hintergrundnotizen Kritzelen (Strg+H)"
 msgid "Hide bottom bar (Ctrl+T)"
 msgstr "Untere leiste ausblenden (Strg+T)"
 
+#. *********************************************
+#. Restore_last
+#. *********************************************
 #. TRANSLATORS: Button to restore sticky notes the application
 #: src/Views/PreferencesView.vala:109
 msgid "Restore note"
@@ -672,6 +554,9 @@ msgstr "Vergrößern"
 msgid "Quit Jorts"
 msgstr "Jorts beenden"
 
+#. ******************************************
+#. HEADERBAR BS
+#. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
 msgid "Preferences - Jorts"
 msgstr "Präferenzen - Jorts!"
@@ -692,6 +577,91 @@ msgstr "%s - Jorts (Entwicklung)"
 #, c-format
 msgid "%s - Jorts"
 msgstr "%s - Jorts"
+
+#~ msgid "Lainsce + Stella and Charlie"
+#~ msgstr "Lainsce + Stella und Charlie"
+
+#~ msgid "Sticky note"
+#~ msgstr "Haftnotizen"
+
+#~ msgid "Stickies"
+#~ msgstr "Haftnotizen"
+
+#~ msgid "Colourful"
+#~ msgstr "Buntes"
+
+#~ msgid "Notes"
+#~ msgstr "Anmerkungen"
+
+#~ msgid "Cute"
+#~ msgstr "Niedlich"
+
+#~ msgid "Desktop"
+#~ msgstr "Schreibtisch"
+
+#~ msgid "Reminder"
+#~ msgstr "Erinnerung"
+
+#~ msgid "Utility"
+#~ msgstr "Dienstprogramm"
+
+#~ msgid "Pantheon"
+#~ msgstr "Pantheon"
+
+#~ msgid "elementary OS"
+#~ msgstr "grundlegendes Betriebssystem"
+
+#~ msgid "A lot of tiny goodies"
+#~ msgstr "Eine menge kleine tolle sachen"
+
+#~ msgid "Alas, back to default icon, but pride is forever"
+#~ msgstr "Tja, zurück zu Standard-Icon, aber Pride bleibt für immer"
+
+#~ msgid "Added experimental automated windows installers"
+#~ msgstr ""
+#~ "Experimentelle automatisierte Windows-Installationsprogramme hinzugefügt"
+
+#~ msgid "Small style fixes by @Geopjr!"
+#~ msgstr "Kleine Style änderungen dank @Geopjr!"
+
+#~ msgid "Updated Spanish translation thanks to Eli!"
+#~ msgstr "Aktualisierte spanische Übersetzung dank Eli!"
+
+#~ msgid "Updated Italian translation thanks to Seth!"
+#~ msgstr "Aktualisierte italienische Übersetzung dank Seth!"
+
+#~ msgid "Updated French and German translations"
+#~ msgstr "Aktualisierte Übersetzungen ins Französische und Deutsche"
+
+#~ msgid "The Unyielding Jorts"
+#~ msgstr "Die Unnachgiebigen Jorts"
+
+#~ msgid "Lovely Pride variant thanks to @wpkelso!"
+#~ msgstr "Tolle Pride-Variante, danke an @wpkelso!"
+
+#~ msgid "Added indent for lists with help from @MysterieCatDev!"
+#~ msgstr ""
+#~ "Mit Unterstützung von @MysterieCatDev wurde die Einrückung bei Listen "
+#~ "hinzugefügt!"
+
+#~ msgid "Added feature to restore last deleted note"
+#~ msgstr "Mit Hilfe von @MysterieCatDev Einrückung für Listen hinzugefügt!"
+
+#~ msgid "Refreshed preference dialog appearance"
+#~ msgstr "Überarbeitetes Erscheinungsbild des Einstellungsdialogs"
+
+#~ msgid ""
+#~ "Issue with appcenter and flathub build differences fixed thanks to "
+#~ "@ryonakano!"
+#~ msgstr ""
+#~ "Problem mit den Build-Unterschieden zwischen AppCenter und Flathub dank "
+#~ "@ryonakano! behoben!"
+
+#~ msgid "Added Danish translation thanks to @pracedru!"
+#~ msgstr "Dank @pracedru wurde eine dänische Übersetzung hinzugefügt!"
+
+#~ msgid "Added Croatian translation thanks to @milotype!"
+#~ msgstr "Dank @milotype wurde eine kroatische Übersetzung hinzugefügt!"
 
 #~ msgid "Jorts of Spring"
 #~ msgstr "Frühlingsjorts"

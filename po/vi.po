@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-22 12:29+0200\n"
+"POT-Creation-Date: 2026-09-03 20:11+0000\n"
 "PO-Revision-Date: 2025-12-14 19:31+0700\n"
 "Last-Translator: Loc Huynh <https://github.com/hthienloc>\n"
 "Language-Team: \n"
@@ -15,30 +15,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.8\n"
 
-#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
+#: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 #, fuzzy
 msgid "Jorts"
 msgstr "Thoát Jorts"
 
-#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
+#: data/jorts.desktop.in.in:5
 #, fuzzy
 msgid "Sticky notes"
 msgstr "Giấy ghi chú mới"
 
-#: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
+#: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
 msgstr ""
 
-#: data/jorts.desktop.in.in:13
+#: data/jorts.desktop.in.in:12
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr ""
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
-#: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
+#: data/jorts.desktop.in.in:17 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
 msgstr "Giấy ghi chú mới"
 
-#: data/jorts.desktop.in.in:23 src/Widgets/TextView.vala:81
+#. Alternate way to access preferences
+#: data/jorts.desktop.in.in:22 src/Widgets/TextView.vala:81
 msgid "Show Preferences"
 msgstr "Hiển thị tùy chọn"
 
@@ -78,146 +79,26 @@ msgstr ""
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:34
-msgid "Lainsce + Stella and Charlie"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:51
-#, fuzzy
-msgid "Sticky note"
-msgstr "Giấy ghi chú mới"
-
-#: data/jorts.metainfo.xml.in.in:52
-msgid "Stickies"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:53
-msgid "Colourful"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:54
-msgid "Notes"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:55
-msgid "Cute"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:56
-msgid "Desktop"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:57
-msgid "Reminder"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:58
-msgid "Utility"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:59
-msgid "Pantheon"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:60
-msgid "elementary OS"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:75
+#: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:79
+#: data/jorts.metainfo.xml.in.in:80
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:83
+#: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:87
+#: data/jorts.metainfo.xml.in.in:88
 msgid "The preferences dialog in light mode"
 msgstr ""
 
-#: data/jorts.metainfo.xml.in.in:91
+#: data/jorts.metainfo.xml.in.in:92
 msgid "The preferences dialog in dark mode"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:99
-msgid "Jorts Of Rebirth and Life"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:101
-msgid "Updated runtime. Now using the latest of gnomes"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:102
-msgid "Under the hood migration to Codeberg"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:108
-msgid "A lot of tiny goodies"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:110
-msgid "Alas, back to default icon, but pride is forever"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:111
-msgid "Added experimental automated windows installers"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:112
-msgid "Small style fixes by @Geopjr!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:113 data/jorts.metainfo.xml.in.in:130
-msgid "Updated Spanish translation thanks to Eli!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:114
-msgid "Updated Italian translation thanks to Seth!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:115
-msgid "Updated French and German translations"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:121
-msgid "The Unyielding Jorts"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:123
-msgid "Lovely Pride variant thanks to @wpkelso!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:124
-msgid "Added indent for lists with help from @MysterieCatDev!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:125
-#, fuzzy
-msgid "Added feature to restore last deleted note"
-msgstr "Xóa giấy ghi chú"
-
-#: data/jorts.metainfo.xml.in.in:126
-msgid "Refreshed preference dialog appearance"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:127
-msgid ""
-"Issue with appcenter and flathub build differences fixed thanks to "
-"@ryonakano!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:128
-msgid "Added Danish translation thanks to @pracedru!"
-msgstr ""
-
-#: data/jorts.metainfo.xml.in.in:129
-msgid "Added Croatian translation thanks to @milotype!"
 msgstr ""
 
 #: src/Application.vala:231
@@ -253,6 +134,7 @@ msgstr "Prefix mục danh sách"
 msgid " . List item"
 msgstr "Prefix mục danh sách"
 
+#. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
 msgid "Forgot title!"
 msgstr ""
@@ -545,11 +427,11 @@ msgstr ""
 
 #. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
 #. You can skip if too much, but i would prefer addressing people in their native language
-#: src/Utils/Random.vala:118
+#: src/Utils/Random.vala:120
 msgid "🔥WOW Congratulations!🔥"
 msgstr "🔥WOW Xin chúc mừng!🔥"
 
-#: src/Utils/Random.vala:120
+#: src/Utils/Random.vala:122
 msgid ""
 "You have found the Golden Sticky Note!\n"
 "\n"
@@ -582,6 +464,9 @@ msgstr "Viết nguệch ngoạc văn bản của các ghi chú không tập trun
 msgid "Hide bottom bar (Ctrl+T)"
 msgstr "Ẩn thanh dưới cùng"
 
+#. *********************************************
+#. Restore_last
+#. *********************************************
 #. TRANSLATORS: Button to restore sticky notes the application
 #: src/Views/PreferencesView.vala:109
 msgid "Restore note"
@@ -681,6 +566,9 @@ msgstr "Phóng to"
 msgid "Quit Jorts"
 msgstr "Thoát Jorts"
 
+#. ******************************************
+#. HEADERBAR BS
+#. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
 #, fuzzy
 msgid "Preferences - Jorts"
@@ -703,6 +591,14 @@ msgstr ""
 #, fuzzy, c-format
 msgid "%s - Jorts"
 msgstr " - Jorts"
+
+#, fuzzy
+#~ msgid "Sticky note"
+#~ msgstr "Giấy ghi chú mới"
+
+#, fuzzy
+#~ msgid "Added feature to restore last deleted note"
+#~ msgstr "Xóa giấy ghi chú"
 
 #, fuzzy
 #~ msgid "action_show_preferences"
