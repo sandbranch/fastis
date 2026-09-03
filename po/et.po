@@ -8,39 +8,43 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:29+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-03 19:43+0000\n"
+"Last-Translator: Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>\n"
+"Language-Team: Estonian <https://translate.codeberg.org/projects/elly-code/"
+"jorts/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
-msgstr ""
+msgstr "Jorts"
 
 #: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
 msgid "Sticky notes"
-msgstr ""
+msgstr "Märkmekleepsud"
 
 #: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
-msgstr ""
+msgstr "Kirjuta seda ja teist vahvatele värvilistele ruudukestele"
 
 #: data/jorts.desktop.in.in:13
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr ""
+"text;plain;plaintext;notepad;notes;sticky;post-"
+"it;tekst;märge;märkus;märkmed;kleeps;värviline;rõõmus;märkmik;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
 #: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
-msgstr ""
+msgstr "Uus märkmekleeps"
 
 #: data/jorts.desktop.in.in:23 src/Widgets/TextView.vala:81
 msgid "Show Preferences"
-msgstr ""
+msgstr "Näita eelistusi"
 
 #: data/jorts.metainfo.xml.in.in:12
 msgid ""
@@ -50,7 +54,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
-msgstr ""
+msgstr "Funktsionaalsused on:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
@@ -84,43 +88,43 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:51
 msgid "Sticky note"
-msgstr ""
+msgstr "Märkmekleeps"
 
 #: data/jorts.metainfo.xml.in.in:52
 msgid "Stickies"
-msgstr ""
+msgstr "Kleepsud"
 
 #: data/jorts.metainfo.xml.in.in:53
 msgid "Colourful"
-msgstr ""
+msgstr "Värviline"
 
 #: data/jorts.metainfo.xml.in.in:54
 msgid "Notes"
-msgstr ""
+msgstr "Märkmed"
 
 #: data/jorts.metainfo.xml.in.in:55
 msgid "Cute"
-msgstr ""
+msgstr "Nunnu"
 
 #: data/jorts.metainfo.xml.in.in:56
 msgid "Desktop"
-msgstr ""
+msgstr "Töölaud"
 
 #: data/jorts.metainfo.xml.in.in:57
 msgid "Reminder"
-msgstr ""
+msgstr "Meeldetuletus"
 
 #: data/jorts.metainfo.xml.in.in:58
 msgid "Utility"
-msgstr ""
+msgstr "Tarvik"
 
 #: data/jorts.metainfo.xml.in.in:59
 msgid "Pantheon"
-msgstr ""
+msgstr "Pantheon"
 
 #: data/jorts.metainfo.xml.in.in:60
 msgid "elementary OS"
-msgstr ""
+msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:75
 msgid "A sticky note with the \"Blueberry\" theme"
@@ -138,11 +142,11 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:87
 msgid "The preferences dialog in light mode"
-msgstr ""
+msgstr "Eelistuste vaade heledas kujunduses"
 
 #: data/jorts.metainfo.xml.in.in:91
 msgid "The preferences dialog in dark mode"
-msgstr ""
+msgstr "Eelistuste vaade tumedas kujunduses"
 
 #: data/jorts.metainfo.xml.in.in:99
 msgid "Jorts Of Rebirth and Life"
@@ -224,7 +228,7 @@ msgstr ""
 
 #: src/Application.vala:232
 msgid "Show preferences"
-msgstr ""
+msgstr "Näita eelistusi"
 
 #: src/Objects/ListPrefix.vala:53
 msgid "(Disabled)"
@@ -248,7 +252,7 @@ msgstr ""
 
 #: src/Objects/NoteData.vala:46
 msgid "Forgot title!"
-msgstr ""
+msgstr "Unustasid pealkirja!"
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
@@ -333,7 +337,7 @@ msgstr ""
 #. TRANSLATORS: What is meant are reflective thoughts, random thoughts
 #: src/Utils/Random.vala:33
 msgid "Shower thoughts"
-msgstr ""
+msgstr "Lennult tulnud mõtted"
 
 #: src/Utils/Random.vala:34
 msgid "My fav fanfics"
@@ -353,7 +357,7 @@ msgstr ""
 
 #: src/Utils/Random.vala:38
 msgid "Hello world!"
-msgstr ""
+msgstr "Tere maailm!"
 
 #: src/Utils/Random.vala:39
 msgid "New sticky, new me"
@@ -365,11 +369,11 @@ msgstr ""
 
 #: src/Utils/Random.vala:41
 msgid "To remember"
-msgstr ""
+msgstr "Pea meeles"
 
 #: src/Utils/Random.vala:42
 msgid "Dear Diary,"
-msgstr ""
+msgstr "Minu kallis päevik,"
 
 #: src/Utils/Random.vala:43
 msgid "Have a nice day! :)"
@@ -381,7 +385,7 @@ msgstr ""
 
 #: src/Utils/Random.vala:45
 msgid "Household chores"
-msgstr ""
+msgstr "Kodused toimetused"
 
 #: src/Utils/Random.vala:46
 msgid "My cats favourite mischiefs"
@@ -421,7 +425,7 @@ msgstr ""
 
 #: src/Utils/Random.vala:55
 msgid "Brainstorming notes"
-msgstr ""
+msgstr "Mõttetalgute märkmed"
 
 #: src/Utils/Random.vala:56
 msgid "To bring to the party"
@@ -576,11 +580,11 @@ msgstr ""
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
-msgstr ""
+msgstr "Toeta meid!"
 
 #: src/Views/PreferencesView.vala:171
 msgid "Close"
-msgstr ""
+msgstr "Sulge"
 
 #: src/Views/PreferencesView.vala:174
 msgid "Close preferences"
