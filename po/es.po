@@ -1,15 +1,19 @@
+# gallegonovato <gallegonovato@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Eli\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"PO-Revision-Date: 2026-09-04 20:09+0000\n"
+"Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
+"Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
+"jorts/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.8.1\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -42,6 +46,9 @@ msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
 msgstr ""
+"¡Ni vaqueros ni pantalones cortos... !¡simplemente jorts! Una aplicación de "
+"notas adhesivas diseñada al detalle para tener a la vista en tu pantalla "
+"cualquier información que necesites a corto plazo."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
@@ -59,34 +66,38 @@ msgstr ""
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
 msgstr ""
+"Detallista: ¡Jorts se esfuerza al máximo para que su uso resulte cómodo, "
+"siempre!"
 
 #: data/jorts.metainfo.xml.in.in:18
-#, fuzzy
 msgid "Private: Try the scribbles mode!"
-msgstr "Privado: ¡Prueba el modo borroneo!"
+msgstr "Privado: ¡Prueba el modo «garabatos»!"
 
 #: data/jorts.metainfo.xml.in.in:20
 msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
 msgstr ""
+"Instaladores de Windows disponibles (sin necesidad de administrador). ¡Úsala "
+"también en el trabajo!"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
+"Esta aplicación se ha creado con mucho cariño y sin intervención alguna de "
+"un modelo de lenguaje grande (LLM)."
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Una nota adhesiva con el tema \"Blueberry\""
 
 #: data/jorts.metainfo.xml.in.in:80
-#, fuzzy
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
 msgstr ""
-"¿Estás en una videoconferencia? ¿Te preocupa que alguien mire por encima de "
-"tu hombro? ¡Prueba el modo borroneo!"
+"¿Estás haciendo streaming? ¿Te preocupa que alguien te mire por encima del "
+"hombro? ¡Prueba el modo Scribbly!"
 
 #: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
@@ -360,7 +371,7 @@ msgstr "Aficiones para probar"
 
 #: src/Utils/Random.vala:69
 msgid "Who would win against Goku"
-msgstr "¿Quién ganaría contra Goku?"
+msgstr "¿Quién podría vencer a Goku?"
 
 #: src/Utils/Random.vala:70
 msgid "To plant in the garden"
@@ -426,13 +437,14 @@ msgid ""
 "I hope my little app brings you a lot of joy\n"
 "Have a great day!🎇\n"
 msgstr ""
-"Has encontrado la nota adhesiva dorada.\n"
+"¡Has encontrado la nota adhesiva dorada!\n"
 "\n"
-"Increíble pero cierto. ¡Este mensaje aparece solo una de cada mil veces!\n"
-"Nadie te creerá. ¡Ja, ja, ja, ja!\n"
+"ES UNA LOCURA, PERO ES CIERTO: ¡Este mensaje aparece una vez cada mil "
+"veces!\n"
+"Nadie te lo va a creer, jejeje ;)\n"
 "\n"
-"Espero que te guste mi pequeña aplicación.\n"
-"¡Que tengas un día genial!🎇\n"
+"Espero que mi pequeña app te haga muy feliz.\n"
+"¡Que tengas un día estupendo!🎇\n"
 
 #: src/Views/PreferencesView.vala:59
 msgid "List item prefix"
@@ -504,15 +516,15 @@ msgstr "Haz clic para editar el título"
 
 #: src/Widgets/HyperTextView.vala:238
 msgid "Follow Link"
-msgstr ""
+msgstr "Ir al enlace"
 
 #: src/Widgets/HyperTextView.vala:239
 msgid "Control + Click"
-msgstr ""
+msgstr "Ctrl + Clic"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
 msgid "Default"
-msgstr "Valores predeterminados"
+msgstr "Por defecto"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
 msgid "Use default text font"
