@@ -35,7 +35,7 @@
         <name>Lainsce + Stella and Charlie</name>
     </developer>
     <project_group>@PUBLISHER@</project_group>
-    <url type="homepage">https://codeberg.org/@PUBLISHER@/@APP_NAME@</url>
+    <url type="homepage">https://elly-code.codeberg.page</url>
     <url type="bugtracker">https://codeberg.org/@PUBLISHER@/@APP_NAME@/issues</url>
     <url type="help">https://codeberg.org/@PUBLISHER@/@APP_NAME@/wiki</url>
     <url type="translate">https://translate.codeberg.org/projects/elly-code/jorts</url>
