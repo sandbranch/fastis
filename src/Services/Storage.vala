@@ -16,15 +16,14 @@
 */
 public class Jorts.Storage : Object {
 
-    private const string FILENAME = "saved_state.json";
+    private const string STORAGE_FILENAME = "saved_state.json";
     private File datadir;
-    private string savefile_path;
+    private string storage_file_path;
+    private File storage_file;
 
     // Remove after a while
     private const string[] LEGACY_SUBFOLDER = {"io.github.ellie_commons.jorts",
-                                                "io.github.elly_code.jorts",
-                                                "io.github.ellie_commons.jorts.devel",
-                                                "io.github.elly_code.jorts.devel"};
+                                                "io.github.elly_code.jorts"};
 
     /**
     * Convenience property wrapping load() and save()
@@ -37,48 +36,22 @@ public class Jorts.Storage : Object {
     /*************************************************/
     construct {
 
-        var path_data = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), APP_ID);
-        datadir = File.new_for_path (path_data);
+        string path_data;
+        if (is_sandboxed ()) {
+            path_data = Environment.get_user_data_dir ();
 
-        // TODO: Remove the below cruft after a while
-        // Datadir subfolder with old appid should be renamed
-        foreach (string old_appid_folder_name in LEGACY_SUBFOLDER) {
-
-            var old_appid_path_data = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name);
-            var old_appid_folder = File.new_for_path (old_appid_path_data);
-
-            if (old_appid_folder.query_exists ()) {
-                try {
-                    old_appid_folder.move (datadir, GLib.FileCopyFlags.OVERWRITE);
-                    print ("\nSucessfully moved old storage location (was %s)", old_appid_path_data);
-
-                } catch (Error e) {
-                    warning ("Failed to move storage location: %s\n", e.message);
-                }
-            }
+        } else {
+            path_data = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), APP_ID);
         }
 
-        savefile_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, FILENAME);
-        print ("\nAll your notes are safe at: %s\n", savefile_path);
-
+        datadir = File.new_for_path (path_data);
         ensure_datadir ();
 
-        // TODO: Remove the below cruft after a while
-        // Move files saved at root of datadir instead of in an APPID subfolder
-        // We save in a subfolder always so no matter the packaging everything is tidy
-        var old_storage_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), FILENAME);
-        var old_storage_file = File.new_for_path (old_storage_path);
-        var savefile = File.new_for_path (savefile_path);
+        storage_file_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, STORAGE_FILENAME);
+        print ("\nAll your notes are safe at: %s\n", storage_file_path);
+        storage_file = File.new_for_path (storage_file_path);
 
-        if (old_storage_file.query_exists ()) {
-            try {
-                old_storage_file.move (savefile, GLib.FileCopyFlags.OVERWRITE);
-                print ("Sucessfully moved old storage");
-
-            } catch (Error e) {
-                warning ("Failed to move storage %s\n", e.message);
-            }
-        }
+        migrate_old_storage ();
     }
 
     /*************************************************/
@@ -114,7 +87,7 @@ public class Jorts.Storage : Object {
             var node = new Json.Node (Json.NodeType.ARRAY);
             node.set_array (json_data);
             generator.set_root (node);
-            generator.to_file (savefile_path);
+            generator.to_file (storage_file_path);
 
         } catch (Error e) {
             warning ("Failed to save notes %s", e.message);
@@ -133,7 +106,7 @@ public class Jorts.Storage : Object {
         var array = new Json.Array ();
 
         try {
-            parser.load_from_mapped_file (savefile_path);
+            parser.load_from_mapped_file (storage_file_path);
             var node = parser.get_root ();
             array = node.get_array ();
 
@@ -144,5 +117,48 @@ public class Jorts.Storage : Object {
 
         debug ("Retrieved %ui elements", array.get_length ());
         return array;
+    }
+
+    /*************************************************/
+    /**
+    * In unsandboxed setups we create our own subfolder to ensure everything is tidy
+    * We keep this as a function for possible future packagings
+    */
+    public bool is_sandboxed () {
+        return File.new_for_path ("/.flatpak-info").query_exists ();
+    }
+
+    /*************************************************/
+    /**
+    * pull out of subfolder
+    */
+    public void migrate_old_storage () {
+        debug ("Migrating old storage... (if relevant)");
+
+        // TODO: Remove the below cruft after a while
+        // Datadir subfolder with old appid should be renamed
+        foreach (string old_appid_folder_name in LEGACY_SUBFOLDER) {
+
+            var old_appid_storage_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name, STORAGE_FILENAME);
+            var old_appid_storage_file = File.new_for_path (old_appid_storage_path);
+
+            if (old_appid_storage_file.query_exists ()) {
+                print ("\nFound old storage location: %s", old_appid_folder_name);
+
+                try {
+                    old_appid_storage_file.move (storage_file, GLib.FileCopyFlags.OVERWRITE);
+                    print ("\nSucessfully moved old storage location (was %s)", old_appid_storage_path);
+
+
+
+                } catch (Error e) {
+                    warning ("Failed to move storage location: %s\n", e.message);
+                }
+            }
+            
+            var old_appid_folder_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name);
+            var old_appid_folder = File.new_for_path (old_appid_folder_path);
+            old_appid_folder.delete_async.begin (0);
+        }
     }
 }
