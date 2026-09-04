@@ -1,14 +1,13 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the page.codeberg.elly_code.jorts package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2026-09-03 19:43+0000\n"
+"PO-Revision-Date: 2026-09-04 20:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>\n"
 "Language-Team: Estonian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/et/>\n"
@@ -52,6 +51,9 @@ msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
 msgstr ""
+"Pole ei teksad, ega šortsid, aga hoopis jortsid! Mõttega tehtud rakendus "
+"nappide märkmekleepsude jaoks, mis aitavad sul kuvada lühiajalist teavet oma "
+"arvutiekraanil."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
@@ -85,7 +87,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
-msgstr ""
+msgstr "Mustikakarva märkmekleeps"
 
 #: data/jorts.metainfo.xml.in.in:80
 msgid ""
@@ -95,7 +97,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
-msgstr ""
+msgstr "Vaata! Märkmekleepsus võib olla ka kriipsukunst!"
 
 #: data/jorts.metainfo.xml.in.in:88
 msgid "The preferences dialog in light mode"
@@ -107,7 +109,7 @@ msgstr "Eelistuste vaade tumedas kujunduses"
 
 #: src/Application.vala:231
 msgid "Create a new note"
-msgstr ""
+msgstr "Lisa uus märge"
 
 #: src/Application.vala:232
 msgid "Show preferences"
@@ -115,23 +117,23 @@ msgstr "Näita eelistusi"
 
 #: src/Objects/ListPrefix.vala:53
 msgid "(Disabled)"
-msgstr ""
+msgstr "(Pole kasutusel)"
 
 #: src/Objects/ListPrefix.vala:54
 msgid " • List item"
-msgstr ""
+msgstr " • Loendikirje"
 
 #: src/Objects/ListPrefix.vala:55
 msgid " - List item"
-msgstr ""
+msgstr " - Loendikirje"
 
 #: src/Objects/ListPrefix.vala:56
 msgid " ~ List item"
-msgstr ""
+msgstr " ~ Loendikirje"
 
 #: src/Objects/ListPrefix.vala:57
 msgid " . List item"
-msgstr ""
+msgstr " . Loendikirje"
 
 #. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
@@ -142,19 +144,19 @@ msgstr "Unustasid pealkirja!"
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
 #: src/Objects/Themes.vala:66 src/Objects/Themes.vala:78
 msgid "Blueberry"
-msgstr ""
+msgstr "Mustikas"
 
 #: src/Objects/Themes.vala:67
 msgid "Mint"
-msgstr ""
+msgstr "Mündiroheline"
 
 #: src/Objects/Themes.vala:68
 msgid "Lime"
-msgstr ""
+msgstr "Laimiroheline"
 
 #: src/Objects/Themes.vala:69
 msgid "Banana"
-msgstr ""
+msgstr "Banaanikollane"
 
 #: src/Objects/Themes.vala:70
 msgid "Orange"
@@ -261,11 +263,11 @@ msgstr "Minu kallis päevik,"
 
 #: src/Utils/Random.vala:43
 msgid "Have a nice day! :)"
-msgstr ""
+msgstr "Head päeva! :)"
 
 #: src/Utils/Random.vala:44
 msgid "My meds schedule"
-msgstr ""
+msgstr "Minu ravimite võtmise ajakava"
 
 #: src/Utils/Random.vala:45
 msgid "Household chores"
@@ -431,6 +433,13 @@ msgid ""
 "I hope my little app brings you a lot of joy\n"
 "Have a great day!🎇\n"
 msgstr ""
+"Oled leidnud kuldse märkmekleepsu!\n"
+"\n"
+"HULL LUGU, AGA TÕSI: Selle sõnumi kuvamise võimalus on üks tuhandest!\n"
+"No ega keegi sind vist ei usu ;)\n"
+"\n"
+"I hope my little app brings you a lot of joy\n"
+"Head päeva!🎇\n"
 
 #: src/Views/PreferencesView.vala:59
 msgid "List item prefix"
@@ -455,7 +464,7 @@ msgstr ""
 
 #: src/Views/PreferencesView.vala:112
 msgid "Restore the last deleted sticky note"
-msgstr ""
+msgstr "Taasta viimatikustutatud märkmekleeps"
 
 #: src/Views/PreferencesView.vala:143
 msgid "Show notes on log in"
@@ -475,23 +484,23 @@ msgstr "Sulge"
 
 #: src/Views/PreferencesView.vala:174
 msgid "Close preferences"
-msgstr ""
+msgstr "Sulge eelistused"
 
 #: src/Widgets/ActionBar.vala:49
 msgid "Delete sticky note"
-msgstr ""
+msgstr "Kustuta märkekleeps"
 
 #: src/Widgets/ActionBar.vala:63
 msgid "Toggle list"
-msgstr ""
+msgstr "Lülita loend sisse/välja"
 
 #: src/Widgets/ActionBar.vala:77
 msgid "Insert emoji"
-msgstr ""
+msgstr "Lisa emoji"
 
 #: src/Widgets/ActionBar.vala:91
 msgid "Preferences for this sticky note"
-msgstr ""
+msgstr "Selle märkmekleepsu eelistused"
 
 #. TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
 #: src/Widgets/EditableLabel.vala:40
