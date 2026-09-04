@@ -38,7 +38,7 @@
     <url type="homepage">https://codeberg.org/@PUBLISHER@/@APP_NAME@</url>
     <url type="bugtracker">https://codeberg.org/@PUBLISHER@/@APP_NAME@/issues</url>
     <url type="help">https://codeberg.org/@PUBLISHER@/@APP_NAME@/wiki</url>
-    <url type="translate">https://codeberg.org/@PUBLISHER@/@APP_NAME@/blob/main/po/README.md</url>
+    <url type="translate">https://translate.codeberg.org/projects/elly-code/jorts</url>
     <url type="donation">https://ko-fi.com/teamcons/tip</url>
     <url type="vcs-browser">https://codeberg.org/@PUBLISHER@/@APP_NAME@</url>
 
