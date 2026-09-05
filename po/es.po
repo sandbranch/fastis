@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2026-09-05 13:21+0000\n"
+"PO-Revision-Date: 2026-09-05 17:10+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
 "jorts/es/>\n"
@@ -371,7 +371,7 @@ msgstr "Aficiones para probar"
 
 #: src/Utils/Random.vala:69
 msgid "Who would win against Goku"
-msgstr "¿Quién podría vencer a Goku?"
+msgstr "Rivales capaces de ganar a Goku"
 
 #: src/Utils/Random.vala:70
 msgid "To plant in the garden"
