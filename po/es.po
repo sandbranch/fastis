@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2026-09-04 20:09+0000\n"
+"PO-Revision-Date: 2026-09-05 13:21+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
 "jorts/es/>\n"
@@ -39,7 +39,7 @@ msgstr "Nueva nota adhesiva"
 #. Alternate way to access preferences
 #: data/jorts.desktop.in.in:22 src/Widgets/TextView.vala:81
 msgid "Show Preferences"
-msgstr "Mostrar preferencias"
+msgstr "Mostrar los ajustes"
 
 #: data/jorts.metainfo.xml.in.in:12
 msgid ""
@@ -117,7 +117,7 @@ msgstr "Crear una nueva nota"
 
 #: src/Application.vala:232
 msgid "Show preferences"
-msgstr "Mostrar preferencias"
+msgstr "Mostrar los ajustes"
 
 #: src/Objects/ListPrefix.vala:53
 msgid "(Disabled)"
