@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2026-09-04 20:09+0000\n"
+"PO-Revision-Date: 2026-09-06 15:09+0000\n"
 "Last-Translator: Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>\n"
 "Language-Team: Estonian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/et/>\n"
@@ -61,29 +61,35 @@ msgstr "Funktsionaalsused on:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
-msgstr ""
+msgstr "Värviline: üksteist üsna pastelset kujundust"
 
 #: data/jorts.metainfo.xml.in.in:16
 msgid "Cute: Each new note has a funny or cute random (editable) title"
-msgstr ""
+msgstr "Nunnu: igal märkmekleepsul on naljakas või vahva (muudetav) pealkiri"
 
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
 msgstr ""
+"Lläbimõeldud: Jorts annab endast parima, et kasutamine oleks mugav ja seda "
+"alati!"
 
 #: data/jorts.metainfo.xml.in.in:18
 msgid "Private: Try the scribbles mode!"
-msgstr ""
+msgstr "Privaatne: proovi kritseldusrežiimi!"
 
 #: data/jorts.metainfo.xml.in.in:20
 msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
 msgstr ""
+"Rakenduse võid paigaldada ka Windowsis ja selleks pole peakasutaja õigusi "
+"vaja. Saad seda isegi tööl teha!"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
+"See rakendus on loodud armastuse ja hoolikusega ning ilma tehisaru "
+"sekkumiseta."
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
@@ -93,7 +99,7 @@ msgstr "Mustikakarva märkmekleeps"
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
-msgstr ""
+msgstr "Kardad, et keegi piilub üle sinu õla? Proovi kritseldusrežiimi!"
 
 #: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
@@ -160,65 +166,65 @@ msgstr "Banaanikollane"
 
 #: src/Objects/Themes.vala:70
 msgid "Orange"
-msgstr ""
+msgstr "Oranž"
 
 #: src/Objects/Themes.vala:71
 msgid "Strawberry"
-msgstr ""
+msgstr "Maasikas"
 
 #: src/Objects/Themes.vala:72
 msgid "Bubblegum"
-msgstr ""
+msgstr "Närimiskumm"
 
 #: src/Objects/Themes.vala:73
 msgid "Grape"
-msgstr ""
+msgstr "Viinamari"
 
 #: src/Objects/Themes.vala:74
 msgid "Cocoa"
-msgstr ""
+msgstr "Kakao"
 
 #: src/Objects/Themes.vala:75
 msgid "Slate"
-msgstr ""
+msgstr "Kivi"
 
 #: src/Objects/Themes.vala:76
 msgid "Latte"
-msgstr ""
+msgstr "Piimakohv"
 
 #: src/Objects/Themes.vala:77
 msgid "No preference, random each time"
-msgstr ""
+msgstr "Eelistust pole, iga kord näed juhuslikku valikut"
 
 #: src/Utils/Autostart.vala:25
 msgid "Set Jorts to start with the computer"
-msgstr ""
+msgstr "Seadista Jorts käivituma koos arvutiga"
 
 #: src/Utils/Autostart.vala:42
 msgid "Remove Jorts from system autostart"
-msgstr ""
+msgstr "Lõpeta Jortsi käivitumine koos arvutiga"
 
 #. TRANSLATORS: The below strings are for random titles in new sticky notes. Please keep short!
 #. It does not need to match source 1:1 - avoid anything that could be rude or cold sounding
 #: src/Utils/Random.vala:27
 msgid "All my best friends"
-msgstr ""
+msgstr "Kõik mu parimad sõbrad"
 
 #: src/Utils/Random.vala:28
 msgid "My secret recipe"
-msgstr ""
+msgstr "Minu salajane retsept"
 
 #: src/Utils/Random.vala:29
 msgid "My todo list"
-msgstr ""
+msgstr "Minu tegemiste loend"
 
 #: src/Utils/Random.vala:30
 msgid "Super secret to not tell anyone"
-msgstr ""
+msgstr "Ülisalajane, ära räägi teistele"
 
 #: src/Utils/Random.vala:31
 msgid "My grocery list"
-msgstr ""
+msgstr "Minu ostuloend"
 
 #. TRANSLATORS: What is meant are reflective thoughts, random thoughts
 #: src/Utils/Random.vala:33
@@ -227,19 +233,19 @@ msgstr "Lennult tulnud mõtted"
 
 #: src/Utils/Random.vala:34
 msgid "My fav fanfics"
-msgstr ""
+msgstr "Minu lemmik fännikirjandus"
 
 #: src/Utils/Random.vala:35
 msgid "My fav dinosaurs"
-msgstr ""
+msgstr "Minu lemmikdinosaurus"
 
 #: src/Utils/Random.vala:36
 msgid "My evil mastermind plan"
-msgstr ""
+msgstr "Minu kurja geeniuse plaan"
 
 #: src/Utils/Random.vala:37
 msgid "What made me smile today"
-msgstr ""
+msgstr "See ajas mind täna naerma"
 
 #: src/Utils/Random.vala:38
 msgid "Hello world!"
@@ -247,11 +253,11 @@ msgstr "Tere maailm!"
 
 #: src/Utils/Random.vala:39
 msgid "New sticky, new me"
-msgstr ""
+msgstr "Uus märkekleeps, uus mina"
 
 #: src/Utils/Random.vala:40
 msgid "Pirate treasure location"
-msgstr ""
+msgstr "Piraatide varandus on siin"
 
 #: src/Utils/Random.vala:41
 msgid "To remember"
@@ -275,39 +281,39 @@ msgstr "Kodused toimetused"
 
 #: src/Utils/Random.vala:46
 msgid "My cats favourite mischiefs"
-msgstr ""
+msgstr "Minu kasside parimad vembud"
 
 #: src/Utils/Random.vala:47
 msgid "My dogs favourite toys"
-msgstr ""
+msgstr "Minu koerte lemmikmänguasjad"
 
 #: src/Utils/Random.vala:48
 msgid "How cool my birds are"
-msgstr ""
+msgstr "Kui vahva on minu linnud"
 
 #: src/Utils/Random.vala:49
 msgid "Suspects in the Last Cookie affair"
-msgstr ""
+msgstr "Kahtlusalused, kes minu küpsised ära sõid"
 
 #: src/Utils/Random.vala:50
 msgid "Words my parrots know"
-msgstr ""
+msgstr "Minu papagoi teab neid sõnu"
 
 #: src/Utils/Random.vala:51
 msgid "Original compliments to give out"
-msgstr ""
+msgstr "Originaalsed kiidusõnad, mida öelda"
 
 #: src/Utils/Random.vala:52
 msgid "My dream Pokemon team"
-msgstr ""
+msgstr "Minu unistuste Pokemoni tiim"
 
 #: src/Utils/Random.vala:53
 msgid "My little notes"
-msgstr ""
+msgstr "Minu pisikesed märkmed"
 
 #: src/Utils/Random.vala:54
 msgid "Surprise gift list"
-msgstr ""
+msgstr "Üllatuskinkide loend"
 
 #: src/Utils/Random.vala:55
 msgid "Brainstorming notes"
@@ -315,113 +321,113 @@ msgstr "Mõttetalgute märkmed"
 
 #: src/Utils/Random.vala:56
 msgid "To bring to the party"
-msgstr ""
+msgstr "See võta peole kaasa"
 
 #: src/Utils/Random.vala:57
 msgid "My amazing mixtape"
-msgstr ""
+msgstr "Minu fantastiline esitusloend"
 
 #: src/Utils/Random.vala:58
 msgid "Margin scribbles"
-msgstr ""
+msgstr "Kritseldused äärtel"
 
 #: src/Utils/Random.vala:59
 msgid "My fav songs to sing along"
-msgstr ""
+msgstr "Minu lemmiklaulud kaasalaulmiseks"
 
 #: src/Utils/Random.vala:60
 msgid "When to water which plant"
-msgstr ""
+msgstr "Taimede kastmise ajad"
 
 #: src/Utils/Random.vala:61
 msgid "Top 10 anime betrayals"
-msgstr ""
+msgstr "10 parimat pettust animes"
 
 #: src/Utils/Random.vala:62
 msgid "Amazing ascii art!"
-msgstr ""
+msgstr "Suurepärane kriipsukunst!"
 
 #: src/Utils/Random.vala:63
 msgid "For the barbecue"
-msgstr ""
+msgstr "Grillimiseks kaasa"
 
 #: src/Utils/Random.vala:64
 msgid "My favourite bands"
-msgstr ""
+msgstr "Minu lemmikbändid"
 
 #: src/Utils/Random.vala:65
 msgid "Best ingredients for salad"
-msgstr ""
+msgstr "Parimad koostisosad salati jaoks"
 
 #: src/Utils/Random.vala:66
 msgid "Books to read"
-msgstr ""
+msgstr "Raamatud lugemiseks"
 
 #: src/Utils/Random.vala:67
 msgid "Places to visit"
-msgstr ""
+msgstr "Kohad külastamiseks"
 
 #: src/Utils/Random.vala:68
 msgid "Hobbies to try out"
-msgstr ""
+msgstr "Hobid, mida peaks proovima"
 
 #: src/Utils/Random.vala:69
 msgid "Who would win against Goku"
-msgstr ""
+msgstr "Kes võidaks Gokut"
 
 #: src/Utils/Random.vala:70
 msgid "To plant in the garden"
-msgstr ""
+msgstr "Aeda peaks istutama seda ja teist"
 
 #: src/Utils/Random.vala:71
 msgid "Meals this week"
-msgstr ""
+msgstr "Selle nädala söögisedel"
 
 #: src/Utils/Random.vala:72
 msgid "Everyone's pizza order"
-msgstr ""
+msgstr "Tellime kõigile pitsat"
 
 #: src/Utils/Random.vala:73
 msgid "Today selfcare to do"
-msgstr ""
+msgstr "Enese eest hoolitsemine tänaseks"
 
 #: src/Utils/Random.vala:74
 msgid "Important affirmations to remember"
-msgstr ""
+msgstr "Seda olulist peaksid iseendale kinnitama"
 
 #: src/Utils/Random.vala:75
 msgid "The coolest linux apps"
-msgstr ""
+msgstr "Kõige ägedamad Linuxi rakendused"
 
 #: src/Utils/Random.vala:76
 msgid "My favourite dishes"
-msgstr ""
+msgstr "Minu lemmiktoidud"
 
 #: src/Utils/Random.vala:77
 msgid "My funniest jokes"
-msgstr ""
+msgstr "Minu parimad naljad"
 
 #: src/Utils/Random.vala:78
 msgid "The perfect breakfast"
-msgstr ""
+msgstr "Ideaalne hommikusöök"
 
 #: src/Utils/Random.vala:79
 msgid "What makes me smile"
-msgstr ""
+msgstr "See ajab mind naerma"
 
 #: src/Utils/Random.vala:80
 msgid "Most interesting characters"
-msgstr ""
+msgstr "Kõige põnevamad tegelaskujud"
 
 #: src/Utils/Random.vala:81
 msgid "Activities to do with friends"
-msgstr ""
+msgstr "Seda peaks sõpradega tegema"
 
 #. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
 #. You can skip if too much, but i would prefer addressing people in their native language
 #: src/Utils/Random.vala:120
 msgid "🔥WOW Congratulations!🔥"
-msgstr ""
+msgstr "🔥ON VAST LUGU, õnnitlused!🔥"
 
 #: src/Utils/Random.vala:122
 msgid ""
@@ -443,16 +449,16 @@ msgstr ""
 
 #: src/Views/PreferencesView.vala:59
 msgid "List item prefix"
-msgstr ""
+msgstr "Loendikirje eesliide"
 
 #: src/Views/PreferencesView.vala:77
 msgid "Scribble unfocused notes (Ctrl+H)"
-msgstr ""
+msgstr "Kui märkmekleepsul pole fookust, siis muuda ta kritselduseks (Ctrl+H)"
 
 #. TRANSLATORS: Instead of bottom bar you can also use "Action bar" or "button bar"
 #: src/Views/PreferencesView.vala:95
 msgid "Hide bottom bar (Ctrl+T)"
-msgstr ""
+msgstr "Peida alumine nupuriba (Ctrl+T)"
 
 #. *********************************************
 #. Restore_last
@@ -460,7 +466,7 @@ msgstr ""
 #. TRANSLATORS: Button to restore sticky notes the application
 #: src/Views/PreferencesView.vala:109
 msgid "Restore note"
-msgstr ""
+msgstr "Taasta märge"
 
 #: src/Views/PreferencesView.vala:112
 msgid "Restore the last deleted sticky note"
@@ -468,11 +474,11 @@ msgstr "Taasta viimatikustutatud märkmekleeps"
 
 #: src/Views/PreferencesView.vala:143
 msgid "Show notes on log in"
-msgstr ""
+msgstr "Näita märkmeid sisselogimisel"
 
 #: src/Views/PreferencesView.vala:144
 msgid "May be out of sync with system settings in some cases"
-msgstr ""
+msgstr "Mõnel juhul võib sünkroonist välja minna"
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
@@ -505,65 +511,65 @@ msgstr "Selle märkmekleepsu eelistused"
 #. TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
 #: src/Widgets/EditableLabel.vala:40
 msgid "Click to edit the title"
-msgstr ""
+msgstr "Pealkirja muutmiseks klõpsi"
 
 #: src/Widgets/HyperTextView.vala:238
 msgid "Follow Link"
-msgstr ""
+msgstr "Järgi linki"
 
 #: src/Widgets/HyperTextView.vala:239
 msgid "Control + Click"
-msgstr ""
+msgstr "Control + Klõps"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
 msgid "Default"
-msgstr ""
+msgstr "Vaikimisi"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
 msgid "Use default text font"
-msgstr ""
+msgstr "Kasuta teksti jaoks vakimisi kirjatüüpi"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:49
 msgid "Monospace"
-msgstr ""
+msgstr "Fikseeritud tähelaiusega"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:52
 msgid "Use monospaced font"
-msgstr ""
+msgstr "Kasuta fikseeritud tähelaiusega kirjatüüpi"
 
 #. TRANSLATORS: %d is replaced by a number. Ex: 100, to display 100%
 #. It must stay as "%d" in the translation so the app can replace it with the current zoom level.
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:24
 #, c-format
 msgid "%d%%"
-msgstr ""
+msgstr "%d%%"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:48
 msgid "Zoom out"
-msgstr ""
+msgstr "Suumi välja"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:56
 msgid "Default zoom level"
-msgstr ""
+msgstr "Vaikimisi suumitase"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:64
 msgid "Zoom in"
-msgstr ""
+msgstr "Suumi sisse"
 
 #: src/Widgets/TextView.vala:86
 msgid "Quit Jorts"
-msgstr ""
+msgstr "Sulge Jorts"
 
 #. ******************************************
 #. HEADERBAR BS
 #. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
 msgid "Preferences - Jorts"
-msgstr ""
+msgstr "Eelistused - Jorts"
 
 #: src/Windows/PreferenceWindow.vala:40
 msgid "<b>Preferences for your Jorts</b>"
-msgstr ""
+msgstr "<b>Sinu Jortside eelistused</b>"
 
 #. TRANSLATORS: "%s" is replaced by a specific sticky note title
 #. Ex: "To remember - Jorts"
@@ -571,12 +577,12 @@ msgstr ""
 #: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
 #, c-format
 msgid "%s - Jorts (Development)"
-msgstr ""
+msgstr "%s - Jorts (arendusversioon)"
 
 #: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
 #, c-format
 msgid "%s - Jorts"
-msgstr ""
+msgstr "%s - Jorts"
 
 #~ msgid "Sticky note"
 #~ msgstr "Märkmekleeps"
