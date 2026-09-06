@@ -78,33 +78,19 @@ The app writes to it everytime there is a sticky note change
 
 <br/>
 
-### If installed from flathub (if you are not on elementary OS)
+### If installed from a flatpak (Flathub or elementary OS)
 
 You can get it all by entering in the search bar of your file explorer:
 
-~/.var/app/page.codeberg.ellie_commons.jorts/data/page.codeberg.ellie_commons.jorts/
+~/.var/app/page.codeberg.elly_code.jorts/data/
 
 Or typing the below in a terminal, to move it to your Home folder:
 
 ```bash
-cp ~/.var/app/page.codeberg.ellie_commons.jorts/data/page.codeberg.ellie_commons.jorts/saved_data.json ~/
+cp ~/.var/app/page.codeberg.elly_code.jorts/data/saved_data.json ~/
 ```
 
 <br/>
-
-### If installed from elementary OS appcenter
-
-The app id is slightly different
-
-Enter the path:
-
-~/.var/app/page.codeberg.elly_code.jorts/data/page.codeberg.elly_code.jorts/
-
-Or the command:
-
-```bash
-cp ~/.var/app/page.codeberg.elly_code.jorts/data/page.codeberg.elly_code.jorts/saved_data.json ~/
-```
 
 
 ### WINDOWS
@@ -116,6 +102,6 @@ Paste in the explorer window:
 
 ### UNSUPPORTED PACKAGINGS
 
-Check out in ~/.local/share
+Check out in ~/.local/share/page.codeberg.elly_code.jorts/
 
 It likely is there
