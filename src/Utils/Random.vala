@@ -127,7 +127,7 @@ Nobody will believe you hehehe ;)
 I hope my little app brings you a lot of joy
 Have a great day!🎇
 """);
-        blank_slate.theme = Jorts.Themes.BANANA;
+        blank_slate.theme = Jorts.Themes.GOLDEN;
         return true;
 
     }
