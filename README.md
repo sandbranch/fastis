@@ -82,7 +82,9 @@ The app writes to it everytime there is a sticky note change
 
 You can get it all by entering in the search bar of your file explorer:
 
+```
 ~/.var/app/page.codeberg.elly_code.jorts/data/
+```
 
 Or typing the below in a terminal, to move it to your Home folder:
 
@@ -96,12 +98,18 @@ cp ~/.var/app/page.codeberg.elly_code.jorts/data/saved_data.json ~/
 ### WINDOWS
 
 Paste in the explorer window:
-
+```
 %localappdata%\page.codeberg.elly_code.jorts\
-
+```
+<br/>
 
 ### UNSUPPORTED PACKAGINGS
 
-Check out in ~/.local/share/page.codeberg.elly_code.jorts/
+Check out in 
+
+```
+~/.local/share/page.codeberg.elly_code.jorts/
+```
 
 It likely is there
+<br/>
