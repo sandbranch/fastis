@@ -205,10 +205,6 @@ window.themed editablelabel.editing {
     border-color: var(--accent_color_700);
 }
 
-window.themed:backdrop editablelabel {
-    color: rgb(from var(--accent_color_900) r g b / calc(alpha * 0.75));
-}
-
 window.themed:backdrop editablelabel,
 window.themed:backdrop actionbar,
 window.themed:backdrop actionbar image {
