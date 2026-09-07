@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2026-09-05 14:20+0000\n"
+"PO-Revision-Date: 2026-09-07 08:53+0000\n"
 "Last-Translator: teamcons <teamcons@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/elly-code/"
 "jorts/de/>\n"
@@ -335,7 +335,7 @@ msgstr "Meine Lieblingslieder zum Mitsingen"
 
 #: src/Utils/Random.vala:60
 msgid "When to water which plant"
-msgstr "Wann ist welche Pflanze zu gießen?"
+msgstr "Wann welche Pflanze gegossen werden muss"
 
 #: src/Utils/Random.vala:61
 msgid "Top 10 anime betrayals"
@@ -371,7 +371,7 @@ msgstr "Hobbys zum Ausprobieren"
 
 #: src/Utils/Random.vala:69
 msgid "Who would win against Goku"
-msgstr "Wer würde gegen Goku gewinnen?"
+msgstr "Wer würde gegen Goku gewinnen"
 
 #: src/Utils/Random.vala:70
 msgid "To plant in the garden"
@@ -563,7 +563,7 @@ msgstr "Jorts beenden"
 #. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
 msgid "Preferences - Jorts"
-msgstr "Präferenzen - Jorts!"
+msgstr "Präferenzen - Jorts"
 
 #: src/Windows/PreferenceWindow.vala:40
 msgid "<b>Preferences for your Jorts</b>"

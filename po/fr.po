@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2026-09-06 15:09+0000\n"
+"PO-Revision-Date: 2026-09-07 08:53+0000\n"
 "Last-Translator: teamcons <teamcons@noreply.codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/elly-code/"
 "jorts/fr/>\n"
@@ -52,17 +52,17 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
-msgstr "Caractéristiques:"
+msgstr "Caractéristiques :"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
-msgstr "Coloré: Onze jolis thèmes pastel"
+msgstr "Coloré : Onze jolis thèmes pastel"
 
 #: data/jorts.metainfo.xml.in.in:16
 msgid "Cute: Each new note has a funny or cute random (editable) title"
 msgstr ""
 "Sympathique : Chaque nouvelle note porte un titre aléatoire amusant ou "
-"mignon (modifiable)."
+"mignon (modifiable)"
 
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
@@ -78,9 +78,9 @@ msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
 msgstr ""
-" Un programme d'installation pour Windows est également disponible, et ne "
+"Un programme d'installation pour Windows est également disponible, et ne "
 "nécessite aucun droit d'administrateur. Du coup, tu peux même l'utiliser au "
-"travail !"
+"travail !"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
@@ -141,7 +141,7 @@ msgstr " . Élement de liste"
 #. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
 msgid "Forgot title!"
-msgstr "Titre oublié!"
+msgstr "Titre oublié !"
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
