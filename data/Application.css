@@ -173,6 +173,7 @@ window.devel {
 	border-color: @warning_color;
 }
 
-window.goldensticky {
-    background: linear-gradient(145deg, #DFBB42, #FBEA93, #A16E25);
+window.golden {
+    background: linear-gradient(110deg, #A16E25, #FBEA93, #DFBB42,
+				                    	#A16E25, #FBEA93, #DFBB42);
 }
