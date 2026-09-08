@@ -44,7 +44,7 @@ public enum Jorts.Themes {
             case SLATE:         return "SLATE";
             case LATTE:         return "LATTE";
             case IDK:           return (Jorts.Themes.random_theme (NoteData.latest_theme)).to_string ();
-            case GOLDEN:        return "goldensticky";
+            case GOLDEN:        return "golden";
             default: return "BLUEBERRY";
         }
     }
@@ -77,6 +77,7 @@ public enum Jorts.Themes {
             case SLATE:         return _("Slate");
             case LATTE:         return _("Latte");
             case IDK:           return _("No preference, random each time");
+            //case GOLDEN:        return _("Golden");
             default:            return _("Blueberry");
         }
     }
