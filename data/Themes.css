@@ -118,7 +118,7 @@
     --accent-color: color-mix(in srgb, @LATTE_300, @LATTE_500 25%);
 }
 
-.goldensticky:root {
+.golden:root {
     --accent_color_100: @BANANA_100;
     --accent_color_300: @BANANA_300;
     --accent_color_500: @BANANA_500;
