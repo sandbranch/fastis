@@ -1,16 +1,20 @@
+# Xapitonov <xapitonov@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-03 20:11+0000\n"
-"PO-Revision-Date: 2025-04-06 17:02+0400\n"
-"Last-Translator: Kultyapov Andrey <camellan@yandex.ru>\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-15 23:43+0000\n"
+"Last-Translator: Xapitonov <xapitonov@noreply.codeberg.org>\n"
+"Language-Team: Russian <https://translate.codeberg.org/projects/elly-code/"
+"jorts/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Weblate 2026.8.1\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -18,7 +22,7 @@ msgstr "Jorts"
 
 #: data/jorts.desktop.in.in:5
 msgid "Sticky notes"
-msgstr "Стикеры для заметок"
+msgstr "Липкие заметки"
 
 #: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
@@ -26,152 +30,151 @@ msgstr "Пишите на маленьких разноцветных квадр
 
 #: data/jorts.desktop.in.in:12
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
-msgstr ""
-"текст; простой;text;plain;plaintext;notepad;notes;sticky;post-"
-"it;текст;блокнот;заметка;заметки;"
+msgstr "текст;обычный;простой текст;блокнот;заметки;липкие;стикеры;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
 #: data/jorts.desktop.in.in:17 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
-msgstr "Новый стикер"
+msgstr "Новая липкая заметка"
 
 #. Alternate way to access preferences
 #: data/jorts.desktop.in.in:22 src/Widgets/TextView.vala:81
-#, fuzzy
 msgid "Show Preferences"
-msgstr "Предпочтения"
+msgstr "Показать настройки"
 
 #: data/jorts.metainfo.xml.in.in:12
 msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
 msgstr ""
+"Ни джинсы, ни шорты — прямо как джорты! Продуманное небольшое приложение для "
+"липких заметок, позволяющее отображать на экране любую краткосрочную "
+"информацию."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
-msgstr "Включенные функции:"
+msgstr "Возможности:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
-msgstr ""
+msgstr "Разноцветные: одиннадцать красивых пастельных тем"
 
 #: data/jorts.metainfo.xml.in.in:16
 msgid "Cute: Each new note has a funny or cute random (editable) title"
 msgstr ""
-"Симпатичная: каждая новая нота имеет смешное или милое случайное "
-"(редактируемое) название"
+"Милые: каждая новая заметка получает забавный или милый случайный "
+"редактируемый заголовок"
 
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
-msgstr ""
+msgstr "Продуманные: Jorts всегда старается быть удобным в использовании!"
 
 #: data/jorts.metainfo.xml.in.in:18
-#, fuzzy
 msgid "Private: Try the scribbles mode!"
-msgstr "Частное лицо: Попробуйте режим каракулей!"
+msgstr "Конфиденциальные: попробуйте режим каракулей!"
 
 #: data/jorts.metainfo.xml.in.in:20
 msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
 msgstr ""
+"Также доступны установщики для Windows, которым не требуются права "
+"администратора. Так что вы можете использовать приложение даже на работе!"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
-msgstr ""
+msgstr "Это приложение создано с любовью и без участия каких-либо LLM."
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
-msgstr "Стикер с темой «Черника»"
+msgstr "Липкая заметка с темой \"Черника\""
 
 #: data/jorts.metainfo.xml.in.in:80
-#, fuzzy
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
 msgstr ""
-"Трансляция? Боитесь, что кто-то заглянет вам через плечо? Попробуйте режим "
-"рисования!"
+"Ведёте трансляцию? Боитесь, что кто-то заглянет вам через плечо? Попробуйте "
+"режим каракулей!"
 
 #: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
-msgstr "Смотрите! Искусство Ascii в стикерах!"
+msgstr "Смотрите! ASCII-арт в липкой заметке!"
 
 #: data/jorts.metainfo.xml.in.in:88
 msgid "The preferences dialog in light mode"
-msgstr "Диалог настроек в режиме освещения"
+msgstr "Диалог настроек в светлом режиме"
 
 #: data/jorts.metainfo.xml.in.in:92
 msgid "The preferences dialog in dark mode"
-msgstr "Диалог настроек в темном режиме"
+msgstr "Диалог настроек в тёмном режиме"
 
 #: src/Application.vala:231
 msgid "Create a new note"
-msgstr "Создайте новую заметку"
+msgstr "Создать новую заметку"
 
 #: src/Application.vala:232
 msgid "Show preferences"
-msgstr "Показать предпочтения"
+msgstr "Показать настройки"
 
 #: src/Objects/ListPrefix.vala:53
 msgid "(Disabled)"
-msgstr ""
+msgstr "(Отключено)"
 
 #: src/Objects/ListPrefix.vala:54
 msgid " • List item"
-msgstr ""
+msgstr " • Элемент списка"
 
 #: src/Objects/ListPrefix.vala:55
 msgid " - List item"
-msgstr ""
+msgstr " - Элемент списка"
 
 #: src/Objects/ListPrefix.vala:56
 msgid " ~ List item"
-msgstr ""
+msgstr " ~ Элемент списка"
 
 #: src/Objects/ListPrefix.vala:57
 msgid " . List item"
-msgstr ""
+msgstr " . Элемент списка"
 
 #. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
-#, fuzzy
 msgid "Forgot title!"
-msgstr "Изменить название"
+msgstr "Забыли заголовок!"
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
 #: src/Objects/Themes.vala:66 src/Objects/Themes.vala:78
 msgid "Blueberry"
-msgstr "Черничный"
+msgstr "Черника"
 
 #: src/Objects/Themes.vala:67
 msgid "Mint"
-msgstr "Мятный"
+msgstr "Мята"
 
 #: src/Objects/Themes.vala:68
 msgid "Lime"
-msgstr "Лаймовый"
+msgstr "Лайм"
 
 #: src/Objects/Themes.vala:69
 msgid "Banana"
-msgstr "Банановый"
+msgstr "Банан"
 
 #: src/Objects/Themes.vala:70
 msgid "Orange"
-msgstr "Апельсиновый"
+msgstr "Апельсин"
 
 #: src/Objects/Themes.vala:71
 msgid "Strawberry"
-msgstr "Клубничный"
+msgstr "Клубника"
 
 #: src/Objects/Themes.vala:72
 msgid "Bubblegum"
-msgstr "Бубльгум"
+msgstr "Жевательная резинка"
 
 #: src/Objects/Themes.vala:73
 msgid "Grape"
-msgstr "Виноградный"
+msgstr "Виноград"
 
 #: src/Objects/Themes.vala:74
 msgid "Cocoa"
@@ -179,57 +182,54 @@ msgstr "Какао"
 
 #: src/Objects/Themes.vala:75
 msgid "Slate"
-msgstr "Каменно-серый"
+msgstr "Сланец"
 
 #: src/Objects/Themes.vala:76
 msgid "Latte"
-msgstr ""
+msgstr "Латте"
 
 #: src/Objects/Themes.vala:77
 msgid "No preference, random each time"
-msgstr ""
+msgstr "Без предпочтений, каждый раз случайный вариант"
 
 #: src/Utils/Autostart.vala:25
 msgid "Set Jorts to start with the computer"
-msgstr "Установите Jorts для запуска с компьютера"
+msgstr "Запускать Jorts вместе с компьютером"
 
 #: src/Utils/Autostart.vala:42
 msgid "Remove Jorts from system autostart"
-msgstr "Удалите Jorts из автозапуска системы"
+msgstr "Удалить Jorts из автозапуска системы"
 
 #. TRANSLATORS: The below strings are for random titles in new sticky notes. Please keep short!
 #. It does not need to match source 1:1 - avoid anything that could be rude or cold sounding
 #: src/Utils/Random.vala:27
-#, fuzzy
 msgid "All my best friends"
-msgstr "Мои лучшие друзья"
+msgstr "Все мои лучшие друзья"
 
 #: src/Utils/Random.vala:28
-#, fuzzy
 msgid "My secret recipe"
-msgstr "Мой супер вкусный секретный рецепт"
+msgstr "Мой секретный рецепт"
 
 #: src/Utils/Random.vala:29
 msgid "My todo list"
-msgstr "Список дел"
+msgstr "Мой список дел"
 
 #: src/Utils/Random.vala:30
 msgid "Super secret to not tell anyone"
-msgstr "Супер секрет, о котором никому нельзя рассказывать"
+msgstr "Суперсекретное, о чём нельзя никому рассказывать"
 
 #: src/Utils/Random.vala:31
 msgid "My grocery list"
-msgstr "Список покупок"
+msgstr "Мой список покупок"
 
 #. TRANSLATORS: What is meant are reflective thoughts, random thoughts
 #: src/Utils/Random.vala:33
-#, fuzzy
 msgid "Shower thoughts"
-msgstr "Что у меня на душе"
+msgstr "Мысли в душе"
 
 #: src/Utils/Random.vala:34
 msgid "My fav fanfics"
-msgstr "Мой любимый фанфик"
+msgstr "Мои любимые фанфики"
 
 #: src/Utils/Random.vala:35
 msgid "My fav dinosaurs"
@@ -237,11 +237,11 @@ msgstr "Мои любимые динозавры"
 
 #: src/Utils/Random.vala:36
 msgid "My evil mastermind plan"
-msgstr "Мой гениальный план"
+msgstr "Мой коварный план"
 
 #: src/Utils/Random.vala:37
 msgid "What made me smile today"
-msgstr "Что меня сегодня порадовало"
+msgstr "Что сегодня заставило меня улыбнуться"
 
 #: src/Utils/Random.vala:38
 msgid "Hello world!"
@@ -249,16 +249,15 @@ msgstr "Привет, мир!"
 
 #: src/Utils/Random.vala:39
 msgid "New sticky, new me"
-msgstr "Новый стикер"
+msgstr "Новая заметка — новый я"
 
 #: src/Utils/Random.vala:40
-#, fuzzy
 msgid "Pirate treasure location"
-msgstr "Спрятанные пиратские сокровища"
+msgstr "Местонахождение пиратского клада"
 
 #: src/Utils/Random.vala:41
 msgid "To remember"
-msgstr ""
+msgstr "Не забыть"
 
 #: src/Utils/Random.vala:42
 msgid "Dear Diary,"
@@ -274,45 +273,43 @@ msgstr "Расписание приёма лекарств"
 
 #: src/Utils/Random.vala:45
 msgid "Household chores"
-msgstr "Домашние обязанности"
+msgstr "Домашние дела"
 
 #: src/Utils/Random.vala:46
-#, fuzzy
 msgid "My cats favourite mischiefs"
-msgstr "Любимые игрушки моей собаки"
+msgstr "Любимые проделки моих кошек"
 
 #: src/Utils/Random.vala:47
 msgid "My dogs favourite toys"
-msgstr "Любимые игрушки моей собаки"
+msgstr "Любимые игрушки моих собак"
 
 #: src/Utils/Random.vala:48
 msgid "How cool my birds are"
-msgstr "Какие классные у меня птички"
+msgstr "Какие у меня классные птицы"
 
 #: src/Utils/Random.vala:49
 msgid "Suspects in the Last Cookie affair"
-msgstr "Кто взял последнюю печеньку"
+msgstr "Подозреваемые по делу об исчезновении последнего печенья"
 
 #: src/Utils/Random.vala:50
 msgid "Words my parrots know"
 msgstr "Слова, которые знают мои попугаи"
 
 #: src/Utils/Random.vala:51
-#, fuzzy
 msgid "Original compliments to give out"
-msgstr "Список комплиментов"
+msgstr "Оригинальные комплименты"
 
 #: src/Utils/Random.vala:52
 msgid "My dream Pokemon team"
-msgstr "Моя команда Покемонов"
+msgstr "Моя идеальная команда покемонов"
 
 #: src/Utils/Random.vala:53
 msgid "My little notes"
-msgstr "Моя маленькая заметка"
+msgstr "Мои маленькие заметки"
 
 #: src/Utils/Random.vala:54
 msgid "Surprise gift list"
-msgstr "Список подарков"
+msgstr "Список подарков-сюрпризов"
 
 #: src/Utils/Random.vala:55
 msgid "Brainstorming notes"
@@ -320,41 +317,39 @@ msgstr "Заметки для мозгового штурма"
 
 #: src/Utils/Random.vala:56
 msgid "To bring to the party"
-msgstr "Что я надену"
+msgstr "Что принести на вечеринку"
 
 #: src/Utils/Random.vala:57
 msgid "My amazing mixtape"
-msgstr "Мой микстейп"
+msgstr "Мой потрясающий микс"
 
 #: src/Utils/Random.vala:58
-#, fuzzy
 msgid "Margin scribbles"
-msgstr "Каракули на салфетках"
+msgstr "Каракули на полях"
 
 #: src/Utils/Random.vala:59
 msgid "My fav songs to sing along"
-msgstr "Мои любимые песни"
+msgstr "Мои любимые песни для подпевания"
 
 #: src/Utils/Random.vala:60
 msgid "When to water which plant"
-msgstr "Когда поливать какое растение"
+msgstr "Когда и какое растение поливать"
 
 #: src/Utils/Random.vala:61
 msgid "Top 10 anime betrayals"
-msgstr "Топ-10 предательств в аниме"
+msgstr "10 самых невероятных предательств в аниме"
 
 #: src/Utils/Random.vala:62
 msgid "Amazing ascii art!"
-msgstr "Потрясающая графика в формате ascii!"
+msgstr "Потрясающий ASCII-арт!"
 
 #: src/Utils/Random.vala:63
 msgid "For the barbecue"
 msgstr "Для барбекю"
 
 #: src/Utils/Random.vala:64
-#, fuzzy
 msgid "My favourite bands"
-msgstr "Любимые игрушки моей собаки"
+msgstr "Мои любимые группы"
 
 #: src/Utils/Random.vala:65
 msgid "Best ingredients for salad"
@@ -370,19 +365,19 @@ msgstr "Места для посещения"
 
 #: src/Utils/Random.vala:68
 msgid "Hobbies to try out"
-msgstr "Хобби, которые нужно попробовать"
+msgstr "Хобби, которые стоит попробовать"
 
 #: src/Utils/Random.vala:69
 msgid "Who would win against Goku"
-msgstr "Кто бы выиграл у Гоку"
+msgstr "Кто победил бы Гоку"
 
 #: src/Utils/Random.vala:70
 msgid "To plant in the garden"
-msgstr "Посадить в саду"
+msgstr "Что посадить в саду"
 
 #: src/Utils/Random.vala:71
 msgid "Meals this week"
-msgstr "Питание на этой неделе"
+msgstr "Блюда на этой неделе"
 
 #: src/Utils/Random.vala:72
 msgid "Everyone's pizza order"
@@ -390,48 +385,45 @@ msgstr "Заказ пиццы для всех"
 
 #: src/Utils/Random.vala:73
 msgid "Today selfcare to do"
-msgstr "Сегодняшний уход за собой"
+msgstr "Что сделать сегодня для себя"
 
 #: src/Utils/Random.vala:74
 msgid "Important affirmations to remember"
-msgstr "Важные аффирмации для запоминания"
+msgstr "Важные утверждения, которые нужно помнить"
 
 #: src/Utils/Random.vala:75
 msgid "The coolest linux apps"
-msgstr "Самые крутые приложения для linux"
+msgstr "Самые крутые приложения для Linux"
 
 #: src/Utils/Random.vala:76
-#, fuzzy
 msgid "My favourite dishes"
-msgstr "Любимые игрушки моей собаки"
+msgstr "Мои любимые блюда"
 
 #: src/Utils/Random.vala:77
 msgid "My funniest jokes"
 msgstr "Мои самые смешные шутки"
 
 #: src/Utils/Random.vala:78
-#, fuzzy
 msgid "The perfect breakfast"
-msgstr "Идеальный завтрак..."
+msgstr "Идеальный завтрак"
 
 #: src/Utils/Random.vala:79
-#, fuzzy
 msgid "What makes me smile"
-msgstr "Что меня сегодня порадовало"
+msgstr "Что заставляет меня улыбаться"
 
 #: src/Utils/Random.vala:80
 msgid "Most interesting characters"
-msgstr ""
+msgstr "Самые интересные персонажи"
 
 #: src/Utils/Random.vala:81
 msgid "Activities to do with friends"
-msgstr ""
+msgstr "Занятия с друзьями"
 
 #. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
 #. You can skip if too much, but i would prefer addressing people in their native language
 #: src/Utils/Random.vala:120
 msgid "🔥WOW Congratulations!🔥"
-msgstr "🔥ВАУ, поздравляю!🔥"
+msgstr "🔥ОГО, поздравляем!🔥"
 
 #: src/Utils/Random.vala:122
 msgid ""
@@ -443,28 +435,26 @@ msgid ""
 "I hope my little app brings you a lot of joy\n"
 "Have a great day!🎇\n"
 msgstr ""
-"Вы нашли Золотой стикер!\n"
+"Вы нашли золотую липкую заметку!\n"
 "\n"
-"УДИВИТЕЛЬНО, НО ПРАВДА: это сообщение появляется раз в тысячу лет!\n"
+"БЕЗУМНО, НО ПРАВДА: это сообщение появляется один раз из тысячи!\n"
 "Никто вам не поверит, хе-хе ;)\n"
 "\n"
-"Я надеюсь, что моё маленькое приложение доставит вам много радости\n"
+"Надеюсь, моё маленькое приложение принесёт вам много радости\n"
 "Хорошего дня!🎇\n"
 
 #: src/Views/PreferencesView.vala:59
 msgid "List item prefix"
-msgstr ""
+msgstr "Префикс элемента списка"
 
 #: src/Views/PreferencesView.vala:77
-#, fuzzy
 msgid "Scribble unfocused notes (Ctrl+H)"
-msgstr "Скрыть содержание сфокусированных липких заметок"
+msgstr "Каракули на заметках без фокуса (Ctrl+H)"
 
 #. TRANSLATORS: Instead of bottom bar you can also use "Action bar" or "button bar"
 #: src/Views/PreferencesView.vala:95
-#, fuzzy
 msgid "Hide bottom bar (Ctrl+T)"
-msgstr "Скрыть панель кнопок"
+msgstr "Скрыть нижнюю панель (Ctrl+T)"
 
 #. *********************************************
 #. Restore_last
@@ -472,20 +462,19 @@ msgstr "Скрыть панель кнопок"
 #. TRANSLATORS: Button to restore sticky notes the application
 #: src/Views/PreferencesView.vala:109
 msgid "Restore note"
-msgstr ""
+msgstr "Восстановить заметку"
 
 #: src/Views/PreferencesView.vala:112
-#, fuzzy
 msgid "Restore the last deleted sticky note"
-msgstr "Удалить стикер (Ctrl+W)"
+msgstr "Восстановить последнюю удалённую липкую заметку"
 
 #: src/Views/PreferencesView.vala:143
 msgid "Show notes on log in"
-msgstr ""
+msgstr "Показывать заметки при входе в систему"
 
 #: src/Views/PreferencesView.vala:144
 msgid "May be out of sync with system settings in some cases"
-msgstr ""
+msgstr "В некоторых случаях настройки могут не синхронизироваться с системными"
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
@@ -497,55 +486,52 @@ msgstr "Закрыть"
 
 #: src/Views/PreferencesView.vala:174
 msgid "Close preferences"
-msgstr "Закрыть предпочтения"
+msgstr "Закрыть настройки"
 
 #: src/Widgets/ActionBar.vala:49
 msgid "Delete sticky note"
-msgstr "Удалить стикер (Ctrl+W)"
+msgstr "Удалить липкую заметку"
 
 #: src/Widgets/ActionBar.vala:63
 msgid "Toggle list"
-msgstr ""
+msgstr "Переключить список"
 
 #: src/Widgets/ActionBar.vala:77
 msgid "Insert emoji"
-msgstr "Смайлики"
+msgstr "Вставить эмодзи"
 
 #: src/Widgets/ActionBar.vala:91
 msgid "Preferences for this sticky note"
-msgstr "Параметры стикера"
+msgstr "Настройки этой липкой заметки"
 
 #. TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
 #: src/Widgets/EditableLabel.vala:40
 msgid "Click to edit the title"
-msgstr "Нажмите, чтобы отредактировать название"
+msgstr "Нажмите, чтобы изменить заголовок"
 
 #: src/Widgets/HyperTextView.vala:238
 msgid "Follow Link"
-msgstr ""
+msgstr "Перейти по ссылке"
 
 #: src/Widgets/HyperTextView.vala:239
 msgid "Control + Click"
-msgstr ""
+msgstr "Control + щелчок"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
-#, fuzzy
 msgid "Default"
-msgstr "Уровень масштабирования по умолчанию"
+msgstr "По умолчанию"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
-#, fuzzy
 msgid "Use default text font"
-msgstr "Нажмите, чтобы использовать шрифт по умолчанию"
+msgstr "Использовать шрифт текста по умолчанию"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:49
 msgid "Monospace"
-msgstr "Моноспейс"
+msgstr "Моноширинный"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:52
-#, fuzzy
 msgid "Use monospaced font"
-msgstr "Нажмите, чтобы использовать моношрифт"
+msgstr "Использовать моноширинный шрифт"
 
 #. TRANSLATORS: %d is replaced by a number. Ex: 100, to display 100%
 #. It must stay as "%d" in the translation so the app can replace it with the current zoom level.
@@ -556,7 +542,7 @@ msgstr "%d%%"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:48
 msgid "Zoom out"
-msgstr "Уменьшить"
+msgstr "Уменьшить масштаб"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:56
 msgid "Default zoom level"
@@ -564,25 +550,22 @@ msgstr "Масштаб по умолчанию"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:64
 msgid "Zoom in"
-msgstr "Увеличить"
+msgstr "Увеличить масштаб"
 
 #: src/Widgets/TextView.vala:86
-#, fuzzy
 msgid "Quit Jorts"
-msgstr " - Шорты"
+msgstr "Выйти из Jorts"
 
 #. ******************************************
 #. HEADERBAR BS
 #. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
-#, fuzzy
 msgid "Preferences - Jorts"
-msgstr "Параметры для этого стикера"
+msgstr "Настройки — Jorts"
 
 #: src/Windows/PreferenceWindow.vala:40
-#, fuzzy
 msgid "<b>Preferences for your Jorts</b>"
-msgstr "Параметры для этого стикера"
+msgstr "<b>Настройки Jorts</b>"
 
 #. TRANSLATORS: "%s" is replaced by a specific sticky note title
 #. Ex: "To remember - Jorts"
@@ -590,12 +573,12 @@ msgstr "Параметры для этого стикера"
 #: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
 #, c-format
 msgid "%s - Jorts (Development)"
-msgstr ""
+msgstr "%s — Jorts (версия для разработки)"
 
 #: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
-#, fuzzy, c-format
+#, c-format
 msgid "%s - Jorts"
-msgstr " - Шорты"
+msgstr "%s — Jorts"
 
 #, fuzzy
 #~ msgid "Lainsce + Stella and Charlie"
