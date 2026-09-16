@@ -10,7 +10,7 @@
 * Gives off zoom_changed signal to tell the user has clicked one of three
 * The signal transmits a Jorts.ZoomType Enum
 */
-public class Jorts.ZoomBox : Gtk.Box {
+public class Jorts.ZoomBox : Granite.Box {
 
     private Gtk.Button zoom_default_button;
     private int _zoom = 100;
@@ -29,7 +29,7 @@ public class Jorts.ZoomBox : Gtk.Box {
     public ZoomBox () {
         Object (
             orientation: Gtk.Orientation.HORIZONTAL,
-            //child_spacing: Spacing.LINKED,
+            child_spacing: Spacing.LINKED,
             homogeneous: true,
             hexpand: true,
             margin_start: SPACING_DOUBLE,
@@ -38,8 +38,6 @@ public class Jorts.ZoomBox : Gtk.Box {
     }
 
     construct {
-        add_css_class (Granite.STYLE_CLASS_LINKED);
-
         //TRANSLATORS: These are displayed on small linked buttons in a menu. User can click them to change zoom
         var zoom_out_button = new Gtk.Button.from_icon_name ("zoom-out-symbolic") {
             action_name = ZoomedWindow.ACTION_PREFIX + ZoomedWindow.ACTION_ZOOM_OUT,
