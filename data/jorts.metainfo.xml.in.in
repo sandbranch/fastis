@@ -95,13 +95,19 @@
     </screenshots>
 
     <releases>
-        <release version="4.4.0" date="2026-09-27">
+        <release version="4.4.0" date="2026-09-16">
             <description>
                 <p>Jorts Of Rebirth and Life</p>
                 <ul>
-                    <li>Updated runtime. Now using the latest of gnomes</li>
-                    <li>Under the hood migration to Codeberg</li>
+                    <li>Domain migration. Your notes should theoretically have been moved to the correct location</li>
+                    <li>Use up to date technologies</li>
+                    <li>Updated Estonian translation thanks to @jrtcdbrg!</li>
+                    <li>Updated Spanish translation thanks to @gallegonovato!</li>
+                    <li>Update for german and french</li>
                 </ul>
+                <p>/!\ If you do not see your notes and Jorts save migration failed:</p>
+                <p>Go into your Home folder, display hidden files, and look in the folders .var/app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, likely in some subfolder.</p>
+                <p>The file is named "saved_state.json" and should go in .var/app/page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing files or it will overwrite the new one) /!\</p>
             </description>
         </release>
         <release version="4.3.0" date="2026-07-07">
