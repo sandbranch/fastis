@@ -2,55 +2,63 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the page.codeberg.elly_code.jorts package.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
+# tragivictoria <tragivictoria@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:29+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-09-21 21:13+0000\n"
+"Last-Translator: tragivictoria <tragivictoria@noreply.codeberg.org>\n"
+"Language-Team: Polish <https://translate.codeberg.org/projects/elly-code/"
+"jorts/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 2026.9.1\n"
 
 #: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
-msgstr ""
+msgstr "Jorts"
 
 #: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
 msgid "Sticky notes"
-msgstr ""
+msgstr "Lepkie notatki"
 
 #: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
-msgstr ""
+msgstr "Pisz na małych, kolorowych kwadratach"
 
 #: data/jorts.desktop.in.in:13
 msgid "text;plain;plaintext;notepad;notes;sticky;post-it;"
 msgstr ""
+"text;plain;plaintext;notepad;notes;sticky;post-"
+"it;tekst;zwykły;tekst;notatnik;noty;notatki;lepkie;"
 
 #. TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
 #: data/jorts.desktop.in.in:18 src/Widgets/ActionBar.vala:36
 msgid "New sticky note"
-msgstr ""
+msgstr "Nowa lepka notatka"
 
 #: data/jorts.desktop.in.in:23 src/Widgets/TextView.vala:81
 msgid "Show Preferences"
-msgstr ""
+msgstr "Pokaż preferencje"
 
 #: data/jorts.metainfo.xml.in.in:12
 msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
 msgstr ""
+"Ani jeansy, ani krótkie spodenki, tak jak jortsy! Mała zręczna aplikacja z "
+"lepkimi notatkami, idealna do zapisywania różnych drobnostek na Twoim "
+"ekranie."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
-msgstr ""
+msgstr "Przykładowe funkcje:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
@@ -80,7 +88,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:34
 msgid "Lainsce + Stella and Charlie"
-msgstr ""
+msgstr "Lainsce + Stella and Charlie"
 
 #: data/jorts.metainfo.xml.in.in:51
 msgid "Sticky note"
