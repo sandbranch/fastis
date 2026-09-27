@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the page.codeberg.elly_code.jorts package.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # two <two@noreply.codeberg.org>, 2026.
+# mondstern <mondstern@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:29+0200\n"
-"PO-Revision-Date: 2026-09-05 15:08+0000\n"
-"Last-Translator: two <two@noreply.codeberg.org>\n"
+"PO-Revision-Date: 2026-09-27 20:10+0000\n"
+"Last-Translator: mondstern <mondstern@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
 "Language: uk\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.9.1\n"
 
 #: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -53,23 +54,25 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
-msgstr ""
+msgstr "Особливості включають в себе:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
-msgstr ""
+msgstr "Барвистий: одинадцять красивих пастельних тим"
 
 #: data/jorts.metainfo.xml.in.in:16
 msgid "Cute: Each new note has a funny or cute random (editable) title"
 msgstr ""
+"Мило: кожна нова нотатка має смішну або милу випадкову (редаговану) назву"
 
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
 msgstr ""
+"Продумано: Jorts робить все можливе, щоб завжди було зручно користуватися!"
 
 #: data/jorts.metainfo.xml.in.in:18
 msgid "Private: Try the scribbles mode!"
-msgstr ""
+msgstr "Приватний: спробуйте режим каракулі!"
 
 #: data/jorts.metainfo.xml.in.in:20
 msgid ""
@@ -87,7 +90,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:51
 msgid "Sticky note"
-msgstr ""
+msgstr "Липка записка"
 
 #: data/jorts.metainfo.xml.in.in:52
 msgid "Stickies"
