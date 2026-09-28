@@ -1,9 +1,9 @@
 id: page.codeberg.elly_code.jorts
 # elementary SDK is not available on Flathub, so use the elementary BaseApp instead
 base: io.elementary.BaseApp
-base-version: 'circe-25.08'
+base-version: tanit-26.08
 runtime: org.gnome.Platform
-runtime-version: '50'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: page.codeberg.elly_code.jorts
 
@@ -27,8 +27,13 @@ modules:
   - name: jorts
     buildsystem: meson
     config-opts:
-      - --buildtype=release
+      # Flathub strips debug symbols into a separate extension
+      - --buildtype=debugoptimized
+      # ['default', 'classic', 'pride', 'halloween', 'devel']
       - -Dicon_variant=default
     sources:
       - type: dir
         path: .
+        x-checker-data:
+          type: git
+          tag-pattern: '^\d+.\d+.\d+($|-\d+$)'
