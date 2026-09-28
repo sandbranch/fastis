@@ -34,6 +34,7 @@ modules:
     sources:
       - type: dir
         path: .
+        # Flathub's auto update bot
         x-checker-data:
           type: git
           tag-pattern: '^\d+.\d+.\d+($|-\d+$)'
