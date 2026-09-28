@@ -8,8 +8,8 @@
    version="1.1"
    id="svg1"
    xml:space="preserve"
-   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
-   sodipodi:docname="src.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="48.svg"
    inkscape:export-filename="16.svg"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
@@ -28,7 +28,15 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      showgrid="false"
-     inkscape:current-layer="svg1"><inkscape:page
+     inkscape:current-layer="svg1"
+     inkscape:zoom="16.916667"
+     inkscape:cx="24"
+     inkscape:cy="24"
+     inkscape:window-width="1920"
+     inkscape:window-height="1013"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"><inkscape:page
        x="0"
        y="0"
        width="12.7"
@@ -296,7 +304,7 @@
        x2="70.376266"
        y2="22.225"
        gradientUnits="userSpaceOnUse" /></defs><g
-     style="opacity:0.4"
+     style="display:none;opacity:0.4"
      id="g3712-0"
      transform="matrix(0.30635976,0,0,0.15119049,-1.0026378,5.0648808)"><rect
        style="fill:url(#radialGradient3013-896-0-4);fill-opacity:1;stroke:none"

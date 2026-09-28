@@ -4,7 +4,7 @@
    height="128"
    width="128"
    version="1.1"
-   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    sodipodi:docname="128.svg"
    inkscape:export-filename="/home/lains/Documents/Projects/lainsce.github.io/icons/jorts-big.png"
    inkscape:export-xdpi="90"
@@ -27,14 +27,14 @@
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
      inkscape:window-width="1920"
-     inkscape:window-height="1048"
+     inkscape:window-height="1013"
      id="namedview69"
      showgrid="false"
      showguides="true"
      inkscape:guide-bbox="true"
-     inkscape:zoom="1"
-     inkscape:cx="142.5"
-     inkscape:cy="11.5"
+     inkscape:zoom="22.627417"
+     inkscape:cx="10.186757"
+     inkscape:cy="123.6111"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
@@ -4867,7 +4867,7 @@
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" /></cc:Work></rdf:RDF></metadata><g
      transform="matrix(2.6999989,0,0,0.55555607,-0.8000006,94.888882)"
      id="g50"
-     style="display:inline"><g
+     style="display:none"><g
        transform="matrix(1.052632,0,0,1.285713,-1.263158,-13.42854)"
        id="g49"
        style="opacity:0.4"><rect
