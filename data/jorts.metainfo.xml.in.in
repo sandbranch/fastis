@@ -95,6 +95,16 @@
     </screenshots>
 
     <releases>
+        <release version="4.4.1" date="2026-09-30">
+            <description>
+                <p>Jorts Of The Night</p>
+                <ul>
+                    <li>Lovely Halloween variant thanks to @wpkelso!</li>
+                    <li>Minifix: Immediately save upon quit, instead of waiting on debouncer</li>
+                </ul>
+                <p>If you want more seasonal icons, please do not hesitate to donate, as i mostly support the costs and cannot work...</p>
+            </description>
+        </release>
         <release version="4.4.0" date="2026-09-16">
             <description>
                 <p>Jorts Of Rebirth and Life</p>

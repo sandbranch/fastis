@@ -64,7 +64,7 @@ public class Jorts.Application : Gtk.Application {
     public static Gee.MultiMap<string, string> action_accelerators = new Gee.HashMultiMap<string, string> ();
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
-        { ACTION_QUIT, quit},
+        { ACTION_QUIT, on_quit},
         { ACTION_TOGGLE_SCRIBBLY, action_toggle_scribbly},
         { ACTION_TOGGLE_ACTIONBAR, action_toggle_actionbar},
         { ACTION_SHOW_PREFERENCES, action_show_preferences},
@@ -212,6 +212,11 @@ public class Jorts.Application : Gtk.Application {
 
     private void nm_restore_last_deleted () {
         note_manager.restore_last_deleted ();
+    }
+
+    private void on_quit () {
+        note_manager.immediately_save ();
+        quit ();
     }
 
     // checked upon window closing to make sure we do not linger in the background
