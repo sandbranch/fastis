@@ -47,7 +47,7 @@ You can also [come over in matrix](https://matrix.to/#/#elly-code:matrix.org) to
 The app is destined to stay simple. If anything there is already too much in the UI for my comfort, so do not expect /more/
 
 Roadmap:
- - Document stuff
+ - Document stuff good
  - Fix an annoying memory leak where deleted notes linger in memory
  - Use Gtk 4.24 save-state new thing if it ever lands
  - More icon variants
