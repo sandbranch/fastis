@@ -33,7 +33,7 @@ Not all releases have an exe, because bundling for Windows and testing it works 
 ## ❓ Questions, building, etc
 
 
-You may want to check the [documentation](https://codeberg.org/elly-code/jorts/tree/main/docs)
+You may want to check the [documentation](https://codeberg.org/elly-code/jorts/src/branch/main/docs)
 
 Issues are all filed [here in the Issues tab](https://codeberg.org/elly-code/jorts/issues)
 
