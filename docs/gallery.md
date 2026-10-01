@@ -1,5 +1,9 @@
 # Gallery
 
+If you wish to use a specific icon all the time you will need to modify one of the flatpak manifests and build from it
+
+Refer to the documentation for building
+
 
 ## Default
 
@@ -17,6 +21,8 @@ THe goat
 ## Classic
 
 A recolored into blue version of the icon NoteJot had when it has been forked
+
+Never used but why not
 
 ![16](../data/icons/classic/16.svg)
 ![24](../data/icons/classic/24.svg)
@@ -72,3 +78,4 @@ Depending on the money we have for this, and the donations (especially the donat
  - Disability Pride month
  - Holi Festival
  - Maybe the cherry blossoms?
+ - A nicer Devel one
