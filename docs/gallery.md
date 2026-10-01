@@ -1,8 +1,9 @@
-
 # Gallery
 
 
 ## Default
+
+THe goat
 
 ![16](../data/icons/default/16.svg)
 ![24](../data/icons/default/24.svg)
@@ -15,6 +16,8 @@
 
 ## Classic
 
+A recolored into blue version of the icon NoteJot had when it has been forked
+
 ![16](../data/icons/classic/16.svg)
 ![24](../data/icons/classic/24.svg)
 ![32](../data/icons/classic/32.svg)
@@ -25,6 +28,8 @@
 
 
 ## Pride
+
+For the month of June
 
 ![16](../data/icons/pride/16.svg)
 ![24](../data/icons/pride/24.svg)
@@ -37,6 +42,8 @@
 
 ## Halloween
 
+For the month of October
+
 ![16](../data/icons/halloween/16.svg)
 ![24](../data/icons/halloween/24.svg)
 ![32](../data/icons/halloween/32.svg)
@@ -48,9 +55,20 @@
 
 ## Devel
 
+Only used in development builds
+
 ![16](../data/icons/devel/16.svg)
 ![24](../data/icons/devel/24.svg)
 ![32](../data/icons/devel/32.svg)
 ![48](../data/icons/devel/48.svg)
 ![64](../data/icons/devel/64.svg)
 ![128](../data/icons/devel/128.svg)
+
+
+## In the future
+
+Depending on the money we have for this, and the donations (especially the donations) it would be nice to also do:
+
+ - Disability Pride month
+ - Holi Festival
+ - Maybe the cherry blossoms?
