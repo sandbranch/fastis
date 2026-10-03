@@ -4,13 +4,14 @@
 # Languages add-on <noreply-addon-languages@weblate.org>, 2026.
 # two <two@noreply.codeberg.org>, 2026.
 # mondstern <mondstern@noreply.codeberg.org>, 2026.
+# Dymko <dymko@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:29+0200\n"
-"PO-Revision-Date: 2026-09-27 20:10+0000\n"
-"Last-Translator: mondstern <mondstern@noreply.codeberg.org>\n"
+"PO-Revision-Date: 2026-10-03 11:38+0000\n"
+"Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
 "Language: uk\n"
@@ -106,7 +107,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:55
 msgid "Cute"
-msgstr ""
+msgstr "Милота"
 
 #: data/jorts.metainfo.xml.in.in:56
 msgid "Desktop"
@@ -118,15 +119,15 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:58
 msgid "Utility"
-msgstr ""
+msgstr "Утиліта"
 
 #: data/jorts.metainfo.xml.in.in:59
 msgid "Pantheon"
-msgstr ""
+msgstr "Пантеон"
 
 #: data/jorts.metainfo.xml.in.in:60
 msgid "elementary OS"
-msgstr ""
+msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:75
 msgid "A sticky note with the \"Blueberry\" theme"
@@ -582,7 +583,7 @@ msgstr ""
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
-msgstr ""
+msgstr "Підтримати!"
 
 #: src/Views/PreferencesView.vala:171
 msgid "Close"
@@ -623,7 +624,7 @@ msgstr ""
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
 msgid "Default"
-msgstr ""
+msgstr "Звичайний"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
 msgid "Use default text font"
@@ -642,19 +643,19 @@ msgstr ""
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:24
 #, c-format
 msgid "%d%%"
-msgstr ""
+msgstr "%d%%"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:48
 msgid "Zoom out"
-msgstr ""
+msgstr "Зменшити"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:56
 msgid "Default zoom level"
-msgstr ""
+msgstr "Стандартний масштаб"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:64
 msgid "Zoom in"
-msgstr ""
+msgstr "Збільшити"
 
 #: src/Widgets/TextView.vala:86
 msgid "Quit Jorts"
