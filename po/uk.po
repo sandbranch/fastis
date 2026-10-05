@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:29+0200\n"
-"PO-Revision-Date: 2026-10-04 13:27+0000\n"
+"PO-Revision-Date: 2026-10-05 12:39+0000\n"
 "Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
@@ -24,11 +24,11 @@ msgstr ""
 
 #: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
-msgstr ""
+msgstr "Клаптики"
 
 #: data/jorts.desktop.in.in:6 data/jorts.metainfo.xml.in.in:50
 msgid "Sticky notes"
-msgstr ""
+msgstr "Примітки"
 
 #: data/jorts.desktop.in.in:7 data/jorts.metainfo.xml.in.in:10
 msgid "Write on colourful little squares"
@@ -50,13 +50,12 @@ msgid "Show Preferences"
 msgstr "Налаштування"
 
 #: data/jorts.metainfo.xml.in.in:12
-#, fuzzy
 msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
 msgstr ""
-"Ні джинси, ні шорти — просто Jorts! Продуманий невеликий застосунок для "
-"наліпок, щоб тримати будь-яку коротку інформацію перед очима."
+"Ні громіздкості, ні складності — так Клаптикам! Продуманий невеликий "
+"застосунок для приміток на екрані."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
@@ -72,9 +71,8 @@ msgstr ""
 "Мило: кожна нова нотатка має смішну або милу випадкову (редаговану) назву"
 
 #: data/jorts.metainfo.xml.in.in:17
-#, fuzzy
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
-msgstr "Продумано: Jorts робить все можливе, щоб завжди бути зручним"
+msgstr "Продумано: Клаптики стараються бути зручними"
 
 #: data/jorts.metainfo.xml.in.in:18
 msgid "Private: Try the scribbles mode!"
@@ -161,9 +159,8 @@ msgid "The preferences dialog in dark mode"
 msgstr "Вікно налаштувань у темній темі"
 
 #: data/jorts.metainfo.xml.in.in:99
-#, fuzzy
 msgid "Jorts Of Rebirth and Life"
-msgstr "Jorts: Відродження та життя"
+msgstr "Клаптики: Відродження та життя"
 
 #: data/jorts.metainfo.xml.in.in:101
 msgid "Updated runtime. Now using the latest of gnomes"
@@ -202,9 +199,8 @@ msgid "Updated French and German translations"
 msgstr "Оновлення французького і німецького перекладу."
 
 #: data/jorts.metainfo.xml.in.in:121
-#, fuzzy
 msgid "The Unyielding Jorts"
-msgstr "Незламний Jorts"
+msgstr "Незламні Клаптики"
 
 #: data/jorts.metainfo.xml.in.in:123
 msgid "Lovely Pride variant thanks to @wpkelso!"
@@ -320,14 +316,12 @@ msgid "No preference, random each time"
 msgstr "Випадково щоразу"
 
 #: src/Utils/Autostart.vala:25
-#, fuzzy
 msgid "Set Jorts to start with the computer"
-msgstr "Автозапуск Jorts разом із системою"
+msgstr "Автозапуск Клаптиків разом із системою"
 
 #: src/Utils/Autostart.vala:42
-#, fuzzy
 msgid "Remove Jorts from system autostart"
-msgstr "Вилучення Jorts з автозапуску"
+msgstr "Вилучення Клаптиків з автозапуску"
 
 #. TRANSLATORS: The below strings are for random titles in new sticky notes. Please keep short!
 #. It does not need to match source 1:1 - avoid anything that could be rude or cold sounding
@@ -697,11 +691,11 @@ msgstr "<b>Налаштування ваших Jorts</b>"
 #. Ex: "To remember - Jorts"
 #. The text is shown in overviews of all open windows, accompanying the window
 #: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
-#, c-format, fuzzy
+#, c-format
 msgid "%s - Jorts (Development)"
-msgstr "%s - Jorts (на примірці)"
+msgstr "%s - Клаптики (складаються)"
 
 #: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
-#, c-format, fuzzy
+#, c-format
 msgid "%s - Jorts"
-msgstr "%s - Jorts"
+msgstr "%s - Клаптики"
