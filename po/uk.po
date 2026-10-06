@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-22 12:29+0200\n"
-"PO-Revision-Date: 2026-10-05 16:33+0000\n"
+"PO-Revision-Date: 2026-10-06 18:27+0000\n"
 "Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
@@ -618,7 +618,7 @@ msgstr "Перемикання списку"
 
 #: src/Widgets/ActionBar.vala:77
 msgid "Insert emoji"
-msgstr "Вставити піктограму"
+msgstr "Вставити емоджі"
 
 #: src/Widgets/ActionBar.vala:91
 msgid "Preferences for this sticky note"
