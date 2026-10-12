@@ -70,7 +70,7 @@ sources = files (
 if libportal
     add_project_arguments('--define=LIBPORTAL', language: 'vala')
     dependencies += dependency('libportal')
-    sources += files('Utils' / 'Autostart.vala')
+    sources += files('Services' / 'Autostart.vala')
 
 endif
 

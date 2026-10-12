@@ -6,7 +6,7 @@ src/Application.vala
 src/Objects/ListPrefix.vala
 src/Objects/NoteData.vala
 src/Objects/Themes.vala
-src/Utils/Autostart.vala
+src/Services/Autostart.vala
 src/Utils/Random.vala
 src/Views/NoteView.vala
 src/Views/PreferencesView.vala
