@@ -1,6 +1,6 @@
 id: page.codeberg.elly_code.jorts
 runtime: io.elementary.Platform
-runtime-version: '9'
+runtime-version: '9.1'
 sdk: io.elementary.Sdk
 command: page.codeberg.elly_code.jorts
 
