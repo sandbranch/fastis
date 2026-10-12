@@ -28,9 +28,7 @@ public class Jorts.ScribblyController : Object {
         // Report: https://gitlab.gnome.org/GNOME/gtk/-/work_items/8211
         window.set_state_flags (Gtk.StateFlags.BACKDROP, false);
 
-
-        Application.settings.bind (
-            KEY_SCRIBBLY,
+        Application.settings.bind (KEY_SCRIBBLY,
             this, "scribble",
             SettingsBindFlags.DEFAULT);
     }

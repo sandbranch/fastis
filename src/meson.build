@@ -32,6 +32,7 @@ sources = files (
 
     'Utils' / 'Random.vala',
 
+    'Services' / 'Settings.vala',
     'Services' / 'Storage.vala',
     'Services' / 'NoteManager.vala',
     'Services' / 'ScribblyController.vala',

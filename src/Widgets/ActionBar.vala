@@ -122,10 +122,10 @@
 
         // Hide the list button if user has specified no list item symbol
         on_prefix_changed ();
-        Application.settings.changed[KEY_LIST].connect (on_prefix_changed);
+        Application.settings.changed["list-prefix"].connect (on_prefix_changed);
 
         // Respect animation settings for showing ui elements
-        if (Application.gtk_settings.gtk_enable_animations && !Application.settings.get_boolean (KEY_HIDEBAR)) {
+        if (Application.gtk_settings.gtk_enable_animations && !Application.settings.hide_bar) {
             actionbar.revealed = false;
             realize.connect_after (delayed_show);
 
