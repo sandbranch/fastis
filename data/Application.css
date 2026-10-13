@@ -59,6 +59,10 @@ actionbar image {
     -gtk-icon-shadow: 0px 1px rgba(255,255,255,0.5);
 }
 
+actionbar .themedbutton {
+    border-radius: 6px;
+}
+
 actionbar .themedbutton:hover,
 actionbar .themedbutton:focus {
     background-color: rgb(from @fg_color r g b / calc(alpha * 0.3));
