@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 20:11+0000\n"
+"POT-Creation-Date: 2026-10-13 16:02+0000\n"
 "PO-Revision-Date: 2026-09-06 15:09+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
@@ -19,7 +19,7 @@ msgstr ""
 msgid "Jorts"
 msgstr "Jorts"
 
-#: data/jorts.desktop.in.in:5
+#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:51
 msgid "Sticky notes"
 msgstr "Notas adhesivas"
 
@@ -87,6 +87,50 @@ msgstr ""
 "Esta aplicación se ha creado con mucho cariño y sin intervención alguna de "
 "un modelo de lenguaje grande (LLM)."
 
+#: data/jorts.metainfo.xml.in.in:35
+msgid "Lainsce + Stella and Charlie"
+msgstr "Lainsce + Stella y Charlie"
+
+#: data/jorts.metainfo.xml.in.in:52
+msgid "Sticky note"
+msgstr "Notas adhesivas"
+
+#: data/jorts.metainfo.xml.in.in:53
+msgid "Stickies"
+msgstr "Adhesivas"
+
+#: data/jorts.metainfo.xml.in.in:54
+msgid "Colourful"
+msgstr "Colorido"
+
+#: data/jorts.metainfo.xml.in.in:55
+msgid "Notes"
+msgstr "Notas"
+
+#: data/jorts.metainfo.xml.in.in:56
+msgid "Cute"
+msgstr "Simpático"
+
+#: data/jorts.metainfo.xml.in.in:57
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: data/jorts.metainfo.xml.in.in:58
+msgid "Reminder"
+msgstr "Recordatorio"
+
+#: data/jorts.metainfo.xml.in.in:59
+msgid "Utility"
+msgstr "Utilidad"
+
+#: data/jorts.metainfo.xml.in.in:60
+msgid "Pantheon"
+msgstr "Panteón"
+
+#: data/jorts.metainfo.xml.in.in:61
+msgid "elementary OS"
+msgstr "SO elemental"
+
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Una nota adhesiva con el tema \"Blueberry\""
@@ -111,31 +155,177 @@ msgstr "El diálogo de preferencias en modo claro"
 msgid "The preferences dialog in dark mode"
 msgstr "El diálogo de preferencias en modo oscuro"
 
-#: src/Application.vala:231
+#: data/jorts.metainfo.xml.in.in:100
+#, fuzzy
+#| msgid "Jorts of Spring"
+msgid "Jorts Of The Scary"
+msgstr "Jorts primaverales"
+
+#: data/jorts.metainfo.xml.in.in:102
+msgid "Fixed dropdown preferences not being localized"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:108
+#, fuzzy
+#| msgid "Jorts of Spring"
+msgid "Jorts Of The Night"
+msgstr "Jorts primaverales"
+
+#: data/jorts.metainfo.xml.in.in:110
+#, fuzzy
+#| msgid "Lovely Pride variant thanks to @wpkelso!"
+msgid "Lovely Halloween variant thanks to @wpkelso!"
+msgstr "¡Una variante preciosa del Orgullo, gracias a @wpkelso!"
+
+#: data/jorts.metainfo.xml.in.in:111
+msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:113
+msgid ""
+"If you want more seasonal icons, please do not hesitate to donate, as i "
+"mostly support the costs and cannot work..."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:118
+msgid "Jorts Of Rebirth and Life"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:120
+msgid ""
+"Domain migration. Your notes should theoretically have been moved to the "
+"correct location"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:121
+msgid "Use up to date technologies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:122
+#, fuzzy
+msgid "Updated Estonian translation thanks to @jrtcdbrg!"
+msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+
+#: data/jorts.metainfo.xml.in.in:123
+#, fuzzy
+#| msgid "Updated Spanish translation thanks to Eli!"
+msgid "Updated Spanish translation thanks to @gallegonovato!"
+msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+
+#: data/jorts.metainfo.xml.in.in:124
+msgid "Update for german and french"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:126
+msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:127
+msgid ""
+"Go into your Home folder, display hidden files, and look in the folders .var/"
+"app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
+"likely in some subfolder."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:128
+msgid ""
+"The file is named \"saved_state.json\" and should go in .var/app/"
+"page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
+"files or it will overwrite the new one) /!\\"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:133
+msgid "A lot of tiny goodies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:135
+msgid "Alas, back to default icon, but pride is forever"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:136
+msgid "Added experimental automated windows installers"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:137
+msgid "Small style fixes by @Geopjr!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:138 data/jorts.metainfo.xml.in.in:155
+msgid "Updated Spanish translation thanks to Eli!"
+msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+
+#: data/jorts.metainfo.xml.in.in:139
+#, fuzzy
+msgid "Updated Italian translation thanks to Seth!"
+msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+
+#: data/jorts.metainfo.xml.in.in:140
+msgid "Updated French and German translations"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:146
+msgid "The Unyielding Jorts"
+msgstr "Jorts Indomables"
+
+#: data/jorts.metainfo.xml.in.in:148
+msgid "Lovely Pride variant thanks to @wpkelso!"
+msgstr "¡Una variante preciosa del Orgullo, gracias a @wpkelso!"
+
+#: data/jorts.metainfo.xml.in.in:149
+#, fuzzy
+msgid "Added indent for lists with help from @MysterieCatDev!"
+msgstr "¡Se han añadido listas con tabulaciones gracias a @MysterieCatDev!"
+
+#: data/jorts.metainfo.xml.in.in:150
+#, fuzzy
+#| msgid "Restore the last deleted sticky note"
+msgid "Added feature to restore last deleted note"
+msgstr "Restablecer la última nota adhesiva eliminada"
+
+#: data/jorts.metainfo.xml.in.in:151
+#, fuzzy
+msgid "Refreshed preference dialog appearance"
+msgstr "El diálogo de preferencias en modo oscuro"
+
+#: data/jorts.metainfo.xml.in.in:152
+msgid ""
+"Issue with appcenter and flathub build differences fixed thanks to "
+"@ryonakano!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:153
+msgid "Added Danish translation thanks to @pracedru!"
+msgstr "¡Se ha añadido la traducción al danés gracias a @pracedru!"
+
+#: data/jorts.metainfo.xml.in.in:154
+msgid "Added Croatian translation thanks to @milotype!"
+msgstr "¡Se ha añadido la traducción al croata gracias a @milotype!"
+
+#: src/Application.vala:234
 msgid "Create a new note"
 msgstr "Crear una nueva nota"
 
-#: src/Application.vala:232
+#: src/Application.vala:235
 msgid "Show preferences"
 msgstr "Mostrar los ajustes"
 
-#: src/Objects/ListPrefix.vala:53
+#: src/Objects/ListPrefix.vala:54
 msgid "(Disabled)"
 msgstr "(Desactivado)"
 
-#: src/Objects/ListPrefix.vala:54
+#: src/Objects/ListPrefix.vala:55
 msgid " • List item"
 msgstr " • Elemento de lista"
 
-#: src/Objects/ListPrefix.vala:55
+#: src/Objects/ListPrefix.vala:56
 msgid " - List item"
 msgstr " - Elemento de lista"
 
-#: src/Objects/ListPrefix.vala:56
+#: src/Objects/ListPrefix.vala:57
 msgid " ~ List item"
 msgstr " ~ Elemento de lista"
 
-#: src/Objects/ListPrefix.vala:57
+#: src/Objects/ListPrefix.vala:58
 msgid " . List item"
 msgstr " . Elemento de lista"
 
@@ -146,59 +336,60 @@ msgstr "¡Falta el título!"
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
-#: src/Objects/Themes.vala:66 src/Objects/Themes.vala:78
+#. case GOLDEN:        return _("Golden");
+#: src/Objects/Themes.vala:68 src/Objects/Themes.vala:81
 msgid "Blueberry"
 msgstr "Arándano"
 
-#: src/Objects/Themes.vala:67
+#: src/Objects/Themes.vala:69
 msgid "Mint"
 msgstr "Menta"
 
-#: src/Objects/Themes.vala:68
+#: src/Objects/Themes.vala:70
 msgid "Lime"
 msgstr "Lima"
 
-#: src/Objects/Themes.vala:69
+#: src/Objects/Themes.vala:71
 msgid "Banana"
 msgstr "Plátano"
 
-#: src/Objects/Themes.vala:70
+#: src/Objects/Themes.vala:72
 msgid "Orange"
 msgstr "Naranja"
 
-#: src/Objects/Themes.vala:71
+#: src/Objects/Themes.vala:73
 msgid "Strawberry"
 msgstr "Fresa"
 
-#: src/Objects/Themes.vala:72
+#: src/Objects/Themes.vala:74
 msgid "Bubblegum"
 msgstr "Chicle"
 
-#: src/Objects/Themes.vala:73
+#: src/Objects/Themes.vala:75
 msgid "Grape"
 msgstr "Uva"
 
-#: src/Objects/Themes.vala:74
+#: src/Objects/Themes.vala:76
 msgid "Cocoa"
 msgstr "Cacao"
 
-#: src/Objects/Themes.vala:75
+#: src/Objects/Themes.vala:77
 msgid "Slate"
 msgstr "Pizarra"
 
-#: src/Objects/Themes.vala:76
+#: src/Objects/Themes.vala:78
 msgid "Latte"
 msgstr "Café con leche"
 
-#: src/Objects/Themes.vala:77
+#: src/Objects/Themes.vala:79
 msgid "No preference, random each time"
 msgstr "Sin preferencia, aleatorio"
 
-#: src/Utils/Autostart.vala:25
+#: src/Services/Autostart.vala:25
 msgid "Set Jorts to start with the computer"
 msgstr "Configurar Jorts para que se inicie con el ordenador"
 
-#: src/Utils/Autostart.vala:42
+#: src/Services/Autostart.vala:42
 msgid "Remove Jorts from system autostart"
 msgstr "Eliminar Jorts del arranque automático del sistema"
 
@@ -521,19 +712,19 @@ msgstr "Ir al enlace"
 msgid "Control + Click"
 msgstr "Ctrl + Clic"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:37
 msgid "Default"
 msgstr "Por defecto"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:40
 msgid "Use default text font"
 msgstr "Haz clic para utilizar la fuente de texto predeterminada"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:49
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:47
 msgid "Monospace"
 msgstr "Monoespacio"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:52
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:50
 msgid "Use monospaced font"
 msgstr "Haz clic para utilizar la fuente monoespaciada"
 
@@ -544,15 +735,15 @@ msgstr "Haz clic para utilizar la fuente monoespaciada"
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:48
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:46
 msgid "Zoom out"
 msgstr "Alejar"
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:56
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:54
 msgid "Default zoom level"
 msgstr "Nivel de zoom predeterminado"
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:64
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:62
 msgid "Zoom in"
 msgstr "Acercar"
 
@@ -584,71 +775,8 @@ msgstr "%s - Jorts (desarrollo)"
 msgid "%s - Jorts"
 msgstr "%s - Jorts"
 
-#~ msgid "Lainsce + Stella and Charlie"
-#~ msgstr "Lainsce + Stella y Charlie"
-
-#~ msgid "Sticky note"
-#~ msgstr "Notas adhesivas"
-
-#~ msgid "Stickies"
-#~ msgstr "Adhesivas"
-
-#~ msgid "Colourful"
-#~ msgstr "Colorido"
-
-#~ msgid "Notes"
-#~ msgstr "Notas"
-
-#~ msgid "Cute"
-#~ msgstr "Simpático"
-
-#~ msgid "Desktop"
-#~ msgstr "Escritorio"
-
-#~ msgid "Reminder"
-#~ msgstr "Recordatorio"
-
-#~ msgid "Utility"
-#~ msgstr "Utilidad"
-
-#~ msgid "Pantheon"
-#~ msgstr "Panteón"
-
-#~ msgid "elementary OS"
-#~ msgstr "SO elemental"
-
-#~ msgid "Updated Spanish translation thanks to Eli!"
-#~ msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
-
-#, fuzzy
-#~ msgid "Updated Italian translation thanks to Seth!"
-#~ msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
-
-#~ msgid "The Unyielding Jorts"
-#~ msgstr "Jorts Indomables"
-
-#~ msgid "Lovely Pride variant thanks to @wpkelso!"
-#~ msgstr "¡Una variante preciosa del Orgullo, gracias a @wpkelso!"
-
-#, fuzzy
-#~ msgid "Added indent for lists with help from @MysterieCatDev!"
-#~ msgstr "¡Se han añadido listas con tabulaciones gracias a @MysterieCatDev!"
-
-#, fuzzy
-#~ msgid "Refreshed preference dialog appearance"
-#~ msgstr "El diálogo de preferencias en modo oscuro"
-
-#~ msgid "Added Danish translation thanks to @pracedru!"
-#~ msgstr "¡Se ha añadido la traducción al danés gracias a @pracedru!"
-
-#~ msgid "Added Croatian translation thanks to @milotype!"
-#~ msgstr "¡Se ha añadido la traducción al croata gracias a @milotype!"
-
 #~ msgid "Minor touchups"
 #~ msgstr "Pequeños retoques"
-
-#~ msgid "Jorts of Spring"
-#~ msgstr "Jorts primaverales"
 
 #~ msgid "New color: Latte!"
 #~ msgstr "Nuevo color: ¡Café con leche!"

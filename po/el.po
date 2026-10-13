@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 20:11+0000\n"
+"POT-Creation-Date: 2026-10-13 16:02+0000\n"
 "PO-Revision-Date: 2025-06-02 19:29+0300\n"
 "Last-Translator: Orionas Kakomoiroglou "
 "<209243298+OrionasKakomoiroglou@users.noreply.github.com>\n"
@@ -18,7 +18,7 @@ msgstr ""
 msgid "Jorts"
 msgstr "Jorts"
 
-#: data/jorts.desktop.in.in:5
+#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:51
 msgid "Sticky notes"
 msgstr "Σημειώσεις"
 
@@ -81,6 +81,51 @@ msgstr ""
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
 
+#: data/jorts.metainfo.xml.in.in:35
+#, fuzzy
+msgid "Lainsce + Stella and Charlie"
+msgstr "Lainsce + Στέλλα"
+
+#: data/jorts.metainfo.xml.in.in:52
+msgid "Sticky note"
+msgstr "Σημείωση"
+
+#: data/jorts.metainfo.xml.in.in:53
+msgid "Stickies"
+msgstr "Σημειώσεις"
+
+#: data/jorts.metainfo.xml.in.in:54
+msgid "Colourful"
+msgstr "Πολύχρωμο"
+
+#: data/jorts.metainfo.xml.in.in:55
+msgid "Notes"
+msgstr "Σημειώσεις"
+
+#: data/jorts.metainfo.xml.in.in:56
+msgid "Cute"
+msgstr "Χαριτωμένο"
+
+#: data/jorts.metainfo.xml.in.in:57
+msgid "Desktop"
+msgstr "Επιφάνεια Εργασίας"
+
+#: data/jorts.metainfo.xml.in.in:58
+msgid "Reminder"
+msgstr "Υπενθύμιση"
+
+#: data/jorts.metainfo.xml.in.in:59
+msgid "Utility"
+msgstr "Βοήθημα"
+
+#: data/jorts.metainfo.xml.in.in:60
+msgid "Pantheon"
+msgstr "Pantheon"
+
+#: data/jorts.metainfo.xml.in.in:61
+msgid "elementary OS"
+msgstr "elementary OS"
+
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr "Ένα σημείωμα με το θέμα \"Μύρτιλλο\""
@@ -106,31 +151,171 @@ msgstr "Οι ρυθμίσεις στη φωτεινή λειτουργία"
 msgid "The preferences dialog in dark mode"
 msgstr "Οι ρυθμίσεις στη σκοτεινή λειτουργία"
 
-#: src/Application.vala:231
+#: data/jorts.metainfo.xml.in.in:100
+msgid "Jorts Of The Scary"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:102
+msgid "Fixed dropdown preferences not being localized"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:108
+msgid "Jorts Of The Night"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:110
+msgid "Lovely Halloween variant thanks to @wpkelso!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:111
+msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:113
+msgid ""
+"If you want more seasonal icons, please do not hesitate to donate, as i "
+"mostly support the costs and cannot work..."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:118
+msgid "Jorts Of Rebirth and Life"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:120
+msgid ""
+"Domain migration. Your notes should theoretically have been moved to the "
+"correct location"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:121
+msgid "Use up to date technologies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:122
+#, fuzzy
+msgid "Updated Estonian translation thanks to @jrtcdbrg!"
+msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
+
+#: data/jorts.metainfo.xml.in.in:123
+#, fuzzy
+msgid "Updated Spanish translation thanks to @gallegonovato!"
+msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
+
+#: data/jorts.metainfo.xml.in.in:124
+msgid "Update for german and french"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:126
+msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:127
+msgid ""
+"Go into your Home folder, display hidden files, and look in the folders .var/"
+"app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
+"likely in some subfolder."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:128
+msgid ""
+"The file is named \"saved_state.json\" and should go in .var/app/"
+"page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
+"files or it will overwrite the new one) /!\\"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:133
+msgid "A lot of tiny goodies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:135
+msgid "Alas, back to default icon, but pride is forever"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:136
+msgid "Added experimental automated windows installers"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:137
+msgid "Small style fixes by @Geopjr!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:138 data/jorts.metainfo.xml.in.in:155
+#, fuzzy
+msgid "Updated Spanish translation thanks to Eli!"
+msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
+
+#: data/jorts.metainfo.xml.in.in:139
+#, fuzzy
+msgid "Updated Italian translation thanks to Seth!"
+msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
+
+#: data/jorts.metainfo.xml.in.in:140
+msgid "Updated French and German translations"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:146
+msgid "The Unyielding Jorts"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:148
+msgid "Lovely Pride variant thanks to @wpkelso!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:149
+msgid "Added indent for lists with help from @MysterieCatDev!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:150
+#, fuzzy
+msgid "Added feature to restore last deleted note"
+msgstr "Διαγραφή σημείωσης"
+
+#: data/jorts.metainfo.xml.in.in:151
+#, fuzzy
+msgid "Refreshed preference dialog appearance"
+msgstr "Οι ρυθμίσεις στη σκοτεινή λειτουργία"
+
+#: data/jorts.metainfo.xml.in.in:152
+msgid ""
+"Issue with appcenter and flathub build differences fixed thanks to "
+"@ryonakano!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:153
+#, fuzzy
+msgid "Added Danish translation thanks to @pracedru!"
+msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
+
+#: data/jorts.metainfo.xml.in.in:154
+#, fuzzy
+msgid "Added Croatian translation thanks to @milotype!"
+msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
+
+#: src/Application.vala:234
 msgid "Create a new note"
 msgstr "Δημιουργία νέας σημείωσης"
 
-#: src/Application.vala:232
+#: src/Application.vala:235
 msgid "Show preferences"
 msgstr "Εμφάνιση προτιμήσεων"
 
-#: src/Objects/ListPrefix.vala:53
+#: src/Objects/ListPrefix.vala:54
 msgid "(Disabled)"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:54
+#: src/Objects/ListPrefix.vala:55
 msgid " • List item"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:55
+#: src/Objects/ListPrefix.vala:56
 msgid " - List item"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:56
+#: src/Objects/ListPrefix.vala:57
 msgid " ~ List item"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:57
+#: src/Objects/ListPrefix.vala:58
 msgid " . List item"
 msgstr ""
 
@@ -141,59 +326,60 @@ msgstr ""
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
-#: src/Objects/Themes.vala:66 src/Objects/Themes.vala:78
+#. case GOLDEN:        return _("Golden");
+#: src/Objects/Themes.vala:68 src/Objects/Themes.vala:81
 msgid "Blueberry"
 msgstr "Μύρτιλλο"
 
-#: src/Objects/Themes.vala:67
+#: src/Objects/Themes.vala:69
 msgid "Mint"
 msgstr "Μέντα"
 
-#: src/Objects/Themes.vala:68
+#: src/Objects/Themes.vala:70
 msgid "Lime"
 msgstr "Μοσχολέμονο"
 
-#: src/Objects/Themes.vala:69
+#: src/Objects/Themes.vala:71
 msgid "Banana"
 msgstr "Μπανάνα"
 
-#: src/Objects/Themes.vala:70
+#: src/Objects/Themes.vala:72
 msgid "Orange"
 msgstr "Πορτοκάλι"
 
-#: src/Objects/Themes.vala:71
+#: src/Objects/Themes.vala:73
 msgid "Strawberry"
 msgstr "Φράουλα"
 
-#: src/Objects/Themes.vala:72
+#: src/Objects/Themes.vala:74
 msgid "Bubblegum"
 msgstr "Τσιχλόφουσκα"
 
-#: src/Objects/Themes.vala:73
+#: src/Objects/Themes.vala:75
 msgid "Grape"
 msgstr "Σταφύλι"
 
-#: src/Objects/Themes.vala:74
+#: src/Objects/Themes.vala:76
 msgid "Cocoa"
 msgstr "Κακάο"
 
-#: src/Objects/Themes.vala:75
+#: src/Objects/Themes.vala:77
 msgid "Slate"
 msgstr "Γρανίτης"
 
-#: src/Objects/Themes.vala:76
+#: src/Objects/Themes.vala:78
 msgid "Latte"
 msgstr ""
 
-#: src/Objects/Themes.vala:77
+#: src/Objects/Themes.vala:79
 msgid "No preference, random each time"
 msgstr ""
 
-#: src/Utils/Autostart.vala:25
+#: src/Services/Autostart.vala:25
 msgid "Set Jorts to start with the computer"
 msgstr "Ρυθμίστε το Jorts για να ξεκινήσει με τον υπολογιστή"
 
-#: src/Utils/Autostart.vala:42
+#: src/Services/Autostart.vala:42
 msgid "Remove Jorts from system autostart"
 msgstr "Κατάργηση του Jorts από την αυτόματη εκκίνηση του συστήματος"
 
@@ -528,22 +714,22 @@ msgstr ""
 msgid "Control + Click"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:37
 #, fuzzy
 msgid "Default"
 msgstr "Επαναφορά στις προεπιλεγμένες ρυθμίσεις"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:40
 #, fuzzy
 msgid "Use default text font"
 msgstr ""
 "Κάντε κλικ για να χρησιμοποιήσετε την προεπιλεγμένη γραμματοσειρά κειμένου"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:49
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:47
 msgid "Monospace"
 msgstr "Monospace"
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:52
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:50
 #, fuzzy
 msgid "Use monospaced font"
 msgstr "Κάντε κλικ για να χρησιμοποιήσετε γραμματοσειρά με μονό διάστημα"
@@ -555,15 +741,15 @@ msgstr "Κάντε κλικ για να χρησιμοποιήσετε γραμ�
 msgid "%d%%"
 msgstr "%d%%"
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:48
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:46
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:56
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:54
 msgid "Default zoom level"
 msgstr "Προεπιλεγμένο επίπεδο μεγέθυνσης"
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:64
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:62
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
@@ -597,60 +783,6 @@ msgstr ""
 #, fuzzy, c-format
 msgid "%s - Jorts"
 msgstr " - Τζορτς"
-
-#, fuzzy
-#~ msgid "Lainsce + Stella and Charlie"
-#~ msgstr "Lainsce + Στέλλα"
-
-#~ msgid "Sticky note"
-#~ msgstr "Σημείωση"
-
-#~ msgid "Stickies"
-#~ msgstr "Σημειώσεις"
-
-#~ msgid "Colourful"
-#~ msgstr "Πολύχρωμο"
-
-#~ msgid "Notes"
-#~ msgstr "Σημειώσεις"
-
-#~ msgid "Cute"
-#~ msgstr "Χαριτωμένο"
-
-#~ msgid "Desktop"
-#~ msgstr "Επιφάνεια Εργασίας"
-
-#~ msgid "Reminder"
-#~ msgstr "Υπενθύμιση"
-
-#~ msgid "Utility"
-#~ msgstr "Βοήθημα"
-
-#~ msgid "Pantheon"
-#~ msgstr "Pantheon"
-
-#~ msgid "elementary OS"
-#~ msgstr "elementary OS"
-
-#, fuzzy
-#~ msgid "Updated Spanish translation thanks to Eli!"
-#~ msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
-
-#, fuzzy
-#~ msgid "Updated Italian translation thanks to Seth!"
-#~ msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
-
-#, fuzzy
-#~ msgid "Refreshed preference dialog appearance"
-#~ msgstr "Οι ρυθμίσεις στη σκοτεινή λειτουργία"
-
-#, fuzzy
-#~ msgid "Added Danish translation thanks to @pracedru!"
-#~ msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
-
-#, fuzzy
-#~ msgid "Added Croatian translation thanks to @milotype!"
-#~ msgstr "Ενημερωμένες ιαπωνικές μεταφράσεις χάρη στο @RyoNakano!"
 
 #, fuzzy
 #~ msgid "Guests stars: 😎"
