@@ -95,6 +95,14 @@
     </screenshots>
 
     <releases>
+        <release version="4.4.2" date="2026-10-30">
+            <description>
+                <p>Jorts Of The Scary</p>
+                <ul>
+                    <li>Fixed dropdown preferences not being localized</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.4.1" date="2026-09-30">
             <description>
                 <p>Jorts Of The Night</p>

@@ -41,9 +41,9 @@ Constants is because i am lazy
 public class Jorts.Application : Gtk.Application {
 
     // Needed by all windows
-    public static GLib.Settings settings;
     public static Gtk.Settings gtk_settings;
 
+    public static Jorts.Settings settings;
     public static Jorts.NoteManager note_manager;
     public static Jorts.PreferenceWindow? preferences;
 
@@ -80,7 +80,7 @@ public class Jorts.Application : Gtk.Application {
 
     /*************************************************/
     static construct {
-        settings = new GLib.Settings (APP_ID);
+        settings = Jorts.Settings.get_default ();
     }
 
     /*************************************************/
@@ -192,14 +192,12 @@ public class Jorts.Application : Gtk.Application {
 
     private void action_toggle_scribbly () {
         debug ("Toggling scribbly");
-        var current = Application.settings.get_boolean (KEY_SCRIBBLY);
-        settings.set_boolean (KEY_SCRIBBLY, !current);
+        settings.scribbly_mode_active = !settings.scribbly_mode_active;
     }
 
     private void action_toggle_actionbar () {
         debug ("Toggling actionbar");
-        var current = Application.settings.get_boolean (KEY_HIDEBAR);
-        settings.set_boolean (KEY_HIDEBAR, !current);
+        settings.hide_bar = !settings.hide_bar;
     }
 
     private void nm_new_note () {

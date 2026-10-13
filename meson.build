@@ -2,7 +2,7 @@ project(
     'jorts',
     ['c', 'vala'],                  # The floor is vala
     license: 'GPL-3.0-or-later',
-    version: '4.4.1',               # Versioning: first should follow Gtk version, second and third depending how proud you are of the update
+    version: '4.4.2',               # Versioning: first should follow Gtk version, second and third depending how proud you are of the update
     meson_version: '>= 1.1'         # Use meson.option instead of meson_options.txt
     )
 
