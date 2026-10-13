@@ -49,11 +49,13 @@ public enum Jorts.ListPrefix {
     /**
      * Used to display labels in a dropdown in the settings
      */
-    public const string[] ALL = {
-        N_("(Disabled)"),
-        N_(" • List item"),
-        N_(" - List item"),
-        N_(" ~ List item"),
-        N_(" . List item")
-    };
+    public static string[] all_dropdown () {
+        return {
+            _("(Disabled)"),
+            _(" • List item"),
+            _(" - List item"),
+            _(" ~ List item"),
+            _(" . List item")
+        };
+    }
 }

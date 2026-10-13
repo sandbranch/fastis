@@ -44,7 +44,7 @@
             /*               lists                 */
             /***************************************/
 
-            var list_dropdown = new Gtk.DropDown.from_strings (ListPrefix.ALL) {
+            var list_dropdown = new Gtk.DropDown.from_strings (ListPrefix.all_dropdown ()) {
                 halign = Gtk.Align.END,
                 hexpand = false,
                 valign = Gtk.Align.CENTER
