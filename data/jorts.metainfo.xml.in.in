@@ -18,7 +18,7 @@
             <li>Private: Try the scribbles mode!</li>
         </ul>
         <p>Windows installers are also available, and require no admin rights. So you can even use this at work!</p>
-        <p>This app is made lovingly and without any LLM intervention. </p>
+        <em>This app is made lovingly and without any LLM intervention</em>
     </description>
 
     <provides>
