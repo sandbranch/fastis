@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-09-06 15:09+0000\n"
+"PO-Revision-Date: 2026-10-15 14:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
 "jorts/es/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -156,69 +156,70 @@ msgid "The preferences dialog in dark mode"
 msgstr "El diálogo de preferencias en modo oscuro"
 
 #: data/jorts.metainfo.xml.in.in:100
-#, fuzzy
-#| msgid "Jorts of Spring"
 msgid "Jorts Of The Scary"
-msgstr "Jorts primaverales"
+msgstr "Los jorts del terror"
 
 #: data/jorts.metainfo.xml.in.in:102
 msgid "Fixed dropdown preferences not being localized"
 msgstr ""
+"Se ha corregido el problema por el que las preferencias del menú desplegable "
+"no se traducían"
 
 #: data/jorts.metainfo.xml.in.in:108
-#, fuzzy
-#| msgid "Jorts of Spring"
 msgid "Jorts Of The Night"
-msgstr "Jorts primaverales"
+msgstr "Jorts de la noche"
 
 #: data/jorts.metainfo.xml.in.in:110
-#, fuzzy
-#| msgid "Lovely Pride variant thanks to @wpkelso!"
 msgid "Lovely Halloween variant thanks to @wpkelso!"
-msgstr "¡Una variante preciosa del Orgullo, gracias a @wpkelso!"
+msgstr "¡Una variante de Halloween preciosa, gracias a @wpkelso!"
 
 #: data/jorts.metainfo.xml.in.in:111
 msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
 msgstr ""
+"Minifix: Guardar inmediatamente al salir, en lugar de esperar a que termine "
+"el filtro antirrebote"
 
 #: data/jorts.metainfo.xml.in.in:113
 msgid ""
 "If you want more seasonal icons, please do not hesitate to donate, as i "
 "mostly support the costs and cannot work..."
 msgstr ""
+"Si quieres más iconos de temporada, no dudes en hacer una donación, ya que "
+"yo me encargo de cubrir la mayor parte de los gastos y no puedo trabajar..."
 
 #: data/jorts.metainfo.xml.in.in:118
 msgid "Jorts Of Rebirth and Life"
-msgstr ""
+msgstr "Jorts del renacimiento y la vida"
 
 #: data/jorts.metainfo.xml.in.in:120
 msgid ""
 "Domain migration. Your notes should theoretically have been moved to the "
 "correct location"
 msgstr ""
+"Migración de dominio. En teoría, tus notas deberían haberse trasladado a la "
+"ubicación correcta"
 
 #: data/jorts.metainfo.xml.in.in:121
 msgid "Use up to date technologies"
-msgstr ""
+msgstr "Utiliza tecnologías de última generación"
 
 #: data/jorts.metainfo.xml.in.in:122
-#, fuzzy
 msgid "Updated Estonian translation thanks to @jrtcdbrg!"
-msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+msgstr "¡Traducción al estonio actualizada gracias a @jrtcdbrg!"
 
 #: data/jorts.metainfo.xml.in.in:123
-#, fuzzy
-#| msgid "Updated Spanish translation thanks to Eli!"
 msgid "Updated Spanish translation thanks to @gallegonovato!"
-msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+msgstr "¡Traducción al español actualizada gracias a @gallegonovato!"
 
 #: data/jorts.metainfo.xml.in.in:124
 msgid "Update for german and french"
-msgstr ""
+msgstr "Actualización para alemán y francés"
 
 #: data/jorts.metainfo.xml.in.in:126
 msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
 msgstr ""
+"/!\\ Si no ves tus notas y aparece el mensaje «La migración de Jorts ha "
+"fallado»:"
 
 #: data/jorts.metainfo.xml.in.in:127
 msgid ""
@@ -226,6 +227,9 @@ msgid ""
 "app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
 "likely in some subfolder."
 msgstr ""
+"Ve a tu carpeta de inicio, muestra los archivos ocultos y busca en las "
+"carpetas .var/app/io.github.elly_code/data/ y .var/app/"
+"io.github.ellie_commons/data/; probablemente estén en alguna subcarpeta."
 
 #: data/jorts.metainfo.xml.in.in:128
 msgid ""
@@ -233,35 +237,39 @@ msgid ""
 "page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
 "files or it will overwrite the new one) /!\\"
 msgstr ""
+"El archivo se llama «saved_state.json» y debe colocarse en .var/app/"
+"page.codeberg.elly_code.jorts/data/ (Cierra Jorts antes de sustituir los "
+"archivos o se sobrescribirá el nuevo) /!\\"
 
 #: data/jorts.metainfo.xml.in.in:133
 msgid "A lot of tiny goodies"
-msgstr ""
+msgstr "Un montón de cositas ricas"
 
 #: data/jorts.metainfo.xml.in.in:135
 msgid "Alas, back to default icon, but pride is forever"
 msgstr ""
+"Por desgracia, volvemos al icono predeterminado, pero el orgullo es para "
+"siempre"
 
 #: data/jorts.metainfo.xml.in.in:136
 msgid "Added experimental automated windows installers"
-msgstr ""
+msgstr "Se han añadido instaladores automáticos experimentales para Windows"
 
 #: data/jorts.metainfo.xml.in.in:137
 msgid "Small style fixes by @Geopjr!"
-msgstr ""
+msgstr "¡Pequeñas correcciones de estilo de @Geopjr!"
 
 #: data/jorts.metainfo.xml.in.in:138 data/jorts.metainfo.xml.in.in:155
 msgid "Updated Spanish translation thanks to Eli!"
 msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
 
 #: data/jorts.metainfo.xml.in.in:139
-#, fuzzy
 msgid "Updated Italian translation thanks to Seth!"
-msgstr "¡Se ha añadido la traducción al español gracias a @eliskunk!"
+msgstr "¡Traducción al italiano actualizada gracias a Seth!"
 
 #: data/jorts.metainfo.xml.in.in:140
 msgid "Updated French and German translations"
-msgstr ""
+msgstr "Traducciones actualizadas al francés y al alemán"
 
 #: data/jorts.metainfo.xml.in.in:146
 msgid "The Unyielding Jorts"
@@ -272,26 +280,24 @@ msgid "Lovely Pride variant thanks to @wpkelso!"
 msgstr "¡Una variante preciosa del Orgullo, gracias a @wpkelso!"
 
 #: data/jorts.metainfo.xml.in.in:149
-#, fuzzy
 msgid "Added indent for lists with help from @MysterieCatDev!"
-msgstr "¡Se han añadido listas con tabulaciones gracias a @MysterieCatDev!"
+msgstr "¡He añadido sangría a las listas con la ayuda de @MysterieCatDev!"
 
 #: data/jorts.metainfo.xml.in.in:150
-#, fuzzy
-#| msgid "Restore the last deleted sticky note"
 msgid "Added feature to restore last deleted note"
-msgstr "Restablecer la última nota adhesiva eliminada"
+msgstr "Se ha añadido una función para recuperar la última nota eliminada"
 
 #: data/jorts.metainfo.xml.in.in:151
-#, fuzzy
 msgid "Refreshed preference dialog appearance"
-msgstr "El diálogo de preferencias en modo oscuro"
+msgstr "Diseño renovado del diálogo de preferencias"
 
 #: data/jorts.metainfo.xml.in.in:152
 msgid ""
 "Issue with appcenter and flathub build differences fixed thanks to "
 "@ryonakano!"
 msgstr ""
+"¡Solucionadas las diferencias de compilación entre AppCenter y Flathub "
+"gracias a @ryonakano!"
 
 #: data/jorts.metainfo.xml.in.in:153
 msgid "Added Danish translation thanks to @pracedru!"
