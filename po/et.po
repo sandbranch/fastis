@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-09-06 15:09+0000\n"
+"PO-Revision-Date: 2026-10-17 20:23+0000\n"
 "Last-Translator: Priit Jõerüüt <jrtcdbrg@noreply.codeberg.org>\n"
 "Language-Team: Estonian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/et/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -70,7 +70,7 @@ msgstr "Nunnu: igal märkmekleepsul on naljakas või vahva (muudetav) pealkiri"
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
 msgstr ""
-"Lläbimõeldud: Jorts annab endast parima, et kasutamine oleks mugav ja seda "
+"Läbimõeldud: Jorts annab endast parima, et kasutamine oleks mugav ja seda "
 "alati!"
 
 #: data/jorts.metainfo.xml.in.in:18
@@ -93,7 +93,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:35
 msgid "Lainsce + Stella and Charlie"
-msgstr ""
+msgstr "Lainsce + Stella and Charlie"
 
 #: data/jorts.metainfo.xml.in.in:52
 msgid "Sticky note"
@@ -159,59 +159,64 @@ msgstr "Eelistuste vaade tumedas kujunduses"
 
 #: data/jorts.metainfo.xml.in.in:100
 msgid "Jorts Of The Scary"
-msgstr ""
+msgstr "Hirmutav Jorts"
 
 #: data/jorts.metainfo.xml.in.in:102
 msgid "Fixed dropdown preferences not being localized"
-msgstr ""
+msgstr "Parandasime olukorra, kus eelistuste rippmenüüd jäid tõlkimata"
 
 #: data/jorts.metainfo.xml.in.in:108
 msgid "Jorts Of The Night"
-msgstr ""
+msgstr "Öine Jorts"
 
 #: data/jorts.metainfo.xml.in.in:110
 msgid "Lovely Halloween variant thanks to @wpkelso!"
-msgstr ""
+msgstr "@wpkelso tegi vahva variandi Halloweeni jaoks!"
 
 #: data/jorts.metainfo.xml.in.in:111
 msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
-msgstr ""
+msgstr "Pisiparandus: Pigem salvestame kohe ega oota tagasisidet"
 
 #: data/jorts.metainfo.xml.in.in:113
 msgid ""
 "If you want more seasonal icons, please do not hesitate to donate, as i "
 "mostly support the costs and cannot work..."
 msgstr ""
+"Kui soovid rohkem hooajalisi ikoone, siis palun ära kõhkle annetamast, kuna "
+"ma kannan enamiku kuludest ise ja ei saa töötada..."
 
 #: data/jorts.metainfo.xml.in.in:118
 msgid "Jorts Of Rebirth and Life"
-msgstr ""
+msgstr "Taassünni ja elu Jorts"
 
 #: data/jorts.metainfo.xml.in.in:120
 msgid ""
 "Domain migration. Your notes should theoretically have been moved to the "
 "correct location"
 msgstr ""
+"Domeeni kolimine. Sinu märkmed peaksid teoreetiliselt olema üle viidud "
+"õigesse asukohta"
 
 #: data/jorts.metainfo.xml.in.in:121
 msgid "Use up to date technologies"
-msgstr ""
+msgstr "Täiendasime kasutatavaid tehnoloogiaid"
 
 #: data/jorts.metainfo.xml.in.in:122
 msgid "Updated Estonian translation thanks to @jrtcdbrg!"
-msgstr ""
+msgstr "Täiendatud eesti keele tõlge tänu kasutajale @jrtcdbrg!"
 
 #: data/jorts.metainfo.xml.in.in:123
 msgid "Updated Spanish translation thanks to @gallegonovato!"
-msgstr ""
+msgstr "Täiendatud hispaania keele tõlge tänu kasutajale @gallegonovato!"
 
 #: data/jorts.metainfo.xml.in.in:124
 msgid "Update for german and french"
-msgstr ""
+msgstr "Saksa ja prantsuse keele tõlgete uuendus"
 
 #: data/jorts.metainfo.xml.in.in:126
 msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
 msgstr ""
+"/!\\ Kui sa ei näe omi märkmeid ja Jortsi andmete kolimine ei õnnestunud:"
 
 #: data/jorts.metainfo.xml.in.in:127
 msgid ""
@@ -219,6 +224,9 @@ msgid ""
 "app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
 "likely in some subfolder."
 msgstr ""
+"Ava kodukaust, lülita peidetud failide kuvamine sisse ja otsi mõnest "
+"alamkaustast kaustu .var/app/io.github.elly_code/data/, .var/app/"
+"io.github.ellie_commons/data/."
 
 #: data/jorts.metainfo.xml.in.in:128
 msgid ""
@@ -226,72 +234,73 @@ msgid ""
 "page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
 "files or it will overwrite the new one) /!\\"
 msgstr ""
+"Vajaliku faili nimi on „saved_state.json“ ja peaks asuma kaustas „.var/app/"
+"page.codeberg.elly_code.jorts/data/“ (Esmalt palun sulge Jorts ja siis "
+"asenda failid, vastasel juhul kirjutatakse parandus üle) /!\\"
 
 #: data/jorts.metainfo.xml.in.in:133
 msgid "A lot of tiny goodies"
-msgstr ""
+msgstr "Palju pisikesi vahvaid tarvikuid"
 
 #: data/jorts.metainfo.xml.in.in:135
 msgid "Alas, back to default icon, but pride is forever"
-msgstr ""
+msgstr "Kasutame uuesti vaikimisi ikooni, aga pride ei kao"
 
 #: data/jorts.metainfo.xml.in.in:136
 msgid "Added experimental automated windows installers"
-msgstr ""
+msgstr "Lisasime katselise automatiseeritud paigaldaja Windowsi jaoks"
 
 #: data/jorts.metainfo.xml.in.in:137
 msgid "Small style fixes by @Geopjr!"
-msgstr ""
+msgstr "@Geopjr aitas teha natuke stilistilisi parandusi!"
 
 #: data/jorts.metainfo.xml.in.in:138 data/jorts.metainfo.xml.in.in:155
 msgid "Updated Spanish translation thanks to Eli!"
-msgstr ""
+msgstr "Eli aitas täiendada hispaania keele tõlget!"
 
 #: data/jorts.metainfo.xml.in.in:139
 msgid "Updated Italian translation thanks to Seth!"
-msgstr ""
+msgstr "Seth aitas täiendada itaalia keele tõlget!"
 
 #: data/jorts.metainfo.xml.in.in:140
 msgid "Updated French and German translations"
-msgstr ""
+msgstr "Uuendasime prantsuse ja saksa keelte tõlkeid"
 
 #: data/jorts.metainfo.xml.in.in:146
 msgid "The Unyielding Jorts"
-msgstr ""
+msgstr "Järelejätmatu Jorts"
 
 #: data/jorts.metainfo.xml.in.in:148
 msgid "Lovely Pride variant thanks to @wpkelso!"
-msgstr ""
+msgstr "@wpkelso tegi armsa variandi Pride'i jaoks!"
 
 #: data/jorts.metainfo.xml.in.in:149
 msgid "Added indent for lists with help from @MysterieCatDev!"
-msgstr ""
+msgstr "@MysterieCatDev aitas lisada võimaluse kasutada loendites taandridu!"
 
 #: data/jorts.metainfo.xml.in.in:150
-#, fuzzy
-#| msgid "Restore the last deleted sticky note"
 msgid "Added feature to restore last deleted note"
-msgstr "Taasta viimatikustutatud märkmekleeps"
+msgstr "Lisasime võimaluse taastada viimane kustutatud märge"
 
 #: data/jorts.metainfo.xml.in.in:151
-#, fuzzy
-#| msgid "The preferences dialog in dark mode"
 msgid "Refreshed preference dialog appearance"
-msgstr "Eelistuste vaade tumedas kujunduses"
+msgstr "Värskendasime eelistuste vaate välimust"
 
 #: data/jorts.metainfo.xml.in.in:152
 msgid ""
 "Issue with appcenter and flathub build differences fixed thanks to "
 "@ryonakano!"
 msgstr ""
+"Tänu @ryonakano abile parandasime appcenteri ja flathubi jaoks kompileeritud "
+"variantide erinevused!"
 
 #: data/jorts.metainfo.xml.in.in:153
 msgid "Added Danish translation thanks to @pracedru!"
-msgstr ""
+msgstr "Lisandus tõlge taani keelde tänu kasutajale @pracedru!"
 
 #: data/jorts.metainfo.xml.in.in:154
 msgid "Added Croatian translation thanks to @milotype!"
-msgstr ""
+msgstr "Lisandus tõlge horvaadi keelde tänu kasutajale @Milotype!"
 
 #: src/Application.vala:234
 msgid "Create a new note"
@@ -655,11 +664,11 @@ msgstr "Taasta viimatikustutatud märkmekleeps"
 
 #: src/Views/PreferencesView.vala:143
 msgid "Show notes on log in"
-msgstr "Näita märkmeid sisselogimisel"
+msgstr "Sisselogimisel näita märkmeid"
 
 #: src/Views/PreferencesView.vala:144
 msgid "May be out of sync with system settings in some cases"
-msgstr "Mõnel juhul võib sünkroonist välja minna"
+msgstr "Mõnel puhul võib süsteemi seadistustega olla sünkroonist väljas"
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
