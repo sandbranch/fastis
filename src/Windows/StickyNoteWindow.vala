@@ -121,10 +121,6 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         /***************************************************/
 
 
-        Jorts.Settings.get_default ().bind (KEY_SCRIBBLY,
-            view, "scribble",
-            SettingsBindFlags.DEFAULT);
-
 
         // Save when title or text have changed
         view.editablelabel.changed.connect (on_editable_changed);
@@ -174,10 +170,12 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     public void has_changed () {
         unowned var app = ((Gtk.Application)GLib.Application.get_default ());
         app.activate_action (Application.ACTION_SAVE, null);
+        changed ();
     }
 
     private void action_delete () {
         Application.note_manager.delete_note (this);
+        delete_request (this);
     }
 
     ~StickyNoteWindow () {
