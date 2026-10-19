@@ -23,6 +23,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     public TextView textview;
 
     private Jorts.ZoomedWindow zoomed_window;
+    private Jorts.ScribblyController scribbly_controller;
     private Jorts.ColorController color_controller;
 
     public const string ACTION_PREFIX = "win.";
@@ -75,6 +76,8 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         Intl.setlocale ();
         debug ("New StickyNoteWindow instance!");
 
+        /* ---- WINDOW STUFF ---- */
+
         var actions = new SimpleActionGroup ();
         actions.add_action_entries (ACTION_ENTRIES, this);
         insert_action_group ("win", actions);
@@ -82,14 +85,36 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         unowned var app = ((Gtk.Application)GLib.Application.get_default ());
         app.set_accels_for_action (ACTION_PREFIX + ACTION_DELETE, {"<Control>W"});
 
+        add_css_class (STYLE_ANIMATED);
+        add_css_class (STYLE_THEMED);
+
+        // We delegate managing colors to this thing
         color_controller = new Jorts.ColorController (this);
-        //scribbly_controller = new Jorts.ScribblyController (this);
+
+        // Gtk bug: Backdrop is not set when a window is first created and shown. Only after it gets focused at least once
+        // We need it set so if the scribbling feature is on, background notes gets scribbled properly
+        // Report: https://gitlab.gnome.org/GNOME/gtk/-/work_items/8211
+        set_state_flags (Gtk.StateFlags.BACKDROP, false);
+
+
+        /* ---- VIEW ---- */
 
         view = new NoteView ();
+        scribbly_controller = new Jorts.ScribblyController (view);
 
         zoomed_window = new ZoomedWindow () {
             child = view
         };
+
+
+
+#if DEVEL
+        title = _("%s - Jorts (Development)").printf (view.title);
+        add_css_class (STYLE_DEVEL);
+#else
+        title = _("%s - Jorts").printf (view.title);
+#endif
+
 
         textview = view.textview;
         popover = view.popover;
@@ -101,25 +126,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         set_child (zoomed_window);
         set_focus (zoomed_window);
 
-#if DEVEL
-        title = _("%s - Jorts (Development)").printf (view.title);
-        add_css_class (STYLE_DEVEL);
-#else
-        title = _("%s - Jorts").printf (view.title);
-#endif
-
-        add_css_class (STYLE_ANIMATED);
-
-        // Gtk bug: Backdrop is not set when a window is first created and shown. Only after it gets focused at least once
-        // We need it set so if the scribbling feature is on, background notes gets scribbled properly
-        // Report: https://gitlab.gnome.org/GNOME/gtk/-/work_items/8211
-        set_state_flags (Gtk.StateFlags.BACKDROP, false);
-
 
         /***************************************************/
         /*              CONNECTS AND BINDS                 */
         /***************************************************/
-
 
 
         // Save when title or text have changed
@@ -184,13 +194,13 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         view.textview.buffer.changed.disconnect (has_changed);
         popover.theme_changed.disconnect (color_controller.on_color_changed);
 
-        zoomed_window = null;
-        view = null;
         popover = null;
         textview = null;
+        view = null;
+        zoomed_window = null;
 
         color_controller = null;
-        //scribbly_controller = null;
+        scribbly_controller = null;
         application = null;
     }
 }

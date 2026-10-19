@@ -15,7 +15,7 @@ public class Jorts.EditableLabel : Granite.Bin {
     public signal void changed ();
 
     public string text {
-        owned get {return editablelabel.text;}
+        owned get {return editablelabel.text.dup ();}
         set {editablelabel.text = value;}
     }
 

@@ -28,7 +28,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
 
     // Convenience
     public string text {
-        owned get {return buffer.text;}
+        owned get {return buffer.text.dup ();}
         set {buffer.text = value;}
     }
 

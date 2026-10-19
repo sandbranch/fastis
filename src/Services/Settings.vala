@@ -13,10 +13,10 @@ public class Jorts.Settings : GLib.Settings {
     public bool autostart {get; set;}
 
     private const string[] KEYS_TO_INIT = {
-        "scribbly-mode-active",
-        "hide-bar",
-        "list-prefix",
-        "autostart"
+        KEY_SCRIBBLY,
+        KEY_HIDEBAR,
+        KEY_LIST,
+        KEY_AUTOSTART
 	};
 
     // Ensure only once instance, accessible whenever needed.
