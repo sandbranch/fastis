@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-10-16 17:55+0000\n"
+"PO-Revision-Date: 2026-10-19 09:19+0000\n"
 "Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
@@ -199,23 +199,20 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:121
 msgid "Use up to date technologies"
-msgstr ""
+msgstr "Задіяно сучасні технології"
 
 #: data/jorts.metainfo.xml.in.in:122
-#, fuzzy
-#| msgid "Updated Italian translation thanks to Seth!"
 msgid "Updated Estonian translation thanks to @jrtcdbrg!"
-msgstr "Оновлення італійського перекладу від Seth."
+msgstr "Оновлено естонську локалізацію. Дякуємо @jrtcdbrg!"
 
 #: data/jorts.metainfo.xml.in.in:123
-#, fuzzy
-#| msgid "Updated Spanish translation thanks to Eli!"
 msgid "Updated Spanish translation thanks to @gallegonovato!"
-msgstr "Оновлення іспанського перекладу від Eli."
+msgstr "Оновлено іспанську локалізацію. Дякуємо @gallegonovato!"
 
 #: data/jorts.metainfo.xml.in.in:124
+#, fuzzy
 msgid "Update for german and french"
-msgstr ""
+msgstr "Оновлено німецьку та французьку локалізації"
 
 #: data/jorts.metainfo.xml.in.in:126
 msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
