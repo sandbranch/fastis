@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-10-19 09:19+0000\n"
+"PO-Revision-Date: 2026-10-19 16:12+0000\n"
 "Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
@@ -165,27 +165,27 @@ msgstr "Клапті жаху"
 
 #: data/jorts.metainfo.xml.in.in:102
 msgid "Fixed dropdown preferences not being localized"
-msgstr ""
+msgstr "Виправлено відсутність перекладу спадних списків налаштувань"
 
 #: data/jorts.metainfo.xml.in.in:108
 msgid "Jorts Of The Night"
-msgstr ""
+msgstr "Клапті ночі"
 
 #: data/jorts.metainfo.xml.in.in:110
-#, fuzzy
-#| msgid "Lovely Pride variant thanks to @wpkelso!"
 msgid "Lovely Halloween variant thanks to @wpkelso!"
-msgstr "Чудовий прайд-варіант завдяки @wpkelso."
+msgstr "Чудовий геловінський варіант завдяки @wpkelso."
 
 #: data/jorts.metainfo.xml.in.in:111
 msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
-msgstr ""
+msgstr "Дрібне виправлення: збереження під час виходу замість затримки"
 
 #: data/jorts.metainfo.xml.in.in:113
 msgid ""
 "If you want more seasonal icons, please do not hesitate to donate, as i "
 "mostly support the costs and cannot work..."
 msgstr ""
+"До вподоби тематичні піктограми? Ваша підтримка дуже допомогла б! Проєкт "
+"тримається на власних заощадженнях, адже працювати я зараз не можу..."
 
 #: data/jorts.metainfo.xml.in.in:118
 msgid "Jorts Of Rebirth and Life"
@@ -195,7 +195,7 @@ msgstr "Клаптики: Відродження та життя"
 msgid ""
 "Domain migration. Your notes should theoretically have been moved to the "
 "correct location"
-msgstr ""
+msgstr "Зміна домену. Теоретично ваші нотатки мали правильно переміститися"
 
 #: data/jorts.metainfo.xml.in.in:121
 msgid "Use up to date technologies"
@@ -203,20 +203,19 @@ msgstr "Задіяно сучасні технології"
 
 #: data/jorts.metainfo.xml.in.in:122
 msgid "Updated Estonian translation thanks to @jrtcdbrg!"
-msgstr "Оновлено естонську локалізацію. Дякуємо @jrtcdbrg!"
+msgstr "Оновлено естонський переклад від @jrtcdbrg."
 
 #: data/jorts.metainfo.xml.in.in:123
 msgid "Updated Spanish translation thanks to @gallegonovato!"
-msgstr "Оновлено іспанську локалізацію. Дякуємо @gallegonovato!"
+msgstr "Оновлено іспанський переклад від @gallegonovato."
 
 #: data/jorts.metainfo.xml.in.in:124
-#, fuzzy
 msgid "Update for german and french"
-msgstr "Оновлено німецьку та французьку локалізації"
+msgstr "Оновлення німецького і французького перекладу"
 
 #: data/jorts.metainfo.xml.in.in:126
 msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
-msgstr ""
+msgstr "/!\\ Якщо не бачите своїх нотаток, а перенесення Клаптиків не вдалося:"
 
 #: data/jorts.metainfo.xml.in.in:127
 msgid ""
@@ -224,6 +223,9 @@ msgid ""
 "app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
 "likely in some subfolder."
 msgstr ""
+"Перейдіть до теки Домівка, увімкніть показ прихованих файлів і перевірте "
+"теки .var/app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/"
+"data/, найімовірніше, в одній із підтек."
 
 #: data/jorts.metainfo.xml.in.in:128
 msgid ""
@@ -231,6 +233,9 @@ msgid ""
 "page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
 "files or it will overwrite the new one) /!\\"
 msgstr ""
+"Файл називається «saved_state.json» і його треба помістити у .var/app/"
+"page.codeberg.elly_code.jorts/data/ (Закрийте Клаптики перед заміною файлів, "
+"інакше новий файл буде перезаписано) /!\\\\"
 
 #: data/jorts.metainfo.xml.in.in:133
 msgid "A lot of tiny goodies"
