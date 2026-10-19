@@ -27,6 +27,7 @@ namespace Jorts {
     const int DEBOUNCE                   = 900;
 
     // CSS
+    const string STYLE_SCRIBBLED         = "scribbled";
     const string STYLE_DEVEL             = "devel";
     const string STYLE_ANIMATED          = "animated";
     const string STYLE_THEMED            = "themed";

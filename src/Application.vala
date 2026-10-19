@@ -109,7 +109,7 @@ public class Jorts.Application : Gtk.Application {
         set_accels_for_action (ACTION_PREFIX + ACTION_SAVE, {"<Control>S"});
         set_accels_for_action (ACTION_PREFIX + ACTION_RESTORE_LAST, {"<Control>R"});
 
-        note_manager = new Jorts.NoteManager (this);
+        note_manager = new Jorts.NoteManager ();
         var action_restore = lookup_action (Application.ACTION_RESTORE_LAST);
         ((SimpleAction)action_restore).set_enabled (false);
 

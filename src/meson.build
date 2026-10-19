@@ -35,7 +35,6 @@ sources = files (
     'Services' / 'Settings.vala',
     'Services' / 'Storage.vala',
     'Services' / 'NoteManager.vala',
-    'Services' / 'ScribblyController.vala',
     'Services' / 'ColorController.vala',
 
     'Widgets' / 'EditableLabel.vala',

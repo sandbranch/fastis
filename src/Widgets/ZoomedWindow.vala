@@ -10,6 +10,8 @@
 */
  public class Jorts.ZoomedWindow : Gtk.Widget {
 
+    public signal void changed ();
+
     // Scroll handers need that information to decide whether to act
     private static bool is_control_key_pressed = false;
 
@@ -146,6 +148,7 @@
         add_css_class (Jorts.Zoom.from_int ( new_zoom).to_css_class ());
 
         _child.on_zoom_changed (new_zoom);
+        changed ();
     }
 
     public bool on_key_press_event (uint keyval, uint keycode, Gdk.ModifierType state) {

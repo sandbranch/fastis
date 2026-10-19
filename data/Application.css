@@ -70,8 +70,8 @@ actionbar .themedbutton:focus {
 
 
 /* Obfuscate note */
-window.scribbled:backdrop textview.view,
-window.scribbled:backdrop editablelabel {
+.scribbled:backdrop textview.view,
+.scribbled:backdrop editablelabel {
     font-family: "Redacted Script";
 }
 

@@ -28,7 +28,7 @@ public class Jorts.Settings : GLib.Settings {
         return instance;
     }
 
-	public Settings () {
+	private Settings () {
 		Object (schema_id: APP_ID);
 
 		foreach (var key in KEYS_TO_INIT) {

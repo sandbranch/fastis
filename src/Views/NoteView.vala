@@ -38,6 +38,12 @@
         set { popover.color = value;}
     }
 
+    private bool _scribble;
+    public bool scribble {
+        get { return _scribble;}
+        set { scribbly_set (value);}
+    }    
+
     public signal void changed ();
 
     public SimpleActionGroup actions { get; construct; }
@@ -152,6 +158,19 @@
 
         //window.has_changed ();
     }
+
+    /**
+    * Wrapper to abstract setting/removing CSS as a bool
+    */
+    private void scribbly_set (bool if_scribbly) {
+        debug ("Scribbly mode changed!");
+        if (if_scribbly) {
+            add_css_class (STYLE_SCRIBBLED);
+            return;
+        }
+
+        remove_css_class (STYLE_SCRIBBLED);
+    }    
 
     ~NoteView () {
         actionbar.destroy ();
