@@ -109,8 +109,8 @@
 
     <content_rating type="oars-1.1"/>
     <branding>
-      <color type="primary" scheme_preference="light">#64baff</color>
-      <color type="primary" scheme_preference="dark">#002e99</color>
+      <color type="primary" scheme_preference="light">@BRANDING_LIGHT@</color>
+      <color type="primary" scheme_preference="dark">@BRANDING_DARK@</color>
     </branding>
     <keywords>
         <keyword>Sticky notes</keyword>

@@ -47,13 +47,20 @@ endif
 
 #================================
 # Cool icon variants
+# Colors from https://elementary.io/brand
+
 icon_variant = get_option('icon_variant')
 
 if icon_variant == 'halloween'
     add_project_arguments('--define=HALLOWEEN', language: 'vala')
+    BRANDING_LIGHT = '#ffa154'
+    BRANDING_DARK = '#cc3b02'
+
 
 else
     add_project_arguments('--define=DEFAULT', language: 'vala')
+    BRANDING_LIGHT = '#64baff'
+    BRANDING_DARK = '#0d52bf'
 
 endif
 
@@ -100,7 +107,9 @@ config_data = configuration_data(
         'APP_VERSION': app_version,
         'NICENAME': nicename,
         'PUBLISHER': publisher,
-        'LOCALEDIR': prefix / get_option('localedir')
+        'LOCALEDIR': prefix / get_option('localedir'),
+        'BRANDING_LIGHT': BRANDING_LIGHT,
+        'BRANDING_DARK': BRANDING_DARK
         }
     )
 
