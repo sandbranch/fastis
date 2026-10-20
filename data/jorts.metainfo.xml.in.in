@@ -21,79 +21,6 @@
         <em>This app is made lovingly and without any LLM intervention</em>
     </description>
 
-    <provides>
-        <binary>@APP_ID@</binary>
-        <id>io.github.ellie_commons.jorts</id>
-        <id>io.github.elly_code.jorts</id>
-    </provides>
-    <replaces>
-        <id>io.github.ellie_commons.jorts</id>
-        <id>io.github.elly_code.jorts</id>
-    </replaces>
-
-    <developer id="page.codeberg.@PUBLISHER@">
-        <name>Lainsce + Stella and Charlie</name>
-    </developer>
-    <project_group>@PUBLISHER@</project_group>
-    <url type="homepage">https://elly-code.codeberg.page</url>
-    <url type="bugtracker">https://codeberg.org/@PUBLISHER@/@APP_NAME@/issues</url>
-    <url type="help">https://codeberg.org/@PUBLISHER@/@APP_NAME@/wiki</url>
-    <url type="translate">https://translate.codeberg.org/projects/elly-code/jorts</url>
-    <url type="donation">https://ko-fi.com/teamcons/tip</url>
-    <url type="vcs-browser">https://codeberg.org/@PUBLISHER@/@APP_NAME@</url>
-
-    <content_rating type="oars-1.1"/>
-    <branding>
-      <color type="primary" scheme_preference="light">#64baff</color>
-      <color type="primary" scheme_preference="dark">#002e99</color>
-    </branding>
-    <keywords>
-        <keyword>Sticky notes</keyword>
-        <keyword>Sticky note</keyword>
-        <keyword>Stickies</keyword>
-        <keyword>Colourful</keyword>
-        <keyword>Notes</keyword>
-        <keyword>Cute</keyword>
-        <keyword>Desktop</keyword>
-        <keyword>Reminder</keyword>
-        <keyword>Utility</keyword>
-        <keyword>Pantheon</keyword>
-        <keyword>elementary OS</keyword>
-    </keywords>
-    <suggests>
-        <id>io.github.elly_code.reminduck</id>
-        <id>com.github.elfenware.badger</id>
-        <id>io.github.xchan14.larawan</id>
-    </suggests>
-    <recommends>
-      <control>keyboard</control>
-      <control>pointing</control>
-      <control>touch</control>
-    </recommends>
-
-    <screenshots>
-        <screenshot type="default">
-            <caption>A sticky note with the "Blueberry" theme</caption>
-            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/default.png</image>
-        </screenshot>
-        <screenshot>
-            <caption>Streaming? Worried of someone looking above your shoulder? Try the Scribbly Mode!</caption>
-            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/scribbly.png</image>
-        </screenshot>
-        <screenshot>
-            <caption>Look! Ascii art in a sticky note!</caption>
-            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/ascii.png</image>
-        </screenshot>
-        <screenshot environment="pantheon">
-            <caption>The preferences dialog in light mode</caption>
-            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/preferences-light.png</image>
-        </screenshot>
-        <screenshot environment="pantheon:dark">
-            <caption>The preferences dialog in dark mode</caption>
-            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/preferences-dark.png</image>
-        </screenshot>
-    </screenshots>
-
     <releases>
         <release version="4.4.2" date="2026-10-30">
             <description>
@@ -156,5 +83,80 @@
                 </ul>
             </description>
         </release>
-    </releases>   
+    </releases>
+
+
+    <provides>
+        <binary>@APP_ID@</binary>
+        <id>io.github.ellie_commons.jorts</id>
+        <id>io.github.elly_code.jorts</id>
+    </provides>
+    <replaces>
+        <id>io.github.ellie_commons.jorts</id>
+        <id>io.github.elly_code.jorts</id>
+    </replaces>
+
+    <developer id="page.codeberg.@PUBLISHER@">
+        <name>Lainsce + Stella and Charlie</name>
+    </developer>
+    <project_group>@PUBLISHER@</project_group>
+    <url type="homepage">https://elly-code.codeberg.page</url>
+    <url type="bugtracker">https://codeberg.org/@PUBLISHER@/@APP_NAME@/issues</url>
+    <url type="help">https://codeberg.org/@PUBLISHER@/@APP_NAME@/wiki</url>
+    <url type="translate">https://translate.codeberg.org/projects/elly-code/jorts</url>
+    <url type="donation">https://ko-fi.com/teamcons/tip</url>
+    <url type="vcs-browser">https://codeberg.org/@PUBLISHER@/@APP_NAME@</url>
+
+    <content_rating type="oars-1.1"/>
+    <branding>
+      <color type="primary" scheme_preference="light">#64baff</color>
+      <color type="primary" scheme_preference="dark">#002e99</color>
+    </branding>
+    <keywords>
+        <keyword>Sticky notes</keyword>
+        <keyword>Sticky note</keyword>
+        <keyword>Stickies</keyword>
+        <keyword>Colourful</keyword>
+        <keyword>Notes</keyword>
+        <keyword>Cute</keyword>
+        <keyword>Desktop</keyword>
+        <keyword>Reminder</keyword>
+        <keyword>Utility</keyword>
+        <keyword>Pantheon</keyword>
+        <keyword>elementary OS</keyword>
+    </keywords>
+    <suggests>
+        <id>io.github.elly_code.reminduck</id>
+        <id>com.github.elfenware.badger</id>
+        <id>io.github.xchan14.larawan</id>
+    </suggests>
+    <recommends>
+        <control>pointing</control>
+        <control>keyboard</control>
+        <control>touch</control>
+        <control>tablet</control>
+    </recommends>
+
+    <screenshots>
+        <screenshot type="default">
+            <caption>A sticky note with the "Blueberry" theme</caption>
+            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/default.png</image>
+        </screenshot>
+        <screenshot>
+            <caption>Streaming? Worried of someone looking above your shoulder? Try the Scribbly Mode!</caption>
+            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/scribbly.png</image>
+        </screenshot>
+        <screenshot>
+            <caption>Look! Ascii art in a sticky note!</caption>
+            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/ascii.png</image>
+        </screenshot>
+        <screenshot environment="pantheon">
+            <caption>The preferences dialog in light mode</caption>
+            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/preferences-light.png</image>
+        </screenshot>
+        <screenshot environment="pantheon:dark">
+            <caption>The preferences dialog in dark mode</caption>
+            <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/preferences-dark.png</image>
+        </screenshot>
+    </screenshots>
 </component>
