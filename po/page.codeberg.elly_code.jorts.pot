@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-03 20:11+0000\n"
+"POT-Creation-Date: 2026-10-13 16:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Jorts"
 msgstr ""
 
-#: data/jorts.desktop.in.in:5
+#: data/jorts.desktop.in.in:5 data/jorts.metainfo.xml.in.in:51
 msgid "Sticky notes"
 msgstr ""
 
@@ -79,6 +79,50 @@ msgstr ""
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
 
+#: data/jorts.metainfo.xml.in.in:35
+msgid "Lainsce + Stella and Charlie"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:52
+msgid "Sticky note"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:53
+msgid "Stickies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:54
+msgid "Colourful"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:55
+msgid "Notes"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:56
+msgid "Cute"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:57
+msgid "Desktop"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:58
+msgid "Reminder"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:59
+msgid "Utility"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:60
+msgid "Pantheon"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:61
+msgid "elementary OS"
+msgstr ""
+
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
 msgstr ""
@@ -101,31 +145,163 @@ msgstr ""
 msgid "The preferences dialog in dark mode"
 msgstr ""
 
-#: src/Application.vala:231
+#: data/jorts.metainfo.xml.in.in:100
+msgid "Jorts Of The Scary"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:102
+msgid "Fixed dropdown preferences not being localized"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:108
+msgid "Jorts Of The Night"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:110
+msgid "Lovely Halloween variant thanks to @wpkelso!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:111
+msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:113
+msgid ""
+"If you want more seasonal icons, please do not hesitate to donate, as i "
+"mostly support the costs and cannot work..."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:118
+msgid "Jorts Of Rebirth and Life"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:120
+msgid ""
+"Domain migration. Your notes should theoretically have been moved to the "
+"correct location"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:121
+msgid "Use up to date technologies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:122
+msgid "Updated Estonian translation thanks to @jrtcdbrg!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:123
+msgid "Updated Spanish translation thanks to @gallegonovato!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:124
+msgid "Update for german and french"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:126
+msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:127
+msgid ""
+"Go into your Home folder, display hidden files, and look in the folders .var/"
+"app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
+"likely in some subfolder."
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:128
+msgid ""
+"The file is named \"saved_state.json\" and should go in .var/app/"
+"page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
+"files or it will overwrite the new one) /!\\"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:133
+msgid "A lot of tiny goodies"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:135
+msgid "Alas, back to default icon, but pride is forever"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:136
+msgid "Added experimental automated windows installers"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:137
+msgid "Small style fixes by @Geopjr!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:138 data/jorts.metainfo.xml.in.in:155
+msgid "Updated Spanish translation thanks to Eli!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:139
+msgid "Updated Italian translation thanks to Seth!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:140
+msgid "Updated French and German translations"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:146
+msgid "The Unyielding Jorts"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:148
+msgid "Lovely Pride variant thanks to @wpkelso!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:149
+msgid "Added indent for lists with help from @MysterieCatDev!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:150
+msgid "Added feature to restore last deleted note"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:151
+msgid "Refreshed preference dialog appearance"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:152
+msgid ""
+"Issue with appcenter and flathub build differences fixed thanks to "
+"@ryonakano!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:153
+msgid "Added Danish translation thanks to @pracedru!"
+msgstr ""
+
+#: data/jorts.metainfo.xml.in.in:154
+msgid "Added Croatian translation thanks to @milotype!"
+msgstr ""
+
+#: src/Application.vala:234
 msgid "Create a new note"
 msgstr ""
 
-#: src/Application.vala:232
+#: src/Application.vala:235
 msgid "Show preferences"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:53
+#: src/Objects/ListPrefix.vala:54
 msgid "(Disabled)"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:54
+#: src/Objects/ListPrefix.vala:55
 msgid " • List item"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:55
+#: src/Objects/ListPrefix.vala:56
 msgid " - List item"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:56
+#: src/Objects/ListPrefix.vala:57
 msgid " ~ List item"
 msgstr ""
 
-#: src/Objects/ListPrefix.vala:57
+#: src/Objects/ListPrefix.vala:58
 msgid " . List item"
 msgstr ""
 
@@ -136,59 +312,60 @@ msgstr ""
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
-#: src/Objects/Themes.vala:66 src/Objects/Themes.vala:78
+#. case GOLDEN:        return _("Golden");
+#: src/Objects/Themes.vala:68 src/Objects/Themes.vala:81
 msgid "Blueberry"
 msgstr ""
 
-#: src/Objects/Themes.vala:67
+#: src/Objects/Themes.vala:69
 msgid "Mint"
 msgstr ""
 
-#: src/Objects/Themes.vala:68
+#: src/Objects/Themes.vala:70
 msgid "Lime"
 msgstr ""
 
-#: src/Objects/Themes.vala:69
+#: src/Objects/Themes.vala:71
 msgid "Banana"
 msgstr ""
 
-#: src/Objects/Themes.vala:70
+#: src/Objects/Themes.vala:72
 msgid "Orange"
 msgstr ""
 
-#: src/Objects/Themes.vala:71
+#: src/Objects/Themes.vala:73
 msgid "Strawberry"
 msgstr ""
 
-#: src/Objects/Themes.vala:72
+#: src/Objects/Themes.vala:74
 msgid "Bubblegum"
 msgstr ""
 
-#: src/Objects/Themes.vala:73
+#: src/Objects/Themes.vala:75
 msgid "Grape"
 msgstr ""
 
-#: src/Objects/Themes.vala:74
+#: src/Objects/Themes.vala:76
 msgid "Cocoa"
 msgstr ""
 
-#: src/Objects/Themes.vala:75
+#: src/Objects/Themes.vala:77
 msgid "Slate"
 msgstr ""
 
-#: src/Objects/Themes.vala:76
+#: src/Objects/Themes.vala:78
 msgid "Latte"
 msgstr ""
 
-#: src/Objects/Themes.vala:77
+#: src/Objects/Themes.vala:79
 msgid "No preference, random each time"
 msgstr ""
 
-#: src/Utils/Autostart.vala:25
+#: src/Services/Autostart.vala:25
 msgid "Set Jorts to start with the computer"
 msgstr ""
 
-#: src/Utils/Autostart.vala:42
+#: src/Services/Autostart.vala:42
 msgid "Remove Jorts from system autostart"
 msgstr ""
 
@@ -502,19 +679,19 @@ msgstr ""
 msgid "Control + Click"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:39
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:37
 msgid "Default"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:42
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:40
 msgid "Use default text font"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:49
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:47
 msgid "Monospace"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/MonospaceBox.vala:52
+#: src/Widgets/PopoverWidgets/MonospaceBox.vala:50
 msgid "Use monospaced font"
 msgstr ""
 
@@ -525,15 +702,15 @@ msgstr ""
 msgid "%d%%"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:48
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:46
 msgid "Zoom out"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:56
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:54
 msgid "Default zoom level"
 msgstr ""
 
-#: src/Widgets/PopoverWidgets/ZoomBox.vala:64
+#: src/Widgets/PopoverWidgets/ZoomBox.vala:62
 msgid "Zoom in"
 msgstr ""
 
