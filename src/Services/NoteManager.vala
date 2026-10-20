@@ -15,17 +15,15 @@ public class Jorts.NoteManager : Object {
     private static bool saving_lock = true;
     private static NoteData? last_deleted = null;
 
-    private unowned Jorts.Application application;
     public Gee.ArrayList<unowned StickyNoteWindow> open_notes;
-    public Jorts.Storage storage;
+    private Jorts.Storage storage;
 
-    public NoteManager (Jorts.Application app) {
-        this.application = app;
-    }
+    private unowned Jorts.Application application;
 
     construct {
         open_notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
         storage = new Jorts.Storage ();
+        application = ((Jorts.Application)GLib.Application.get_default ());
     }
 
     /*************************************************/
@@ -69,16 +67,21 @@ public class Jorts.NoteManager : Object {
     public void create_note (NoteData? data = null) {
         debug ("Lets do a note");
         Jorts.StickyNoteWindow note;
+        Gtk.Application app = ((Gtk.Application) GLib.Application.get_default ());
 
         if (data != null) {
-            note = new StickyNoteWindow (application, data);
+            note = new StickyNoteWindow (data) {
+                application = app
+            };
 
         } else {
             var random_data = new NoteData ();
 
             // One chance at the golden sticky
             Jorts.Utils.golden_sticky (ref random_data);
-            note = new StickyNoteWindow (application, random_data);
+            note = new StickyNoteWindow (random_data) {
+                application = app
+            };
 
         }
 

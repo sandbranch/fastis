@@ -13,7 +13,7 @@
 public class Jorts.ScribblyController : Object {
 
     private const string STYLE_SCRIBBLED = "scribbled";
-    private unowned Jorts.StickyNoteWindow window;
+    private unowned Gtk.Widget widget;
 
     private bool _scribble;
     public bool scribble {
@@ -21,14 +21,10 @@ public class Jorts.ScribblyController : Object {
         set { scribbly_set (value);}
     }
 
-    public ScribblyController (Jorts.StickyNoteWindow window) {
-        this.window = window;
+    public ScribblyController (Gtk.Widget widget) {
+        this.widget = widget;
 
-        // Gtk bug: Backdrop is not set when a window is first created and shown. Only after it gets focused at least once
-        // Report: https://gitlab.gnome.org/GNOME/gtk/-/work_items/8211
-        window.set_state_flags (Gtk.StateFlags.BACKDROP, false);
-
-        Application.settings.bind (KEY_SCRIBBLY,
+        Jorts.Settings.get_default ().bind (KEY_SCRIBBLY,
             this, "scribble",
             SettingsBindFlags.DEFAULT);
     }
@@ -39,15 +35,15 @@ public class Jorts.ScribblyController : Object {
     private void scribbly_set (bool if_scribbly) {
         debug ("Scribbly mode changed!");
         if (if_scribbly) {
-            window.add_css_class (STYLE_SCRIBBLED);
+            widget.add_css_class (STYLE_SCRIBBLED);
             return;
         }
 
-        window.remove_css_class (STYLE_SCRIBBLED);
+        widget.remove_css_class (STYLE_SCRIBBLED);
     }
 
     ~ScribblyController () {
         debug ("Destroyed");
-        window = null;
+        widget = null;
     }
 }

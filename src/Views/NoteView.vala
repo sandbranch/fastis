@@ -38,6 +38,12 @@
         set { popover.color = value;}
     }
 
+    private bool _scribble;
+    public bool scribble {
+        get { return _scribble;}
+        set { scribbly_set (value);}
+    }    
+
     public signal void changed ();
 
     public SimpleActionGroup actions { get; construct; }
@@ -47,14 +53,19 @@
     public const string ACTION_SHOW_MENU = "action_show_menu";
     public const string ACTION_TOGGLE_MONO = "action_toggle_mono";
 
-    public static Gee.MultiMap<string, string> action_accelerators;
-
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_FOCUS_TITLE, action_focus_title},
         { ACTION_SHOW_EMOJI, action_show_emoji},
         { ACTION_SHOW_MENU, action_show_menu},
         { ACTION_TOGGLE_MONO, action_toggle_mono},
     };
+
+    public NoteView () {
+        Object (
+            orientation: Gtk.Orientation.VERTICAL,
+            spacing: 0
+        );
+    }
 
     construct {
         actions = new SimpleActionGroup ();
@@ -66,9 +77,6 @@
         app.set_accels_for_action (ACTION_PREFIX + ACTION_SHOW_EMOJI, {"<Control>period"});
         app.set_accels_for_action (ACTION_PREFIX + ACTION_SHOW_MENU, {"<Control>G", "<Control>O"});
         app.set_accels_for_action (ACTION_PREFIX + ACTION_TOGGLE_MONO, {"<Control>m"});
-
-        orientation = VERTICAL;
-        spacing = 0;
 
         headerbar = new Gtk.HeaderBar () {
             show_title_buttons = false
@@ -152,6 +160,19 @@
 
         //window.has_changed ();
     }
+
+    /**
+    * Wrapper to abstract setting/removing CSS as a bool
+    */
+    private void scribbly_set (bool if_scribbly) {
+        debug ("Scribbly mode changed!");
+        if (if_scribbly) {
+            add_css_class (STYLE_SCRIBBLED);
+            return;
+        }
+
+        remove_css_class (STYLE_SCRIBBLED);
+    }    
 
     ~NoteView () {
         actionbar.destroy ();

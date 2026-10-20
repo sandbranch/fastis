@@ -10,6 +10,8 @@
 */
  public class Jorts.ZoomedWindow : Gtk.Widget {
 
+    public signal void changed ();
+
     // Scroll handers need that information to decide whether to act
     private static bool is_control_key_pressed = false;
 
@@ -29,8 +31,6 @@
     public const string ACTION_ZOOM_OUT = "action_zoom_out";
     public const string ACTION_ZOOM_DEFAULT = "action_zoom_default";
     public const string ACTION_ZOOM_IN = "action_zoom_in";
-
-    public static Gee.MultiMap<string, string> action_accelerators;
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_ZOOM_OUT, zoom_out},
@@ -146,6 +146,7 @@
         add_css_class (Jorts.Zoom.from_int ( new_zoom).to_css_class ());
 
         _child.on_zoom_changed (new_zoom);
+        changed ();
     }
 
     public bool on_key_press_event (uint keyval, uint keycode, Gdk.ModifierType state) {

@@ -40,9 +40,6 @@ Constants is because i am lazy
 
 public class Jorts.Application : Gtk.Application {
 
-    // Needed by all windows
-    public static Gtk.Settings gtk_settings;
-
     public static Jorts.Settings settings;
     public static Jorts.NoteManager note_manager;
     public static Jorts.PreferenceWindow? preferences;
@@ -60,8 +57,6 @@ public class Jorts.Application : Gtk.Application {
     public const string ACTION_NEW = "action_new";
     public const string ACTION_SAVE = "action_save";
     public const string ACTION_RESTORE_LAST = "action_restore_last";
-
-    public static Gee.MultiMap<string, string> action_accelerators = new Gee.HashMultiMap<string, string> ();
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_QUIT, on_quit},
@@ -109,13 +104,13 @@ public class Jorts.Application : Gtk.Application {
         set_accels_for_action (ACTION_PREFIX + ACTION_SAVE, {"<Control>S"});
         set_accels_for_action (ACTION_PREFIX + ACTION_RESTORE_LAST, {"<Control>R"});
 
-        note_manager = new Jorts.NoteManager (this);
+        note_manager = new Jorts.NoteManager ();
         var action_restore = lookup_action (Application.ACTION_RESTORE_LAST);
         ((SimpleAction)action_restore).set_enabled (false);
 
         // Force the eOS icon theme, and set the blueberry as fallback, if for some reason it fails for individual notes
-        var granite_settings = Granite.Settings.get_default ();
-        gtk_settings = Gtk.Settings.get_default ();
+        unowned var granite_settings = Granite.Settings.get_default ();
+        unowned var gtk_settings = Gtk.Settings.get_default ();
 #if WINDOWS
         gtk_settings.gtk_icon_theme_name = "Adwaita";
 #else

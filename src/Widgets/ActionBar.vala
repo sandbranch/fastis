@@ -125,7 +125,8 @@
         Application.settings.changed["list-prefix"].connect (on_prefix_changed);
 
         // Respect animation settings for showing ui elements
-        if (Application.gtk_settings.gtk_enable_animations && !Application.settings.hide_bar) {
+        unowned var gtk_settings = Gtk.Settings.get_default ();
+        if (gtk_settings.gtk_enable_animations && !Application.settings.hide_bar) {
             actionbar.revealed = false;
             realize.connect_after (delayed_show);
 

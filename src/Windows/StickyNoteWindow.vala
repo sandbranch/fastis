@@ -15,49 +15,107 @@
 */
 public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
+    public signal void changed ();
+    public signal void delete_request (StickyNoteWindow sticky_note);
+
     public Jorts.NoteView view;
     public Popover popover;
     public TextView textview;
 
     private Jorts.ZoomedWindow zoomed_window;
-    private Jorts.ColorController color_controller;
     private Jorts.ScribblyController scribbly_controller;
-
-
-    public NoteData data {
-        owned get {return packaged ();}
-        set {load_data (value);}
-    }
+    private Jorts.ColorController color_controller;
 
     public const string ACTION_PREFIX = "win.";
     public const string ACTION_DELETE = "action_delete";
 
-    public static Gee.MultiMap<string, string> action_accelerators;
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
-        { ACTION_DELETE, action_delete}
+        {ACTION_DELETE, action_delete}
     };
 
-    public StickyNoteWindow (Jorts.Application app, NoteData data) {
+    public string note_title {
+        owned get {return view.title.dup ();}
+        set {view.title = value;}
+    }
+
+    public string note_content {
+        owned get {return view.content.dup ();}
+        set {view.content = value;}
+    }
+
+    public Themes note_theme {
+        get {return color_controller.theme;}
+        set {color_controller.theme = value;}
+    }
+
+    public int note_zoom {
+        get {return zoomed_window.zoom;}
+        set {zoomed_window.zoom = value;}
+    }
+
+    public bool note_monospace {
+        get {return view.monospace;}
+        set {view.monospace = value;}
+    }
+
+    public StickyNoteWindow (NoteData notedata) {
+        Object (
+            note_title: notedata.title,
+            note_content: notedata.content,
+            note_theme: notedata.theme,
+            note_zoom: notedata.zoom,
+            note_monospace: notedata.monospace,
+            default_width: notedata.width,
+            default_height: notedata.height
+        );
+    }
+
+    construct {
         Intl.setlocale ();
         debug ("New StickyNoteWindow instance!");
-        application = app;
+
+        /* ---- WINDOW STUFF ---- */
 
         var actions = new SimpleActionGroup ();
         actions.add_action_entries (ACTION_ENTRIES, this);
         insert_action_group ("win", actions);
+
+        unowned var app = ((Gtk.Application)GLib.Application.get_default ());
         app.set_accels_for_action (ACTION_PREFIX + ACTION_DELETE, {"<Control>W"});
 
-        color_controller = new Jorts.ColorController (this);
-        scribbly_controller = new Jorts.ScribblyController (this);
+        add_css_class (STYLE_ANIMATED);
+        add_css_class (STYLE_THEMED);
 
-        // The view has its own titlebar
+        // We delegate managing colors to this thing
+        color_controller = new Jorts.ColorController (this);
+
+        // Gtk bug: Backdrop is not set when a window is first created and shown. Only after it gets focused at least once
+        // We need it set so if the scribbling feature is on, background notes gets scribbled properly
+        // Report: https://gitlab.gnome.org/GNOME/gtk/-/work_items/8211
+        set_state_flags (Gtk.StateFlags.BACKDROP, false);
+
+
+        /* ---- VIEW ---- */
+
+        // We use our own custom in NoteView
         titlebar = new Gtk.Grid () {visible = false};
 
         view = new NoteView ();
+        scribbly_controller = new Jorts.ScribblyController (view);
 
         zoomed_window = new ZoomedWindow () {
             child = view
         };
+
+
+
+#if DEVEL
+        title = _("%s - Jorts (Development)").printf (view.title);
+        add_css_class (STYLE_DEVEL);
+#else
+        title = _("%s - Jorts").printf (view.title);
+#endif
+
 
         textview = view.textview;
         popover = view.popover;
@@ -68,23 +126,18 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
         set_child (zoomed_window);
         set_focus (zoomed_window);
-        load_data (data);
-
-#if DEVEL
-        add_css_class (STYLE_DEVEL);
-#endif
-        add_css_class (STYLE_ANIMATED);
 
 
         /***************************************************/
         /*              CONNECTS AND BINDS                 */
         /***************************************************/
 
+
         // Save when title or text have changed
         view.editablelabel.changed.connect (on_editable_changed);
         view.textview.buffer.changed.connect (has_changed);
         popover.theme_changed.connect (color_controller.on_color_changed);
-        zoomed_window.notify ["zoom"].connect (has_changed);
+        zoomed_window.changed.connect (has_changed);
     }
 
     /**
@@ -110,14 +163,14 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         debug ("Packaging into a noteData…");
 
         int this_width ; int this_height;
-        this.get_default_size (out this_width, out this_height);
+        get_default_size (out this_width, out this_height);
 
         var data = new NoteData () {
-            title = view.title,
-            theme = popover.color,
-            content = view.content,
-            monospace = popover.monospace,
-            zoom = zoomed_window.zoom,
+            title = note_title,
+            content = note_content,
+            theme = note_theme,
+            monospace = note_monospace,
+            zoom = note_zoom,
             width = this_width,
             height = this_height
         };
@@ -125,34 +178,15 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         return data;
     }
 
-    /**
-    * Propagate the content of a NoteData into the various UI elements. Used when creating a new window
-    */
-    private void load_data (NoteData data) {
-        debug ("Loading noteData…");
-
-        set_default_size (data.width, data.height);
-        view.title = data.title;
-
-#if DEVEL
-        title = _("%s - Jorts (Development)").printf (view.title);
-#else
-        title = _("%s - Jorts").printf (view.title);
-#endif
-
-        view.content = data.content;
-
-        color_controller.theme = data.theme;
-        zoomed_window.zoom = data.zoom;
-        view.monospace = data.monospace;
-    }
-
     public void has_changed () {
-        application.activate_action (Application.ACTION_SAVE, null);
+        unowned var app = ((Gtk.Application)GLib.Application.get_default ());
+        app.activate_action (Application.ACTION_SAVE, null);
+        changed ();
     }
 
     private void action_delete () {
         Application.note_manager.delete_note (this);
+        delete_request (this);
     }
 
     ~StickyNoteWindow () {
@@ -161,10 +195,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         view.textview.buffer.changed.disconnect (has_changed);
         popover.theme_changed.disconnect (color_controller.on_color_changed);
 
-        zoomed_window = null;
-        view = null;
         popover = null;
         textview = null;
+        view = null;
+        zoomed_window = null;
 
         color_controller = null;
         scribbly_controller = null;

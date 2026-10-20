@@ -25,14 +25,6 @@ public class Jorts.Storage : Object {
     private const string[] LEGACY_SUBFOLDER = {"io.github.ellie_commons.jorts",
                                                 "io.github.elly_code.jorts"};
 
-    /**
-    * Convenience property wrapping load() and save()
-    */
-    public Json.Array content {
-        owned get {return load ();}
-        set {save (value);}
-    }
-
     /*************************************************/
     construct {
 
