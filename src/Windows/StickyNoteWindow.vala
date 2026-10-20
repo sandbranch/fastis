@@ -29,7 +29,6 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     public const string ACTION_PREFIX = "win.";
     public const string ACTION_DELETE = "action_delete";
 
-    public static Gee.MultiMap<string, string> action_accelerators;
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         {ACTION_DELETE, action_delete}
     };
@@ -61,7 +60,6 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
     public StickyNoteWindow (NoteData notedata) {
         Object (
-            titlebar: new Gtk.Grid () {visible = false},
             note_title: notedata.title,
             note_content: notedata.content,
             note_theme: notedata.theme,
@@ -98,6 +96,9 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
 
         /* ---- VIEW ---- */
+
+        // We use our own custom in NoteView
+        titlebar = new Gtk.Grid () {visible = false};
 
         view = new NoteView ();
         scribbly_controller = new Jorts.ScribblyController (view);

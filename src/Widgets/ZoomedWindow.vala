@@ -32,8 +32,6 @@
     public const string ACTION_ZOOM_DEFAULT = "action_zoom_default";
     public const string ACTION_ZOOM_IN = "action_zoom_in";
 
-    public static Gee.MultiMap<string, string> action_accelerators;
-
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_ZOOM_OUT, zoom_out},
         { ACTION_ZOOM_DEFAULT, zoom_default},
