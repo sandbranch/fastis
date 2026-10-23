@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-10-19 16:12+0000\n"
+"PO-Revision-Date: 2026-10-23 17:32+0000\n"
 "Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
@@ -137,7 +137,7 @@ msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
-msgstr "Наліпка з темою «Чорниця»"
+msgstr "Нотатник з темою «Blueberry»"
 
 #: data/jorts.metainfo.xml.in.in:80
 msgid ""
@@ -662,11 +662,11 @@ msgstr "Відновлення останньої видаленої наліп�
 
 #: src/Views/PreferencesView.vala:143
 msgid "Show notes on log in"
-msgstr "Показ нотаток під час входу"
+msgstr "Нотатки під час входу"
 
 #: src/Views/PreferencesView.vala:144
 msgid "May be out of sync with system settings in some cases"
-msgstr "У деяких випадках може не збігатися із системними налаштуваннями"
+msgstr "У деяких випадках може не збігатися з налаштуваннями системи"
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
