@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-10-15 14:27+0000\n"
+"PO-Revision-Date: 2026-10-24 19:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
 "jorts/es/>\n"
@@ -125,11 +125,11 @@ msgstr "Utilidad"
 
 #: data/jorts.metainfo.xml.in.in:60
 msgid "Pantheon"
-msgstr "Panteón"
+msgstr "Pantheon"
 
 #: data/jorts.metainfo.xml.in.in:61
 msgid "elementary OS"
-msgstr "SO elemental"
+msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
