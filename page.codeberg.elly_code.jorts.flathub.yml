@@ -37,6 +37,6 @@ modules:
         # Flathub's auto update bot
         x-checker-data:
           type: git
-          tag-pattern: '^\d+.\d+.\d+$'
+          tag-pattern: '^(\d+.\d+.\d)+$'
           sort-tags: false
 
