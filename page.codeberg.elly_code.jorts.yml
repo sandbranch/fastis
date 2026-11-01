@@ -22,7 +22,7 @@ modules:
     buildsystem: meson
     config-opts:
       - --buildtype=release
-      - -Dicon_variant=halloween
+      - -Dicon_variant=default
     sources:
       - type: dir
         path: .
