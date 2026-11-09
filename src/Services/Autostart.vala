@@ -5,6 +5,9 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
+ /**
+  * A simple Libportal abstraction layer
+  */
 public class Jorts.Autostart {
 
     Xdp.Portal portal;

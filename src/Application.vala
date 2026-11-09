@@ -22,29 +22,29 @@ public class Jorts.Application : Gtk.Application {
 
     public static Jorts.Settings settings;
     public static Jorts.NoteManager note_manager;
+    private static Jorts.PreferenceWindow preferences;
 
     // Used for commandline option handling
     public static bool new_note = false;
     public static bool show_pref = false;
 
     public const string ACTION_PREFIX = "app.";
-    public const string ACTION_QUIT = "action_quit";
-    public const string ACTION_TOGGLE_SCRIBBLY = "action_toggle_scribbly";
-    public const string ACTION_TOGGLE_ACTIONBAR = "action_toggle_actionbar";
-    public const string ACTION_SHOW_PREFERENCES = "action_show_preferences";
-
-    public const string ACTION_NEW = "action_new";
-    public const string ACTION_SAVE = "action_save";
-    public const string ACTION_RESTORE_LAST = "action_restore_last";
+    public const string ACTION_QUIT = "action-quit";
+    public const string ACTION_TOGGLE_SCRIBBLY = "action-toggle-scribbly";
+    public const string ACTION_TOGGLE_ACTIONBAR = "action-toggle-actionbar";
+    public const string ACTION_SHOW_PREFERENCES = "action-show-preferences";
+    public const string ACTION_NEW = "action-new";
+    public const string ACTION_SAVE = "action-save";
+    public const string ACTION_RESTORE_LAST = "action-restore-last";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
-        { ACTION_QUIT, on_quit},
-        { ACTION_TOGGLE_SCRIBBLY, action_toggle_scribbly},
-        { ACTION_TOGGLE_ACTIONBAR, action_toggle_actionbar},
-        { ACTION_SHOW_PREFERENCES, action_show_preferences},
-        { ACTION_NEW, action_new_note},
-        { ACTION_SAVE, action_save_all},
-        { ACTION_RESTORE_LAST, action_restore_last_deleted}
+        { ACTION_QUIT, on_quit },
+        { ACTION_TOGGLE_SCRIBBLY, action_toggle_scribbly },
+        { ACTION_TOGGLE_ACTIONBAR, action_toggle_actionbar },
+        { ACTION_SHOW_PREFERENCES, action_show_preferences },
+        { ACTION_NEW, action_new_note },
+        { ACTION_SAVE, action_save_all },
+        { ACTION_RESTORE_LAST, action_restore_last }
     };
 
     public Application () {
@@ -54,12 +54,10 @@ public class Jorts.Application : Gtk.Application {
         );
     }
 
-    /*************************************************/
     static construct {
         settings = Jorts.Settings.get_default ();
     }
 
-    /*************************************************/
     construct {
         // The localization thingamabob
         Intl.setlocale (LocaleCategory.ALL, "");
@@ -81,7 +79,6 @@ public class Jorts.Application : Gtk.Application {
         set_accels_for_action (ACTION_PREFIX + ACTION_SHOW_PREFERENCES, {"<Control>P"});
         set_accels_for_action (ACTION_PREFIX + ACTION_TOGGLE_ACTIONBAR, {"<Control>T"});
         set_accels_for_action (ACTION_PREFIX + ACTION_TOGGLE_SCRIBBLY, {"<Control>H"});
-
         set_accels_for_action (ACTION_PREFIX + ACTION_NEW, {"<Control>N"});
         set_accels_for_action (ACTION_PREFIX + ACTION_SAVE, {"<Control>S"});
         set_accels_for_action (ACTION_PREFIX + ACTION_RESTORE_LAST, {"<Control>R"});
@@ -128,6 +125,7 @@ public class Jorts.Application : Gtk.Application {
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );
 
+        preferences = new Jorts.PreferenceWindow (this);
         note_manager.init ();
 #if DEVEL
         action_show_preferences ();
@@ -144,11 +142,11 @@ public class Jorts.Application : Gtk.Application {
         debug ("Showing preferences!");
 
         // Show all stickies same time as preferences
+        // So user can see what UI changes do
         foreach (var window in note_manager.open_notes) {
             if (window.visible) {window.present ();}
         }
 
-        var preferences = Jorts.PreferenceWindow.get_default ();
         preferences.show ();
         preferences.present ();
     }
@@ -171,7 +169,7 @@ public class Jorts.Application : Gtk.Application {
         note_manager.save_all ();
     }
 
-    private void action_restore_last_deleted () {
+    private void action_restore_last () {
         note_manager.restore_last_deleted ();
     }
 
@@ -184,9 +182,10 @@ public class Jorts.Application : Gtk.Application {
     public void check_if_quit () {
         debug ("Windows open: %s".printf (get_windows ().length ().to_string ()));
 
-        if (get_windows ().length () == 0) {
+        // Preferences window always there, hidden
+        if (get_windows ().length () == 1) {
             debug ("No sticky note open, quitting");
-            quit ();
+            on_quit ();
         }
     }
 

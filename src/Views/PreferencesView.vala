@@ -32,80 +32,80 @@
             vexpand = true
         };
 
-            /***************************************/
-            /*               lists                 */
-            /***************************************/
+        /***************************************/
+        /*               lists                 */
+        /***************************************/
 
-            var list_dropdown = new Gtk.DropDown.from_strings (ListPrefix.all_dropdown ()) {
-                halign = Gtk.Align.END,
-                hexpand = false,
-                valign = Gtk.Align.CENTER
-            };
+        var list_dropdown = new Gtk.DropDown.from_strings (ListPrefix.all_dropdown ()) {
+            halign = Gtk.Align.END,
+            hexpand = false,
+            valign = Gtk.Align.CENTER
+        };
 
-            list_dropdown.selected = Application.settings.get_enum (KEY_LIST);
-            list_dropdown.notify["selected"].connect (() => {
-                Application.settings.set_enum (KEY_LIST, (int)list_dropdown.selected);
-            });
+        list_dropdown.selected = Application.settings.get_enum (KEY_LIST);
+        list_dropdown.notify["selected"].connect (() => {
+            Application.settings.set_enum (KEY_LIST, (int)list_dropdown.selected);
+        });
 
-            var lists_box = new SettingsBox (
-                _("List item prefix"),
-                null, //_("If disabled, the toggle list button will be hidden"),
-                list_dropdown);
+        var lists_box = new SettingsBox (
+            _("List item prefix"),
+            null, //_("If disabled, the toggle list button will be hidden"),
+            list_dropdown);
 
-            settingsbox.append (lists_box);
-
-
-            /*************************************************/
-            /*              scribbly Toggle                  */
-            /*************************************************/
-
-            var scribbly_toggle = new Gtk.Switch ();
-
-            Application.settings.bind (KEY_SCRIBBLY,
-                scribbly_toggle, "active",
-                GLib.SettingsBindFlags.DEFAULT);
-
-            var scribbly_box = new Jorts.SettingsBox (
-                _("Scribble unfocused notes (Ctrl+H)"),
-                null, //_("You can also use the Ctrl+H shortcut"),
-                scribbly_toggle);
-
-            settingsbox.append (scribbly_box);
+        settingsbox.append (lists_box);
 
 
-            /*************************************************/
-            /*               hidebar Toggle                  */
-            /*************************************************/
-            var hidebar_toggle = new Gtk.Switch ();
+        /*************************************************/
+        /*              scribbly Toggle                  */
+        /*************************************************/
 
-            Application.settings.bind (KEY_HIDEBAR,
-                hidebar_toggle, "active",
-                GLib.SettingsBindFlags.DEFAULT);
+        var scribbly_toggle = new Gtk.Switch ();
 
-            var hidebar_box = new Jorts.SettingsBox (
-                //TRANSLATORS: Instead of bottom bar you can also use "Action bar" or "button bar"
-                _("Hide bottom bar (Ctrl+T)"),
-                null, //_("You can also use the Ctrl+T shortcut"),
-                hidebar_toggle);
+        Application.settings.bind (KEY_SCRIBBLY,
+            scribbly_toggle, "active",
+            GLib.SettingsBindFlags.DEFAULT);
 
-            settingsbox.append (hidebar_box);
+        var scribbly_box = new Jorts.SettingsBox (
+            _("Scribble unfocused notes (Ctrl+H)"),
+            null, //_("You can also use the Ctrl+H shortcut"),
+            scribbly_toggle);
+
+        settingsbox.append (scribbly_box);
+
+
+        /*************************************************/
+        /*               hidebar Toggle                  */
+        /*************************************************/
+        var hidebar_toggle = new Gtk.Switch ();
+
+        Application.settings.bind (KEY_HIDEBAR,
+            hidebar_toggle, "active",
+            GLib.SettingsBindFlags.DEFAULT);
+
+        var hidebar_box = new Jorts.SettingsBox (
+            //TRANSLATORS: Instead of bottom bar you can also use "Action bar" or "button bar"
+            _("Hide bottom bar (Ctrl+T)"),
+            null, //_("You can also use the Ctrl+T shortcut"),
+            hidebar_toggle);
+
+        settingsbox.append (hidebar_box);
 
 
 
-            /***********************************************/
-            /*               Restore_last                  */
-            /***********************************************/
+        /***********************************************/
+        /*               Restore_last                  */
+        /***********************************************/
 
-            //TRANSLATORS: Button to restore sticky notes the application
-            var restore_button = new Gtk.Button () {
-                label = _("Restore note"),
-                tooltip_markup = Granite.markup_accel_tooltip (
-                    {"<Ctrl>R"},
-                    _("Restore the last deleted sticky note")
-                ),
-                action_name = Application.ACTION_PREFIX + Application.ACTION_RESTORE_LAST,
-                width_request = 96,
-            };
+        //TRANSLATORS: Button to restore sticky notes the application
+        var restore_button = new Gtk.Button () {
+            label = _("Restore note"),
+            tooltip_markup = Granite.markup_accel_tooltip (
+                {"<Ctrl>R"},
+                _("Restore the last deleted sticky note")
+            ),
+            action_name = Application.ACTION_PREFIX + Application.ACTION_RESTORE_LAST,
+            width_request = 96,
+        };
 
 
             /****************************************************/
@@ -136,7 +136,7 @@
         // Bar at the bottom
         var actionbar = new Gtk.CenterBox () {
             valign = Gtk.Align.END,
-            margin_top = SPACING_TRIPLE + SPACING_DOUBLE,
+            margin_top = SPACING_STANDARD,
             hexpand = true,
             vexpand = false
         };

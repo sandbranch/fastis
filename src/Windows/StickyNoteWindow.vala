@@ -27,10 +27,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     private Jorts.ColorController color_controller;
 
     public const string ACTION_PREFIX = "win.";
-    public const string ACTION_DELETE = "action_delete";
+    public const string ACTION_DELETE = "action-delete";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
-        {ACTION_DELETE, action_delete}
+        { ACTION_DELETE, action_delete }
     };
 
     public string note_title {

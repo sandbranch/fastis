@@ -48,10 +48,10 @@
 
     public SimpleActionGroup actions { get; construct; }
     public const string ACTION_PREFIX = "noteview.";
-    public const string ACTION_FOCUS_TITLE = "action_focus_title";
-    public const string ACTION_SHOW_EMOJI = "action_show_emoji";
-    public const string ACTION_SHOW_MENU = "action_show_menu";
-    public const string ACTION_TOGGLE_MONO = "action_toggle_mono";
+    public const string ACTION_FOCUS_TITLE = "action-focus-title";
+    public const string ACTION_SHOW_EMOJI = "action-show-emoji";
+    public const string ACTION_SHOW_MENU = "action-show-menu";
+    public const string ACTION_TOGGLE_MONO = "action-toggle-mono";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_FOCUS_TITLE, action_focus_title},

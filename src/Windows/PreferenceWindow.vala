@@ -7,20 +7,14 @@
 
 public class Jorts.PreferenceWindow : Gtk.Window {
 
-    // Ensure only once instance, accessible whenever needed.
-    private static PreferenceWindow? instance;
-    public static PreferenceWindow get_default () {
-        if (instance == null) {
-            instance = new PreferenceWindow ();
-        }
-        return instance;
-    }
-
-    private PreferenceWindow () {
+    public PreferenceWindow (Jorts.Application app) {
         Object (
             title: _("Preferences - Jorts"),
+            application: (Gtk.Application)app,
             height_request: 270,
-            width_request: 480
+            width_request: 480,
+            resizable: false,
+            hide_on_close: true
         );
     }
 
@@ -47,11 +41,6 @@ public class Jorts.PreferenceWindow : Gtk.Window {
             child = new Jorts.PreferencesView ()
         };
 
-        close_request.connect_after (on_close);
-    }
-
-    private bool on_close () {
-        instance = null;
-        return false;
+        hide ();
     }
 }
