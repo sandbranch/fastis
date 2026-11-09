@@ -91,17 +91,6 @@
         </release>
     </releases>
 
-
-    <provides>
-        <binary>@APP_ID@</binary>
-        <id>io.github.ellie_commons.jorts</id>
-        <id>io.github.elly_code.jorts</id>
-    </provides>
-    <replaces>
-        <id>io.github.ellie_commons.jorts</id>
-        <id>io.github.elly_code.jorts</id>
-    </replaces>
-
     <developer id="page.codeberg.@PUBLISHER@">
         <name>Lainsce + Stella and Charlie</name>
     </developer>
@@ -112,36 +101,6 @@
     <url type="translate">https://translate.codeberg.org/projects/elly-code/jorts</url>
     <url type="donation">https://ko-fi.com/teamcons/tip</url>
     <url type="vcs-browser">https://codeberg.org/@PUBLISHER@/@APP_NAME@</url>
-
-    <content_rating type="oars-1.1"/>
-    <branding>
-      <color type="primary" scheme_preference="light">@BRANDING_LIGHT@</color>
-      <color type="primary" scheme_preference="dark">@BRANDING_DARK@</color>
-    </branding>
-    <keywords>
-        <keyword>Sticky notes</keyword>
-        <keyword>Sticky note</keyword>
-        <keyword>Stickies</keyword>
-        <keyword>Colourful</keyword>
-        <keyword>Notes</keyword>
-        <keyword>Cute</keyword>
-        <keyword>Desktop</keyword>
-        <keyword>Reminder</keyword>
-        <keyword>Utility</keyword>
-        <keyword>Pantheon</keyword>
-        <keyword>elementary OS</keyword>
-    </keywords>
-    <suggests>
-        <id>io.github.elly_code.reminduck</id>
-        <id>com.github.elfenware.badger</id>
-        <id>io.github.xchan14.larawan</id>
-    </suggests>
-    <recommends>
-        <control>pointing</control>
-        <control>keyboard</control>
-        <control>touch</control>
-        <control>tablet</control>
-    </recommends>
 
     <screenshots>
         <screenshot type="default">
@@ -165,4 +124,50 @@
             <image>https://codeberg.org/@PUBLISHER@/@APP_NAME@/raw/tag/@APP_VERSION@/data/screenshots/preferences-dark.png</image>
         </screenshot>
     </screenshots>
+    <branding>
+      <color type="primary" scheme_preference="light">@BRANDING_LIGHT@</color>
+      <color type="primary" scheme_preference="dark">@BRANDING_DARK@</color>
+    </branding>
+
+    <content_rating type="oars-1.1"/>
+    <keywords>
+        <keyword>Sticky notes</keyword>
+        <keyword>Sticky note</keyword>
+        <keyword>Stickies</keyword>
+        <keyword>Colourful</keyword>
+        <keyword>Notes</keyword>
+        <keyword>Cute</keyword>
+        <keyword>Desktop</keyword>
+        <keyword>Reminder</keyword>
+        <keyword>Utility</keyword>
+        <keyword>Pantheon</keyword>
+        <keyword>elementary OS</keyword>
+    </keywords>
+
+    <provides>
+        <binary>@APP_ID@</binary>
+        <id>io.github.ellie_commons.jorts</id>
+        <id>io.github.elly_code.jorts</id>
+    </provides>
+    <replaces>
+        <id>io.github.ellie_commons.jorts</id>
+        <id>io.github.elly_code.jorts</id>
+    </replaces>
+    <suggests>
+        <id>io.github.elly_code.reminduck</id>
+        <id>com.github.elfenware.badger</id>
+        <id>io.github.xchan14.larawan</id>
+    </suggests>
+
+    <requires>
+        <display_length>360</display_length>
+    </requires>
+    <recommends>
+        <control>keyboard</control>
+        <control>pointing</control>
+    </recommends>
+    <supports>
+        <control>touch</control>
+        <control>tablet</control>
+    </supports>
 </component>
