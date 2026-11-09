@@ -21,14 +21,15 @@
             margin_start: SPACING_DOUBLE,
             margin_end: SPACING_DOUBLE,
             margin_top: SPACING_DOUBLE,
-            margin_bottom: SPACING_STANDARD
+            margin_bottom: SPACING_DOUBLE
         );
     }
 
     construct {
         // the box with all the settings
         var settingsbox = new Granite.Box (VERTICAL, SINGLE) {
-            valign = Gtk.Align.START
+            valign = Gtk.Align.START,
+            vexpand = true
         };
 
             /***************************************/
