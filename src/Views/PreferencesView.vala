@@ -134,7 +134,7 @@
 
         /*************************************************/
         // Bar at the bottom
-        var actionbar = new Gtk.CenterBox () {
+        var actionbar = new Granite.Box (HORIZONTAL, HALF) {
             valign = Gtk.Align.END,
             margin_top = SPACING_STANDARD,
             hexpand = true,
@@ -142,13 +142,10 @@
         };
 
         // Monies?
-        actionbar.start_widget = new Gtk.LinkButton.with_label (
-            DONATE_LINK,
-            _("Support us!")
-        );
-
-        var right_box = new Granite.Box (HORIZONTAL, HALF);
-        actionbar.end_widget = right_box;
+        var donate_link = new Gtk.LinkButton.with_label (DONATE_LINK, _("Support us!")) {
+            halign = Gtk.Align.START,
+            hexpand = true
+        };
 
         var close = new Gtk.Button () {
             action_name = "window.close",
@@ -159,8 +156,15 @@
                 _("Close preferences")
             )
         };
+
+        var right_box = new Granite.Box (HORIZONTAL, HALF) {
+            halign = Gtk.Align.END
+        };
         right_box.append (restore_button);
         right_box.append (close);
+
+        actionbar.append (donate_link);
+        actionbar.append (right_box);
 
         append (settingsbox);
         append (actionbar);
