@@ -5,16 +5,6 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
-/* CONTENT
-
-Preferences is boring
-Everything is in a Handle so user can move the window from anywhere
-It is a box, with inside of it a box and an actionbar
-
-the innerbox has widgets for settings.
-the actionbar has a donate me and a set back to defaults just like elementaryOS
-
-*/
 public class Jorts.PreferenceWindow : Gtk.Window {
 
     // Ensure only once instance, accessible whenever needed.
@@ -29,9 +19,8 @@ public class Jorts.PreferenceWindow : Gtk.Window {
     private PreferenceWindow () {
         Object (
             title: _("Preferences - Jorts"),
-            height_request: 230,
-            width_request: 460,
-            hide_on_close: true
+            height_request: 270,
+            width_request: 480
         );
     }
 
@@ -42,10 +31,13 @@ public class Jorts.PreferenceWindow : Gtk.Window {
 #if DEVEL
         add_css_class (STYLE_DEVEL);
 #endif
+        
+        // TRANSLATORS: Feel free to improvise. The goal is a playful wording to convey the idea of app-wide settings for Jorts
+        var title_label = new Gtk.Label ("<b>%s</b>".printf (_("Preferences for your Jorts"))) {
+            use_markup = true
+        };
 
-        var title_label = new Gtk.Label (_("Preferences for your Jorts"));
         var headerbar = new Gtk.HeaderBar () {
-            // TRANSLATORS: Feel free to improvise. The goal is a playful wording to convey the idea of app-wide settings for Jorts
             title_widget = title_label,
             show_title_buttons = false
         };
