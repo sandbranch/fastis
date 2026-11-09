@@ -37,21 +37,15 @@ public class Jorts.PreferenceWindow : Gtk.Window {
             use_markup = true
         };
 
-        var headerbar = new Gtk.HeaderBar () {
+        titlebar = new Gtk.HeaderBar () {
             title_widget = title_label,
             show_title_buttons = false
         };
-        headerbar.add_css_class (Granite.STYLE_CLASS_FLAT);
+        titlebar.add_css_class (Granite.STYLE_CLASS_FLAT);
 
-        titlebar = headerbar;
-
-        var prefview = new Jorts.PreferencesView ();
-        var handle = new Gtk.WindowHandle () {
-            child = prefview
+        child = new Gtk.WindowHandle () {
+            child = new Jorts.PreferencesView ()
         };
-
-        child = handle;
-        set_focus (prefview.close_button);
 
         close_request.connect_after (on_close);
     }

@@ -5,9 +5,8 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
- public class Jorts.PreferencesView : Granite.Bin {
+ public class Jorts.PreferencesView : Granite.Box {
 
-    private Granite.Toast toast;
     public Gtk.Button close_button;
 
 #if LIBPORTAL
@@ -15,28 +14,20 @@
     Jorts.Autostart autostart;
 #endif
 
+    public PreferencesView () {
+        Object (
+            orientation: Gtk.Orientation.VERTICAL,
+            child_spacing: Granite.Box.Spacing.SINGLE,
+            margin_start: SPACING_DOUBLE,
+            margin_end: SPACING_DOUBLE,
+            margin_top: SPACING_DOUBLE,
+            margin_bottom: SPACING_STANDARD
+        );
+    }
+
     construct {
-        var prefview = new Gtk.Box (Gtk.Orientation.VERTICAL, 0) {
-            margin_start = SPACING_DOUBLE,
-            margin_end = SPACING_DOUBLE,
-            margin_top = SPACING_DOUBLE,
-            margin_bottom = SPACING_DOUBLE,
-            hexpand = true,
-            vexpand = true
-        };
-
-        var overlay = new Gtk.Overlay () {
-            child = prefview
-        };
-
-        toast = new Granite.Toast ("");
-        overlay.add_overlay (toast);
-        child = overlay;
-
         // the box with all the settings
-        var settingsbox = new Gtk.Box (VERTICAL, SPACING_DOUBLE) {
-            hexpand = true,
-            vexpand = true,
+        var settingsbox = new Granite.Box (VERTICAL, SINGLE) {
             valign = Gtk.Align.START
         };
 
@@ -112,15 +103,8 @@
                     _("Restore the last deleted sticky note")
                 ),
                 action_name = Application.ACTION_PREFIX + Application.ACTION_RESTORE_LAST,
-                width_request = 96,
+                //width_request = 96,
             };
-
-           /*   var restore_box = new SettingsBox (
-                _("Restore last deleted note"),
-                _("Restore the last deleted sticky note (Ctrl+R)"),
-                restore_button);  */
-
-            //settingsbox.append (restore_box);
 
 
             /****************************************************/
@@ -162,7 +146,7 @@
             _("Support us!")
         );
 
-        var right_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, Jorts.SPACING_STANDARD);
+        var right_box = new Granite.Box (HORIZONTAL, HALF);
         actionbar.end_widget = right_box;
 
         var close = new Gtk.Button () {
@@ -177,8 +161,8 @@
         right_box.append (restore_button);
         right_box.append (close);
 
-        prefview.append (settingsbox);
-        prefview.append (actionbar);
+        append (settingsbox);
+        append (actionbar);
     }
 
 #if LIBPORTAL
