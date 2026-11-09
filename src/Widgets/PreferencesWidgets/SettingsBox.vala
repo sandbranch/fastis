@@ -33,6 +33,7 @@ public class Jorts.SettingsBox : Gtk.Box {
             mnemonic_widget = widget,
             valign = Gtk.Align.CENTER,  //We need this else labels without descriptions keep a space for it
             hexpand = true,
+            ellipsize = Pango.EllipsizeMode.END
         };
 
         if (description != null) {
