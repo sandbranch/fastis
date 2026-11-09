@@ -35,6 +35,8 @@ Not all releases have an exe, because bundling for Windows and testing it works 
 
 You may want to check the [documentation](https://codeberg.org/elly-code/jorts/src/branch/main/docs)
 
+Here it is for [building](https://codeberg.org/elly-code/jorts/src/branch/main/docs/development/building.md)
+
 Issues are all filed [here in the Issues tab](https://codeberg.org/elly-code/jorts/issues)
 
 You can also [come over in matrix](https://matrix.to/#/#elly-code:matrix.org) to talk to me directly
@@ -60,9 +62,8 @@ Roadmap:
 ## 💝 Donations
 
 On the right you can donate to various contributors:
- - Ko-Fi: teamcons, the main devs and maintainers behind jorts
- - Github: wpkelso, the author of the modern icon and its Pride variant
- - Patreon: lains, the initial creator of the app (It was Notejot, now something very different)
+ - [To teamcons, the main devs and maintainers, on Ko-Fi](https://ko-fi.com/teamcons)
+ - [To wpkelso, the author of the modern icon and its variants, on Github](https://github.com/wpkelso/)
 
 <br/>
 
