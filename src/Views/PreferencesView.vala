@@ -104,7 +104,7 @@
                     _("Restore the last deleted sticky note")
                 ),
                 action_name = Application.ACTION_PREFIX + Application.ACTION_RESTORE_LAST,
-                //width_request = 96,
+                width_request = 96,
             };
 
 
