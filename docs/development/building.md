@@ -70,20 +70,18 @@ ninja
 Update translations
 
 ```bash
-ninja jorts-pot ; ninja jorts-update-po
-ninja extra-pot ; ninja extra-update-po
+ninja page.codeberg.elly_code.jorts-pot ; ninja page.codeberg.elly_code.jorts-update-po
 ```
 
 
 
 ## Installing
 
-Note that Jorts assume it is in a sandbox by default
 
-To install, use `ninja install`, then execute with `page.codeberg.elly_code.jorts`
+To install, use `sudo ninja install`, then execute with `page.codeberg.elly_code.jorts`
 
 ```bash
-ninja install
+sudo ninja install
 ```
 
 ```bash
@@ -95,7 +93,7 @@ you can also just run the binary in builddir if you do not wish to install
 To uninstall, navigate to the same folder, then 
 
 ```bash
-ninja uninstall
+sudo ninja uninstall
 ```
 
 
