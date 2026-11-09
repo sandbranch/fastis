@@ -42,7 +42,6 @@ public class Jorts.Application : Gtk.Application {
 
     public static Jorts.Settings settings;
     public static Jorts.NoteManager note_manager;
-    public static Jorts.PreferenceWindow? preferences;
 
     // Used for commandline option handling
     public static bool new_note = false;
@@ -63,14 +62,16 @@ public class Jorts.Application : Gtk.Application {
         { ACTION_TOGGLE_SCRIBBLY, action_toggle_scribbly},
         { ACTION_TOGGLE_ACTIONBAR, action_toggle_actionbar},
         { ACTION_SHOW_PREFERENCES, action_show_preferences},
-        { ACTION_NEW, nm_new_note},
-        { ACTION_SAVE, nm_save_all},
-        { ACTION_RESTORE_LAST, nm_restore_last_deleted}
+        { ACTION_NEW, action_new_note},
+        { ACTION_SAVE, action_save_all},
+        { ACTION_RESTORE_LAST, action_restore_last_deleted}
     };
 
     public Application () {
-        Object (flags: ApplicationFlags.HANDLES_COMMAND_LINE,
-                application_id: APP_ID);
+        Object (
+            flags: ApplicationFlags.HANDLES_COMMAND_LINE,
+            application_id: APP_ID
+        );
     }
 
     /*************************************************/
@@ -85,6 +86,7 @@ public class Jorts.Application : Gtk.Application {
         Intl.bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
         Intl.bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
         Intl.textdomain (GETTEXT_PACKAGE);
+        //GLib.Environment.set_variable ("LANGUAGE", "pt_br", true);
     }
 
     /*************************************************/
@@ -111,11 +113,8 @@ public class Jorts.Application : Gtk.Application {
         // Force the eOS icon theme, and set the blueberry as fallback, if for some reason it fails for individual notes
         unowned var granite_settings = Granite.Settings.get_default ();
         unowned var gtk_settings = Gtk.Settings.get_default ();
-#if WINDOWS
-        gtk_settings.gtk_icon_theme_name = "Adwaita";
-#else
+
         gtk_settings.gtk_icon_theme_name = "elementary";
-#endif
         gtk_settings.gtk_theme_name = DEFAULT_STYLESHEET;
 
         // Also follow dark if system is dark lIke mY sOul.
@@ -148,27 +147,15 @@ public class Jorts.Application : Gtk.Application {
             theme_provider,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );
+
+        note_manager.init ();
+#if DEVEL
+        action_show_preferences ();
+#endif
     }
 
-    // Clicked: Either show all windows, or rebuild from storage
     protected override void activate () {
         debug ("Jorts, activate!");
-
-        // Test Lang
-        //GLib.Environment.set_variable ("LANGUAGE", "pt_br", true);
-
-        /* Either we show all sticky notes, or we load everything lol */
-        if (note_manager.open_notes.size > 0) {
-            foreach (var window in note_manager.open_notes) {
-                if (window.visible) {window.present ();}
-            }
-        } else {
-            note_manager.init ();
-#if DEVEL
-            action_show_preferences ();
-#endif
-        }
-
         if (new_note) {note_manager.create_note (); new_note = false;}
         if (show_pref) {action_show_preferences (); show_pref = false;}
     }
@@ -176,11 +163,12 @@ public class Jorts.Application : Gtk.Application {
     private void action_show_preferences () {
         debug ("Showing preferences!");
 
-        if (Application.preferences == null) {
-            Application.preferences = new Jorts.PreferenceWindow (this);
-            Application.preferences.close_request.connect_after (() => {Application.preferences = null; return false;});
+        // Show all stickies same time as preferences
+        foreach (var window in note_manager.open_notes) {
+            if (window.visible) {window.present ();}
         }
 
+        var preferences = Jorts.PreferenceWindow.get_default ();
         preferences.show ();
         preferences.present ();
     }
@@ -195,15 +183,15 @@ public class Jorts.Application : Gtk.Application {
         settings.hide_bar = !settings.hide_bar;
     }
 
-    private void nm_new_note () {
+    private void action_new_note () {
         note_manager.new_note ();
     }
 
-    private void nm_save_all () {
+    private void action_save_all () {
         note_manager.save_all ();
     }
 
-    private void nm_restore_last_deleted () {
+    private void action_restore_last_deleted () {
         note_manager.restore_last_deleted ();
     }
 
