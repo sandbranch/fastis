@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: page.codeberg.elly_code.jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-10-23 17:32+0000\n"
+"PO-Revision-Date: 2026-11-10 09:27+0000\n"
 "Last-Translator: Dymko <dymko@noreply.codeberg.org>\n"
 "Language-Team: Ukrainian <https://translate.codeberg.org/projects/elly-code/"
 "jorts/uk/>\n"
@@ -60,7 +60,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
-msgstr "Основні можливості:"
+msgstr "Основні переваги:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"

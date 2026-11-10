@@ -1,16 +1,19 @@
+# yeager <yeager@noreply.codeberg.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2025-11-23 13:27+0100\n"
-"Last-Translator: Daniel Nylander <github@danielnylander.se>\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-11-10 09:27+0000\n"
+"Last-Translator: yeager <yeager@noreply.codeberg.org>\n"
+"Language-Team: Swedish <https://translate.codeberg.org/projects/elly-code/"
+"jorts/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Weblate 2026.10.1\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -44,6 +47,8 @@ msgid ""
 "Neither jeans nor shorts, just like jorts! A thoughtful little sticky notes "
 "application, to display any sort of short term information on your screen."
 msgstr ""
+"Varken jeans eller shorts, precis som jorts! Ett genomtänkt litet program "
+"för självhäftande anteckningar som visar kortvarig information på skärmen."
 
 #: data/jorts.metainfo.xml.in.in:13
 msgid "Features include:"
@@ -51,7 +56,7 @@ msgstr "Funktioner inkluderar:"
 
 #: data/jorts.metainfo.xml.in.in:15
 msgid "Colourful: Eleven pretty pastel themes"
-msgstr ""
+msgstr "Färgglad: elva fina pastellteman"
 
 #: data/jorts.metainfo.xml.in.in:16
 msgid "Cute: Each new note has a funny or cute random (editable) title"
@@ -61,10 +66,9 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:17
 msgid "Thoughtful: Jorts does its best to be comfortable to use, always!"
-msgstr ""
+msgstr "Genomtänkt: Jorts strävar alltid efter att vara bekväm att använda!"
 
 #: data/jorts.metainfo.xml.in.in:18
-#, fuzzy
 msgid "Private: Try the scribbles mode!"
 msgstr "Privat: Prova klotterläget!"
 
@@ -73,15 +77,17 @@ msgid ""
 "Windows installers are also available, and require no admin rights. So you "
 "can even use this at work!"
 msgstr ""
+"Installationsprogram för Windows finns också och kräver inga "
+"administratörsrättigheter. Du kan alltså använda detta även på jobbet!"
 
 #: data/jorts.metainfo.xml.in.in:21
 msgid "This app is made lovingly and without any LLM intervention."
 msgstr ""
+"Det här programmet är gjort med omsorg och utan hjälp av någon språkmodell."
 
 #: data/jorts.metainfo.xml.in.in:35
-#, fuzzy
 msgid "Lainsce + Stella and Charlie"
-msgstr "Lainsce + Stella"
+msgstr "Lainsce samt Stella och Charlie"
 
 #: data/jorts.metainfo.xml.in.in:52
 msgid "Sticky note"
@@ -125,16 +131,15 @@ msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
-msgstr "En klisterlapp med temat \"Blåbär\""
+msgstr "En självhäftande anteckning med temat ”Blueberry”"
 
 #: data/jorts.metainfo.xml.in.in:80
-#, fuzzy
 msgid ""
 "Streaming? Worried of someone looking above your shoulder? Try the Scribbly "
 "Mode!"
 msgstr ""
-"Strömning? Oroar du dig för att någon ska kika över din axel? Prova "
-"kladdläget!"
+"Strömmar du? Oroar du dig för att någon tittar över axeln? Prova "
+"klotterläget!"
 
 #: data/jorts.metainfo.xml.in.in:84
 msgid "Look! Ascii art in a sticky note!"
@@ -150,61 +155,66 @@ msgstr "Inställningsdialogen i mörkt läge"
 
 #: data/jorts.metainfo.xml.in.in:100
 msgid "Jorts Of The Scary"
-msgstr ""
+msgstr "Läskiga Jorts"
 
 #: data/jorts.metainfo.xml.in.in:102
 msgid "Fixed dropdown preferences not being localized"
-msgstr ""
+msgstr "Rättade att inställningar i listrutor inte översattes"
 
 #: data/jorts.metainfo.xml.in.in:108
 msgid "Jorts Of The Night"
-msgstr ""
+msgstr "Jorts om natten"
 
 #: data/jorts.metainfo.xml.in.in:110
 msgid "Lovely Halloween variant thanks to @wpkelso!"
-msgstr ""
+msgstr "Härlig Halloween-variant, tack vare @wpkelso!"
 
 #: data/jorts.metainfo.xml.in.in:111
 msgid "Minifix: Immediately save upon quit, instead of waiting on debouncer"
 msgstr ""
+"Mindre rättning: spara direkt vid avslut i stället för att vänta på "
+"fördröjaren"
 
 #: data/jorts.metainfo.xml.in.in:113
 msgid ""
 "If you want more seasonal icons, please do not hesitate to donate, as i "
 "mostly support the costs and cannot work..."
 msgstr ""
+"Om du vill ha fler säsongsikoner får du gärna donera, eftersom jag i "
+"huvudsak står för kostnaderna och inte kan arbeta …"
 
 #: data/jorts.metainfo.xml.in.in:118
 msgid "Jorts Of Rebirth and Life"
-msgstr ""
+msgstr "Jorts återfödelse och liv"
 
 #: data/jorts.metainfo.xml.in.in:120
 msgid ""
 "Domain migration. Your notes should theoretically have been moved to the "
 "correct location"
 msgstr ""
+"Domänmigrering. Dina anteckningar bör i teorin ha flyttats till rätt plats"
 
 #: data/jorts.metainfo.xml.in.in:121
 msgid "Use up to date technologies"
-msgstr ""
+msgstr "Använder modern teknik"
 
 #: data/jorts.metainfo.xml.in.in:122
-#, fuzzy
 msgid "Updated Estonian translation thanks to @jrtcdbrg!"
-msgstr "Uppdaterad JA-översättning tack vare @ryonakano!"
+msgstr "Uppdaterad estnisk översättning, tack vare @jrtcdbrg!"
 
 #: data/jorts.metainfo.xml.in.in:123
-#, fuzzy
 msgid "Updated Spanish translation thanks to @gallegonovato!"
-msgstr "Uppdaterad JA-översättning tack vare @ryonakano!"
+msgstr "Uppdaterad spansk översättning, tack vare @gallegonovato!"
 
 #: data/jorts.metainfo.xml.in.in:124
 msgid "Update for german and french"
-msgstr ""
+msgstr "Uppdatering av tyska och franska"
 
 #: data/jorts.metainfo.xml.in.in:126
 msgid "/!\\ If you do not see your notes and Jorts save migration failed:"
 msgstr ""
+"/!\\ Om du inte ser dina anteckningar och migreringen av Jorts-sparfiler "
+"misslyckades:"
 
 #: data/jorts.metainfo.xml.in.in:127
 msgid ""
@@ -212,6 +222,9 @@ msgid ""
 "app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, "
 "likely in some subfolder."
 msgstr ""
+"Gå till din hemmapp, visa dolda filer och leta i mapparna .var/app/"
+"io.github.elly_code/data/ och .var/app/io.github.ellie_commons/data/, "
+"troligen i en undermapp."
 
 #: data/jorts.metainfo.xml.in.in:128
 msgid ""
@@ -219,74 +232,74 @@ msgid ""
 "page.codeberg.elly_code.jorts/data/ (Please close Jorts before replacing "
 "files or it will overwrite the new one) /!\\"
 msgstr ""
+"Filen heter ”saved_state.json” och ska placeras i .var/app/"
+"page.codeberg.elly_code.jorts/data/ (stäng Jorts innan du ersätter filer, "
+"annars skriver programmet över den nya filen) /!\\"
 
 #: data/jorts.metainfo.xml.in.in:133
 msgid "A lot of tiny goodies"
-msgstr ""
+msgstr "Många små finesser"
 
 #: data/jorts.metainfo.xml.in.in:135
 msgid "Alas, back to default icon, but pride is forever"
-msgstr ""
+msgstr "Tyvärr tillbaka till standardikonen, men stoltheten består"
 
 #: data/jorts.metainfo.xml.in.in:136
 msgid "Added experimental automated windows installers"
 msgstr ""
+"Lade till experimentella automatiserade installationsprogram för Windows"
 
 #: data/jorts.metainfo.xml.in.in:137
 msgid "Small style fixes by @Geopjr!"
-msgstr ""
+msgstr "Små stilrättningar av @Geopjr!"
 
 #: data/jorts.metainfo.xml.in.in:138 data/jorts.metainfo.xml.in.in:155
-#, fuzzy
 msgid "Updated Spanish translation thanks to Eli!"
-msgstr "Uppdaterad JA-översättning tack vare @ryonakano!"
+msgstr "Uppdaterad spansk översättning, tack vare Eli!"
 
 #: data/jorts.metainfo.xml.in.in:139
-#, fuzzy
 msgid "Updated Italian translation thanks to Seth!"
-msgstr "Uppdaterad JA-översättning tack vare @ryonakano!"
+msgstr "Uppdaterad italiensk översättning, tack vare Seth!"
 
 #: data/jorts.metainfo.xml.in.in:140
 msgid "Updated French and German translations"
-msgstr ""
+msgstr "Uppdaterade franska och tyska översättningar"
 
 #: data/jorts.metainfo.xml.in.in:146
 msgid "The Unyielding Jorts"
-msgstr ""
+msgstr "De obändiga Jorts"
 
 #: data/jorts.metainfo.xml.in.in:148
 msgid "Lovely Pride variant thanks to @wpkelso!"
-msgstr ""
+msgstr "Härlig Pride-variant, tack vare @wpkelso!"
 
 #: data/jorts.metainfo.xml.in.in:149
 msgid "Added indent for lists with help from @MysterieCatDev!"
-msgstr ""
+msgstr "Lade till indrag för listor med hjälp av @MysterieCatDev!"
 
 #: data/jorts.metainfo.xml.in.in:150
-#, fuzzy
 msgid "Added feature to restore last deleted note"
-msgstr "Ta bort klisterlapp"
+msgstr "Lade till funktion för att återställa senast borttagna anteckning"
 
 #: data/jorts.metainfo.xml.in.in:151
-#, fuzzy
 msgid "Refreshed preference dialog appearance"
-msgstr "Inställningsdialogen i mörkt läge"
+msgstr "Fräschade upp utseendet på inställningsdialogen"
 
 #: data/jorts.metainfo.xml.in.in:152
 msgid ""
 "Issue with appcenter and flathub build differences fixed thanks to "
 "@ryonakano!"
 msgstr ""
+"Rättade skillnader mellan versioner för AppCenter och Flathub, tack vare "
+"@ryonakano!"
 
 #: data/jorts.metainfo.xml.in.in:153
-#, fuzzy
 msgid "Added Danish translation thanks to @pracedru!"
-msgstr "Uppdaterad JA-översättning tack vare @ryonakano!"
+msgstr "Lade till dansk översättning, tack vare @pracedru!"
 
 #: data/jorts.metainfo.xml.in.in:154
-#, fuzzy
 msgid "Added Croatian translation thanks to @milotype!"
-msgstr "Uppdaterad JA-översättning tack vare @ryonakano!"
+msgstr "Lade till kroatisk översättning, tack vare @milotype!"
 
 #: src/Application.vala:234
 msgid "Create a new note"
@@ -318,9 +331,8 @@ msgstr " . Listobjekt"
 
 #. Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
 #: src/Objects/NoteData.vala:46
-#, fuzzy
 msgid "Forgot title!"
-msgstr "Redigera titel"
+msgstr "Glöm inte titeln!"
 
 #. TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
 #. They are shown in a tooltip when the user hovers over a little colored pillbutton
@@ -384,14 +396,12 @@ msgstr "Ta bort Jorts från systemets autostart"
 #. TRANSLATORS: The below strings are for random titles in new sticky notes. Please keep short!
 #. It does not need to match source 1:1 - avoid anything that could be rude or cold sounding
 #: src/Utils/Random.vala:27
-#, fuzzy
 msgid "All my best friends"
-msgstr "Alla mina allra bästa vänner"
+msgstr "Alla mina bästa vänner"
 
 #: src/Utils/Random.vala:28
-#, fuzzy
 msgid "My secret recipe"
-msgstr "Mitt superbra hemliga recept"
+msgstr "Mitt hemliga recept"
 
 #: src/Utils/Random.vala:29
 msgid "My todo list"
@@ -407,9 +417,8 @@ msgstr "Min inköpslista"
 
 #. TRANSLATORS: What is meant are reflective thoughts, random thoughts
 #: src/Utils/Random.vala:33
-#, fuzzy
 msgid "Shower thoughts"
-msgstr "Slumpmässiga duschtankar"
+msgstr "Duschtankar"
 
 #: src/Utils/Random.vala:34
 msgid "My fav fanfics"
@@ -436,13 +445,12 @@ msgid "New sticky, new me"
 msgstr "Ny klistrig, ny mig"
 
 #: src/Utils/Random.vala:40
-#, fuzzy
 msgid "Pirate treasure location"
-msgstr "Dold piratskatt"
+msgstr "Platsen för piratskatten"
 
 #: src/Utils/Random.vala:41
 msgid "To remember"
-msgstr ""
+msgstr "Att komma ihåg"
 
 #: src/Utils/Random.vala:42
 msgid "Dear Diary,"
@@ -461,9 +469,8 @@ msgid "Household chores"
 msgstr "Hushållssysslor"
 
 #: src/Utils/Random.vala:46
-#, fuzzy
 msgid "My cats favourite mischiefs"
-msgstr "Mina favoriträtter"
+msgstr "Mina katters favoritbus"
 
 #: src/Utils/Random.vala:47
 msgid "My dogs favourite toys"
@@ -482,9 +489,8 @@ msgid "Words my parrots know"
 msgstr "Ord som mina papegojor kan"
 
 #: src/Utils/Random.vala:51
-#, fuzzy
 msgid "Original compliments to give out"
-msgstr "Coola och roliga komplimanger att ge"
+msgstr "Originella komplimanger att ge"
 
 #: src/Utils/Random.vala:52
 msgid "My dream Pokemon team"
@@ -511,9 +517,8 @@ msgid "My amazing mixtape"
 msgstr "Min fantastiska mixtape"
 
 #: src/Utils/Random.vala:58
-#, fuzzy
 msgid "Margin scribbles"
-msgstr "Servettkladd"
+msgstr "Marginalklotter"
 
 #: src/Utils/Random.vala:59
 msgid "My fav songs to sing along"
@@ -592,22 +597,20 @@ msgid "My funniest jokes"
 msgstr "Mina roligaste skämt"
 
 #: src/Utils/Random.vala:78
-#, fuzzy
 msgid "The perfect breakfast"
-msgstr "Den perfekta frukosten har..."
+msgstr "Den perfekta frukosten"
 
 #: src/Utils/Random.vala:79
-#, fuzzy
 msgid "What makes me smile"
-msgstr "Det som fick mig att le idag"
+msgstr "Det som får mig att le"
 
 #: src/Utils/Random.vala:80
 msgid "Most interesting characters"
-msgstr ""
+msgstr "De mest intressanta karaktärerna"
 
 #: src/Utils/Random.vala:81
 msgid "Activities to do with friends"
-msgstr ""
+msgstr "Aktiviteter att göra med vänner"
 
 #. TRANSLATORS: This is for an easter egg, most users may not see this, so this is optional
 #. You can skip if too much, but i would prefer addressing people in their native language
@@ -638,15 +641,13 @@ msgid "List item prefix"
 msgstr "Listobjektets prefix"
 
 #: src/Views/PreferencesView.vala:77
-#, fuzzy
 msgid "Scribble unfocused notes (Ctrl+H)"
-msgstr "Kladda ner ofokuserade anteckningar (Ctrl+H)"
+msgstr "Kladda på ofokuserade anteckningar (Ctrl+H)"
 
 #. TRANSLATORS: Instead of bottom bar you can also use "Action bar" or "button bar"
 #: src/Views/PreferencesView.vala:95
-#, fuzzy
 msgid "Hide bottom bar (Ctrl+T)"
-msgstr "Dölj nedre fältet"
+msgstr "Dölj nedersta fältet (Ctrl+T)"
 
 #. *********************************************
 #. Restore_last
@@ -654,21 +655,19 @@ msgstr "Dölj nedre fältet"
 #. TRANSLATORS: Button to restore sticky notes the application
 #: src/Views/PreferencesView.vala:109
 msgid "Restore note"
-msgstr ""
+msgstr "Återställ anteckning"
 
 #: src/Views/PreferencesView.vala:112
-#, fuzzy
 msgid "Restore the last deleted sticky note"
-msgstr "Ta bort klisterlapp"
+msgstr "Återställ den senast borttagna självhäftande anteckningen"
 
 #: src/Views/PreferencesView.vala:143
-#, fuzzy
 msgid "Show notes on log in"
-msgstr "Visa dina klisterlappar när du loggar in"
+msgstr "Visa anteckningar vid inloggning"
 
 #: src/Views/PreferencesView.vala:144
 msgid "May be out of sync with system settings in some cases"
-msgstr ""
+msgstr "Kan i vissa fall vara osynkroniserat med systeminställningarna"
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
@@ -705,11 +704,11 @@ msgstr "Klicka för att redigera titeln"
 
 #: src/Widgets/HyperTextView.vala:238
 msgid "Follow Link"
-msgstr ""
+msgstr "Följ länk"
 
 #: src/Widgets/HyperTextView.vala:239
 msgid "Control + Click"
-msgstr ""
+msgstr "Ctrl + klick"
 
 #: src/Widgets/PopoverWidgets/MonospaceBox.vala:37
 msgid "Default"
@@ -732,7 +731,7 @@ msgstr "Använd typsnitt med fast breddslag"
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:24
 #, c-format
 msgid "%d%%"
-msgstr "%d%%"
+msgstr "%d %%"
 
 #: src/Widgets/PopoverWidgets/ZoomBox.vala:46
 msgid "Zoom out"
@@ -747,22 +746,19 @@ msgid "Zoom in"
 msgstr "Zooma in"
 
 #: src/Widgets/TextView.vala:86
-#, fuzzy
 msgid "Quit Jorts"
-msgstr " - Jorts"
+msgstr "Avsluta Jorts"
 
 #. ******************************************
 #. HEADERBAR BS
 #. ******************************************
 #: src/Windows/PreferenceWindow.vala:38
-#, fuzzy
 msgid "Preferences - Jorts"
-msgstr "Inställningar för dina Jorts"
+msgstr "Inställningar – Jorts"
 
 #: src/Windows/PreferenceWindow.vala:40
-#, fuzzy
 msgid "<b>Preferences for your Jorts</b>"
-msgstr "<b>Inställningar för dina Jorts</b>"
+msgstr "<b>Inställningar för Jorts</b>"
 
 #. TRANSLATORS: "%s" is replaced by a specific sticky note title
 #. Ex: "To remember - Jorts"
@@ -770,12 +766,12 @@ msgstr "<b>Inställningar för dina Jorts</b>"
 #: src/Windows/StickyNoteWindow.vala:98 src/Windows/StickyNoteWindow.vala:138
 #, c-format
 msgid "%s - Jorts (Development)"
-msgstr ""
+msgstr "%s – Jorts (utvecklingsversion)"
 
 #: src/Windows/StickyNoteWindow.vala:100 src/Windows/StickyNoteWindow.vala:140
-#, fuzzy, c-format
+#, c-format
 msgid "%s - Jorts"
-msgstr " - Jorts"
+msgstr "%s – Jorts"
 
 #, fuzzy
 #~ msgid "Guests stars: 😎"
