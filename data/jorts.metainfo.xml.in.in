@@ -25,6 +25,15 @@
         <release version="4.4.3" date="2026-11-01">
             <description>
                 <p>Updated translations</p>
+                <ul>
+                    <p>Updated translations</p>
+                    <li>Behaviour tweak: All the stickies stay in place when creating a new one from desktop actions</li>
+                </ul>
+            </description>
+        </release>
+        <release version="4.4.3" date="2026-11-01">
+            <description>
+                <p>Updated translations</p>
             </description>
         </release>
         <release version="4.4.2" date="2026-10-20">
