@@ -31,9 +31,7 @@ public class Jorts.ZoomBox : Granite.Box {
             orientation: Gtk.Orientation.HORIZONTAL,
             child_spacing: Spacing.LINKED,
             homogeneous: true,
-            hexpand: true,
-            margin_start: SPACING_DOUBLE,
-            margin_end: SPACING_DOUBLE
+            hexpand: true
         );
     }
 

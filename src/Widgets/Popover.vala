@@ -52,9 +52,11 @@ public class Jorts.Popover : Gtk.Popover {
    }
 
     construct {
-        var view = new Gtk.Box (VERTICAL, SPACING_DOUBLE) {
+        var view = new Granite.Box (VERTICAL, SINGLE) {
             margin_top = SPACING_DOUBLE,
-            margin_bottom = SPACING_DOUBLE
+            margin_bottom = SPACING_DOUBLE,
+            margin_start = SPACING_DOUBLE,
+            margin_end = SPACING_DOUBLE
         };
 
         color_box = new Jorts.ColorBox ();
@@ -74,6 +76,7 @@ public class Jorts.Popover : Gtk.Popover {
         ((Gtk.Widget)this).realize.connect (on_realize);
     }
 
+    // This fails at construct time apparently
     private void on_realize () {
         var zoomed_window = (ZoomedWindow)(this.get_ancestor (typeof (ZoomedWindow)));
 
