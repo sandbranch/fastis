@@ -6,9 +6,10 @@
  */
 
 /**
-* We use Granite.Bin to subclass ActionBar.
-* Everything is kept there but most widgets are public
-*/
+ * We use Granite.Bin to subclass ActionBar
+ *
+ * Everything is kept there but most widgets are public
+ */
  public class Jorts.ActionBar : Granite.Bin {
 
     public Gtk.ActionBar actionbar;
@@ -19,8 +20,13 @@
     public Gtk.WindowHandle handle;
     public Jorts.Popover popover;
 
-    const int ICON_SIZE = 32;       // mobile needs bigger
     const int REVEAL_DELAY = 250;   // in ms
+
+#if ANDROID
+    const int ICON_SIZE = 48;
+#else
+    const int ICON_SIZE = 32;
+#endif
 
     construct {
 
@@ -136,9 +142,10 @@
     }
 
     /**
-    * Show Actionbar shortly after the window is shown
-    * This is more for the Aesthetic
-    */
+     * Show Actionbar shortly after the window is shown
+     *
+     * This is more for the Aesthetic
+     */
     private void delayed_show () {
         debug ("delayed show");
         Timeout.add_once (REVEAL_DELAY, bind_hidebar);
@@ -156,9 +163,10 @@
     }
 
     /**
-    * Allow control of when to respect the hide-bar setting
-    * StickyNoteWindow will decide itself whether to show immediately or not
-    */
+     * Allow control of when to respect the hide-bar setting
+     *
+     * StickyNoteWindow will decide itself whether to show immediately or not
+     */
     public void reveal_bind () {
         Application.settings.bind (KEY_HIDEBAR,
             actionbar, "revealed",
@@ -177,8 +185,8 @@
     }
 
     /**
-    * If user leaves list prefix blank, then they dont need the button.
-    */
+     * If user leaves list prefix blank, then they dont need the button.
+     */
     private void on_prefix_changed () {
         var is_disabled = Application.settings.get_enum (KEY_LIST) == ListPrefix.DISABLED;
         list_button.visible = !is_disabled;

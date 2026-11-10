@@ -70,6 +70,8 @@ endif
 
 linux = get_option('profile') == 'linux'
 windows = get_option('profile') == 'windows'
+android = get_option('profile') == 'android'
+
 
 # Here is to autodetect and adjust
 # Remember however that people may do cross compiling, so do not assume by default it is for linux
@@ -85,6 +87,11 @@ endif
 
 if windows
     add_project_arguments('--define=WINDOWS', language: 'vala')
+    appstream = false
+    libportal = false
+
+elif android
+    add_project_arguments('--define=ANDROID', language: 'vala')
     appstream = false
     libportal = false
 
