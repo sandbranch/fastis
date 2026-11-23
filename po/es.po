@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-10-24 19:27+0000\n"
+"PO-Revision-Date: 2026-11-23 12:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
 "jorts/es/>\n"
@@ -133,7 +133,7 @@ msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
-msgstr "Una nota adhesiva con el tema \"Blueberry\""
+msgstr "Una nota adhesiva con el tema «Blueberry»"
 
 #: data/jorts.metainfo.xml.in.in:80
 msgid ""
@@ -243,7 +243,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:133
 msgid "A lot of tiny goodies"
-msgstr "Un montón de cositas ricas"
+msgstr "Un montón de pequeños extras"
 
 #: data/jorts.metainfo.xml.in.in:135
 msgid "Alas, back to default icon, but pride is forever"
