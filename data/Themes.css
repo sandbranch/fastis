@@ -270,7 +270,7 @@
     --accent-color-900: var(--BANANA-900);
     --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
-
+/* 
 @media (prefers-color-scheme: dark) {
     .BLUEBERRY:root {
         --accent-color-100: var(--BLUEBERRY-300);
@@ -380,7 +380,7 @@
         --accent-color-900: var(--BANANA-900);
         --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
     }
-}
+} */
 
 window.themed {
     background-color: var(--accent-color-100);
