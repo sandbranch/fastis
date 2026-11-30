@@ -43,7 +43,7 @@ public enum Jorts.Themes {
             case COCOA:         return "COCOA";
             case SLATE:         return "SLATE";
             case LATTE:         return "LATTE";
-            case IDK:           return (Jorts.Themes.random_theme (NoteData.latest_theme)).to_string ();
+            //case IDK:           return (Jorts.Themes.random_theme (NoteData.latest_theme)).to_string ();
             case GOLDEN:        return "golden";
             default: return "BLUEBERRY";
         }
@@ -96,22 +96,5 @@ public enum Jorts.Themes {
     */
     public static string[] all_string () {
         return {"BLUEBERRY", "MINT", "LIME", "BANANA", "ORANGE", "STRAWBERRY", "BUBBLEGUM", "GRAPE", "COCOA", "SLATE", "LATTE"};
-    }
-
-    /*************************************************/
-    /**
-    * Used for new notes without data. Optionally allows to skip one
-    * This avoids generating notes "randomly" with the same themes, which would be boring
-    */
-    public static Jorts.Themes random_theme (Jorts.Themes? skip_theme = null) {
-        Gee.ArrayList<Jorts.Themes> themes = new Gee.ArrayList<Jorts.Themes> ();
-        themes.add_all_array (Jorts.Themes.all ());
-
-        if (skip_theme != null) {
-            themes.remove (skip_theme);
-        }
-
-        var random_in_range = Random.int_range (0, themes.size);
-        return themes[random_in_range];
     }
 }

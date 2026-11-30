@@ -14,6 +14,7 @@ public class Jorts.NoteManager : Object {
     private static uint debounce_timer_id;
     private static bool saving_lock = true;
     private static NoteData? last_deleted = null;
+    private static Jorts.RandomBag random_bag;
 
     public Gee.ArrayList<unowned StickyNoteWindow> open_notes;
     private Jorts.Storage storage;
@@ -24,6 +25,7 @@ public class Jorts.NoteManager : Object {
         open_notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
         storage = new Jorts.Storage ();
         application = ((Jorts.Application)GLib.Application.get_default ());
+        random_bag = new Jorts.RandomBag ();
     }
 
     /*************************************************/
@@ -73,12 +75,15 @@ public class Jorts.NoteManager : Object {
             note = new StickyNoteWindow (data) {
                 application = app
             };
+            random_bag.remove (data.theme);
 
         } else {
             var random_data = new NoteData ();
 
             // One chance at the golden sticky
-            Jorts.Utils.golden_sticky (ref random_data);
+            Utils.golden_sticky (ref random_data);
+
+            random_data.theme = random_bag.next_theme ();
             note = new StickyNoteWindow (random_data) {
                 application = app
             };
@@ -97,7 +102,7 @@ public class Jorts.NoteManager : Object {
     * Delete a note by remove it from the active list and closing its window
     */
     public void delete_note (StickyNoteWindow note) {
-        debug ("Removing a note…");
+        //debug ("Removing a note…");
 
         last_deleted = note.packaged ();
 
@@ -120,7 +125,7 @@ public class Jorts.NoteManager : Object {
     * Cue to immediately write from the active list to the storage
     */
     public void save_all () {
-        debug ("Save the stickies!");
+        //debug ("Save the stickies!");
         if (saving_lock) {return;}
 
         if (debounce_timer_id != 0) {
@@ -149,7 +154,7 @@ public class Jorts.NoteManager : Object {
     }
 
     public void new_note () {
-        debug ("New Note");
+        //debug ("New Note");
         create_note ();
     }
 
