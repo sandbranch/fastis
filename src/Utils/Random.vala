@@ -80,7 +80,7 @@ namespace Jorts.Utils {
             _("Most interesting characters"),
             _("Activities to do with friends")
         };
-        return alltitles[Random.int_range (0, alltitles.length)];
+        return alltitles[GLib.Random.int_range (0, alltitles.length)];
     }
 
     /*************************************************/
@@ -96,7 +96,7 @@ namespace Jorts.Utils {
             allemotes.remove (skip_emote);
         }
 
-        var random_in_range = Random.int_range (0, allemotes.size);
+        var random_in_range = GLib.Random.int_range (0, allemotes.size);
         return allemotes[random_in_range];
     }
 
@@ -107,7 +107,7 @@ namespace Jorts.Utils {
     */
     public bool golden_sticky (ref NoteData blank_slate) {
 
-        var random_in_range = Random.int_range (0, 1000);
+        var random_in_range = GLib.Random.int_range (0, 1000);
 
         // ONE IN THOUSAND ONE IN THOUSAND
         if (random_in_range != 1) {

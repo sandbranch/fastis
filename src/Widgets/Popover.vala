@@ -106,6 +106,6 @@ public class Jorts.Popover : Gtk.Popover {
     }
 
     ~Popover () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

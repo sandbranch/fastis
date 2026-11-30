@@ -67,6 +67,6 @@ public class Jorts.ZoomBox : Granite.Box {
     }
 
     ~ZoomBox () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

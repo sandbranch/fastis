@@ -48,7 +48,7 @@ public class Jorts.ColorController : Object {
     }
 
     ~ColorController () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
         window = null;
     }
 }

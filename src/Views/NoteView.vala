@@ -176,6 +176,6 @@
 
     ~NoteView () {
         actionbar.destroy ();
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

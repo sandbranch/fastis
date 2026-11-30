@@ -195,6 +195,6 @@
             _child.unparent ();
         }
 
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

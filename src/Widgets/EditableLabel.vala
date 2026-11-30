@@ -59,6 +59,6 @@ public class Jorts.EditableLabel : Granite.Bin {
     }
 
     ~EditableLabel () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

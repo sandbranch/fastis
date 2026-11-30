@@ -62,6 +62,6 @@ public class Jorts.MonospaceBox : Granite.Box {
     }
 
     ~MonospaceBox () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }
