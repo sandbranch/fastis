@@ -107,7 +107,7 @@ namespace Jorts.Utils {
     */
     public bool golden_sticky (ref NoteData blank_slate) {
 
-        var random_in_range = GLib.Random.int_range (0, 1000);
+        var random_in_range = GLib.Random.int_range (0, 1000); //0 to 999
 
         // ONE IN THOUSAND ONE IN THOUSAND
         if (random_in_range != 1) {
