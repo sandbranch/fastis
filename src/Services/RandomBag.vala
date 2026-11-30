@@ -17,7 +17,7 @@ public class Jorts.RandomBag : Object {
 
     construct {
         random_generator = new Rand ();
-        bag_themes = new_bag ();
+        new_bag ();
     }
 
     /**
@@ -25,7 +25,7 @@ public class Jorts.RandomBag : Object {
      *
      * This way we do not get two colors in succession
      */
-    private Gee.ArrayList<Themes> new_bag (Themes? skipped_theme = null) {
+    private void new_bag (Themes? skipped_theme = null) {
         Gee.ArrayList<Jorts.Themes> themes = new Gee.ArrayList<Jorts.Themes>.wrap (Jorts.Themes.all ());
 
         if (skipped_theme != null) {
@@ -33,14 +33,9 @@ public class Jorts.RandomBag : Object {
         }
 
         shuffle (ref themes);
+        bag_themes = themes;
 
-        print ("NEW BAG ");
-        foreach (var item in themes) {
-            print (item.to_nicename () + " ");
-        }
-        print ("\n");
-
-        return themes;
+        debug ("NEW BAG: %s", Utils.themelist_as_str (themes));
     }    
 
     /**
@@ -53,48 +48,27 @@ public class Jorts.RandomBag : Object {
         Themes random_theme_before_i;
         Themes last_untouched;
 
-        print ("SHUFFLE TIME: ");
-        foreach (var item in list) {
-            print ("%s ", item.to_nicename ());
-        }
-        print ("\n");
+        debug ("SHUFFLE TIME: %s", Utils.themelist_as_str (list));
 
         for (var i = list.size - 1; i > 0; i--) {
-            print ("Shuffle %i: ", i);
-
             random_index_before_i = random_generator.int_range (0, i + 1); // End excluded, we get only till i
             random_theme_before_i = list[random_index_before_i];
             last_untouched = list[i];
-
-            print ("Switching %i with %i", random_index_before_i, i);
 
             // Swap
             list.remove_at (random_index_before_i);
             list.insert (random_index_before_i, last_untouched);
             list.remove_at (i);
             list.insert (i, random_theme_before_i);
-            
-            print (" RESULT: ");
-            foreach (var item in list) {
-                print ("%s ", item.to_nicename ());
-            }
-            print ("\n");
         }
 
-        print ("\n");
+        debug ("RESULT: %s", Utils.themelist_as_str (list));
     }
 
     public Themes next_theme () {
-
-        print ("NEXT ");
-        foreach (var item in bag_themes) {
-            print (item.to_nicename () + " ");
-        }
-        print ("\n");
-
-        if (bag_themes.size == 1) {
+        if (bag_themes.size <= 1) {
             var last_theme_in_bag = bag_themes.first ();
-            bag_themes = new_bag (last_theme_in_bag);
+            new_bag (last_theme_in_bag);
 
             return last_theme_in_bag;
         }
@@ -106,12 +80,14 @@ public class Jorts.RandomBag : Object {
     }
 
     public void remove (Themes to_remove) {
+        debug ("Removing %s...", to_remove.to_nicename ());
 
         if (bag_themes.size > 1) {
             bag_themes.remove (to_remove);
+            return;
         }
         
         var last_theme_in_bag = bag_themes.first ();
-        bag_themes = new_bag (last_theme_in_bag);
+        new_bag (last_theme_in_bag);
     }
 }

@@ -16,10 +16,10 @@ random_note(skip_theme)
 */
 namespace Jorts.Utils {
 
-    /*************************************************/
+
     /**
-    * Placeholders for titles
-    */
+     * Placeholders for titles
+     */
     public string random_title () {
         string[] alltitles = {
             //TRANSLATORS: The below strings are for random titles in new sticky notes. Please keep short!
@@ -83,11 +83,10 @@ namespace Jorts.Utils {
         return alltitles[GLib.Random.int_range (0, alltitles.length)];
     }
 
-    /*************************************************/
     /**
-    * Generates emotes for the emote menu button
-    * Optionally, skips one (typically the one to change from)
-    */
+     * Generates emotes for the emote menu button
+     * Optionally, skips one (typically the one to change from)
+     */
     public string random_emote (string? skip_emote = null) {
         Gee.ArrayList<string> allemotes = new Gee.ArrayList<string> ();
         allemotes.add_all_array (EMOTES);
@@ -100,11 +99,10 @@ namespace Jorts.Utils {
         return allemotes[random_in_range];
     }
 
-    /*************************************************/
     /**
-    * Hey! Looking in the source code is cheating!
-    * Only for new notes which are not the first one
-    */
+     * Hey! Looking in the source code is cheating!
+     * Only for new notes which are not the first one
+     */
     public bool golden_sticky (ref NoteData blank_slate) {
 
         var random_in_range = GLib.Random.int_range (0, 1000); //0 to 999
@@ -130,5 +128,15 @@ Have a great day!🎇
         blank_slate.theme = Jorts.Themes.GOLDEN;
         return true;
 
+    }
+
+    public string themelist_as_str (Gee.ArrayList<Themes> themelist) {
+        var str_list = "";
+
+        foreach (var item in themelist) {
+            str_list = str_list + item.to_nicename () + " ";
+        }
+
+        return str_list;
     }
 }
