@@ -2,11 +2,6 @@
 #   ICONS
 #
 
-# Override only default 
-if development and icon_variant == 'default'
-    icon_variant = 'devel'
-endif
-
 #========================
 # Install our icons in all the required sizes
 # "variant" variable has been declared earlier in the base meson
