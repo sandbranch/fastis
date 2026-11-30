@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-09-07 08:53+0000\n"
+"PO-Revision-Date: 2026-11-11 13:27+0000\n"
 "Last-Translator: teamcons <teamcons@noreply.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/elly-code/"
 "jorts/de/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -368,7 +368,7 @@ msgstr "Kaugummi"
 
 #: src/Objects/Themes.vala:75
 msgid "Grape"
-msgstr "Weintrauben"
+msgstr "Weintraube"
 
 #: src/Objects/Themes.vala:76
 msgid "Cocoa"
