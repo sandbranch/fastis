@@ -14,6 +14,7 @@ public class Jorts.NoteManager : Object {
     private static uint debounce_timer_id;
     private static bool saving_lock = true;
     private static NoteData? last_deleted = null;
+    private static Jorts.RandomBag random_bag;
 
     public Gee.ArrayList<unowned StickyNoteWindow> open_notes;
     private Jorts.Storage storage;
@@ -24,15 +25,15 @@ public class Jorts.NoteManager : Object {
         open_notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
         storage = new Jorts.Storage ();
         application = ((Jorts.Application)GLib.Application.get_default ());
+        random_bag = new Jorts.RandomBag ();
     }
 
-    /*************************************************/
     /**
-    * Retrieve data from storage, and loop through it to create notes
-    * Keep an active list of Windows.
-    * We do not do this at construct time so we stay flexible whenever we want to init
-    * NoteManager is also created too early by the app for new windows
-    */
+     * Retrieve data from storage, and loop through it to create notes
+     * Keep an active list of Windows.
+     * We do not do this at construct time so we stay flexible whenever we want to init
+     * NoteManager is also created too early by the app for new windows
+     */
     public void init () {
         debug ("Opening all sticky notes now!");
         Json.Array loaded_data = storage.load ();
@@ -58,12 +59,11 @@ public class Jorts.NoteManager : Object {
         saving_lock = false;
     }
 
-    /*************************************************/
     /**
-    * Create new instances of StickyNoteWindow
-    * Should we have data, we can pass it off, else create from random data
-    * If we have data, nice, just load it into a new instance. Else we do a lil new note
-    */
+     * Create new instances of StickyNoteWindow
+     * Should we have data, we can pass it off, else create from random data
+     * If we have data, nice, just load it into a new instance. Else we do a lil new note
+     */
     public void create_note (NoteData? data = null) {
         debug ("Lets do a note");
         Jorts.StickyNoteWindow note;
@@ -73,16 +73,18 @@ public class Jorts.NoteManager : Object {
             note = new StickyNoteWindow (data) {
                 application = app
             };
+            random_bag.remove (data.theme);
 
         } else {
             var random_data = new NoteData ();
-
+            random_data.theme = random_bag.next_theme ();
+            
             // One chance at the golden sticky
-            Jorts.Utils.golden_sticky (ref random_data);
+            Utils.golden_sticky (ref random_data);
+
             note = new StickyNoteWindow (random_data) {
                 application = app
             };
-
         }
 
         /* LETSGO */
@@ -92,12 +94,11 @@ public class Jorts.NoteManager : Object {
         note.present ();
     }
 
-    /*************************************************/
     /**
-    * Delete a note by remove it from the active list and closing its window
-    */
+     * Delete a note by remove it from the active list and closing its window
+     */
     public void delete_note (StickyNoteWindow note) {
-        debug ("Removing a note…");
+        //debug ("Removing a note…");
 
         last_deleted = note.packaged ();
 
@@ -115,12 +116,11 @@ public class Jorts.NoteManager : Object {
         immediately_save ();
     }
 
-    /*************************************************/
     /**
-    * Cue to immediately write from the active list to the storage
-    */
+     * Cue to immediately write from the active list to the storage
+     */
     public void save_all () {
-        debug ("Save the stickies!");
+        //debug ("Save the stickies!");
         if (saving_lock) {return;}
 
         if (debounce_timer_id != 0) {
@@ -149,7 +149,7 @@ public class Jorts.NoteManager : Object {
     }
 
     public void new_note () {
-        debug ("New Note");
+        //debug ("New Note");
         create_note ();
     }
 

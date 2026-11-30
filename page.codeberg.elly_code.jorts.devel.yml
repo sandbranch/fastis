@@ -24,7 +24,7 @@ modules:
     buildsystem: meson
     config-opts:
       - --buildtype=debug
-      - -Dicon_variant=default
+      - -Dicon_variant=devel
       - -Ddevelopment=true
     sources:
       - type: dir

@@ -18,132 +18,387 @@
 * Boston, MA 02110-1301 USA
 */
 
+/* Whole fucking block can get out once  */
+:root {
+    --STRAWBERRY-100: #ff8c82;
+    --STRAWBERRY-200: #f6706a;
+    --STRAWBERRY-300: #ed5353;
+    --STRAWBERRY-400: #da3c40;
+    --STRAWBERRY-500: #c6262e;
+    --STRAWBERRY-600: #b4161a;
+    --STRAWBERRY-700: #a10705;
+    --STRAWBERRY-800: #8e0402;
+    --STRAWBERRY-900: #7a0000;
+
+    --ORANGE-100: #ffc27d;
+    --ORANGE-200: #ffb268;
+    --ORANGE-300: #ffa154;
+    --ORANGE-400: #f98a3e;
+    --ORANGE-500: #f37329;
+    --ORANGE-600: #e05716;
+    --ORANGE-700: #cc3b02;
+    --ORANGE-800: #b92e01;
+    --ORANGE-900: #a62100;
+
+    --BANANA-100: #fff394;
+    --BANANA-200: #ffea80;
+    --BANANA-300: #ffe16b;
+    --BANANA-400: #fcd256;
+    --BANANA-500: #f9c440;
+    --BANANA-600: #e6a92a;
+    --BANANA-700: #d48e15;
+    --BANANA-800: #c0760a;
+    --BANANA-900: #ad5f00;
+
+    --LIME-100: #d1ff82;
+    --LIME-200: #b6ed68;
+    --LIME-300: #9bdb4d;
+    --LIME-400: #82c938;
+    --LIME-500: #68b723;
+    --LIME-600: #51a414;
+    --LIME-700: #3a9104;
+    --LIME-800: #2d7e02;
+    --LIME-900: #206b00;
+
+    --MINT-100: #89ffdd;
+    --MINT-200: #66eac9;
+    --MINT-300: #43d6b5;
+    --MINT-400: #36c9ac;
+    --MINT-500: #28bca3;
+    --MINT-600: #1bab93;
+    --MINT-700: #0e9a83;
+    --MINT-800: #078675;
+    --MINT-900: #007367;
+
+    --BLUEBERRY-100: #8cd5ff;
+    --BLUEBERRY-200: #78c8ff;
+    --BLUEBERRY-300: #64baff;
+    --BLUEBERRY-400: #4da2f2;
+    --BLUEBERRY-500: #3689e6;
+    --BLUEBERRY-600: #226ed2;
+    --BLUEBERRY-700: #0d52bf;
+    --BLUEBERRY-800: #0640ac;
+    --BLUEBERRY-900: #002e99;
+
+    --GRAPE-100: #e4c6fa;
+    --GRAPE-200: #d8b2f8;
+    --GRAPE-300: #cd9ef7;
+    --GRAPE-400: #b986ec;
+    --GRAPE-500: #a56de2;
+    --GRAPE-600: #8c53ca;
+    --GRAPE-700: #7239b3;
+    --GRAPE-800: #5c319a;
+    --GRAPE-900: #452981;
+
+    --BUBBLEGUM-100: #fe9ab8;
+    --BUBBLEGUM-200: #f980aa;
+    --BUBBLEGUM-300: #f4679d;
+    --BUBBLEGUM-400: #e9528e;
+    --BUBBLEGUM-500: #de3e80;
+    --BUBBLEGUM-600: #cd316e;
+    --BUBBLEGUM-700: #bc245d;
+    --BUBBLEGUM-800: #a6194a;
+    --BUBBLEGUM-900: #910e38;
+
+    --LATTE-100: #efdfc4;
+    --LATTE-200: #ebd2aa;
+    --LATTE-300: #e7c591;
+    --LATTE-400: #dbb478;
+    --LATTE-500: #cfa25e;
+    --LATTE-600: #c29146;
+    --LATTE-700: #b6802e;
+    --LATTE-800: #9b6617;
+    --LATTE-900: #804b00;
+
+    --COCOA-100: #a3907c;
+    --COCOA-200: #96806d;
+    --COCOA-300: #8a715e;
+    --COCOA-400: #7e6251;
+    --COCOA-500: #715344;
+    --COCOA-600: #644638;
+    --COCOA-700: #57392d;
+    --COCOA-800: #4a2d24;
+    --COCOA-900: #3d211b;
+
+    --SILVER-100: #fafafa;
+    --SILVER-200: #e7e7e7;
+    --SILVER-300: #d4d4d4;
+    --SILVER-400: #c0c0c1;
+    --SILVER-500: #abacae;
+    --SILVER-600: #94969a;
+    --SILVER-700: #7e8087;
+    --SILVER-800: #6a6c74;
+    --SILVER-900: #555761;
+
+    --SLATE-100: #95a3ab;
+    --SLATE-200: #7e8e98;
+    --SLATE-300: #667885;
+    --SLATE-400: #576978;
+    --SLATE-500: #485a6c;
+    --SLATE-600: #384758;
+    --SLATE-700: #273445;
+    --SLATE-800: #1a2432;
+    --SLATE-900: #0e141f;
+
+    --BLACK-100: #666;
+    --BLACK-200: #5a5a5a;
+    --BLACK-300: #4d4d4d;
+    --BLACK-400: #404040;
+    --BLACK-500: #333;
+    --BLACK-600: #262626;
+    --BLACK-700: #1a1a1a;
+    --BLACK-800: #0d0d0d;
+    --BLACK-900: #000;
+}
+
 .BLUEBERRY:root {
-    --accent_color_100: @BLUEBERRY_100;
-    --accent_color_300: @BLUEBERRY_300;
-    --accent_color_500: @BLUEBERRY_500;
-    --accent_color_700: @BLUEBERRY_700;
-    --accent_color_900: @BLUEBERRY_900;
-    --accent_color: color-mix(in srgb, @BLUEBERRY_300, @BLUEBERRY_500 25%);
+    --accent-color-100: var(--BLUEBERRY-100);
+    --accent-color-300: var(--BLUEBERRY-300);
+    --accent-color-500: var(--BLUEBERRY-500);
+    --accent-color-700: var(--BLUEBERRY-700);
+    --accent-color-900: var(--BLUEBERRY-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
+
+    @media (prefers-color-scheme: dark) {
+        .BLUEBERRY:root {
+            --accent-color-100: var(--BLUEBERRY-300);
+            --accent-color-300: var(--BLUEBERRY-500);
+            --accent-color-500: var(--BLUEBERRY-700);
+            --accent-color-700: var(--BLUEBERRY-900);
+            --accent-color-900: var(--BLUEBERRY-900);
+            --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+        }
+    }
 }
 
 .MINT:root {
-    --accent_color_100: @MINT_100;
-    --accent_color_300: @MINT_300;
-    --accent_color_500: @MINT_500;
-    --accent_color_700: @MINT_700;
-    --accent_color_900: @MINT_900;
-    --accent_color: color-mix(in srgb, @MINT_300, @MINT_500 25%);
+    --accent-color-100: var(--MINT-100);
+    --accent-color-300: var(--MINT-300);
+    --accent-color-500: var(--MINT-500);
+    --accent-color-700: var(--MINT-700);
+    --accent-color-900: var(--MINT-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 
 .LIME:root {
-    --accent_color_100: @LIME_100;
-    --accent_color_300: @LIME_300;
-    --accent_color_500: @LIME_500;
-    --accent_color_700: @LIME_700;
-    --accent_color_900: @LIME_900;
-    --accent_color: color-mix(in srgb, @LIME_300, @LIME_500 25%);
+    --accent-color-100: var(--LIME-100);
+    --accent-color-300: var(--LIME-300);
+    --accent-color-500: var(--LIME-500);
+    --accent-color-700: var(--LIME-700);
+    --accent-color-900: var(--LIME-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .BANANA:root {
-    --accent_color_100: @BANANA_100;
-    --accent_color_300: @BANANA_300;
-    --accent_color_500: @BANANA_500;
-    --accent_color_700: @BANANA_700;
-    --accent_color_900: @BANANA_900;
-    --accent_color: color-mix(in srgb, @BANANA_300, @BANANA_500 25%);
+    --accent-color-100: var(--BANANA-100);
+    --accent-color-300: var(--BANANA-300);
+    --accent-color-500: var(--BANANA-500);
+    --accent-color-700: var(--BANANA-700);
+    --accent-color-900: var(--BANANA-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .ORANGE:root {
-    --accent_color_100: @ORANGE_100;
-    --accent_color_300: @ORANGE_300;
-    --accent_color_500: @ORANGE_500;
-    --accent_color_700: @ORANGE_700;
-    --accent_color_900: @ORANGE_900;
-    --accent_color: color-mix(in srgb, @ORANGE_300, @ORANGE_500 25%);
+    --accent-color-100: var(--ORANGE-100);
+    --accent-color-300: var(--ORANGE-300);
+    --accent-color-500: var(--ORANGE-500);
+    --accent-color-700: var(--ORANGE-700);
+    --accent-color-900: var(--ORANGE-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .STRAWBERRY:root {
-    --accent_color_100: @STRAWBERRY_100;
-    --accent_color_300: @STRAWBERRY_300;
-    --accent_color_500: @STRAWBERRY_500;
-    --accent_color_700: @STRAWBERRY_700;
-    --accent_color_900: @STRAWBERRY_900;
-    --accent_color: color-mix(in srgb, @STRAWBERRY_300, @STRAWBERRY_500 25%);
+    --accent-color-100: var(--STRAWBERRY-100);
+    --accent-color-300: var(--STRAWBERRY-300);
+    --accent-color-500: var(--STRAWBERRY-500);
+    --accent-color-700: var(--STRAWBERRY-700);
+    --accent-color-900: var(--STRAWBERRY-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .BUBBLEGUM:root {
-    --accent_color_100: @BUBBLEGUM_100;
-    --accent_color_300: @BUBBLEGUM_300;
-    --accent_color_500: @BUBBLEGUM_500;
-    --accent_color_700: @BUBBLEGUM_700;
-    --accent_color_900: @BUBBLEGUM_900;
-    --accent_color: color-mix(in srgb, @BUBBLEGUM_300, @BUBBLEGUM_500 25%);
+    --accent-color-100: var(--BUBBLEGUM-100);
+    --accent-color-300: var(--BUBBLEGUM-300);
+    --accent-color-500: var(--BUBBLEGUM-500);
+    --accent-color-700: var(--BUBBLEGUM-700);
+    --accent-color-900: var(--BUBBLEGUM-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .GRAPE:root {
-    --accent_color_100: @GRAPE_100;
-    --accent_color_300: @GRAPE_300;
-    --accent_color_500: @GRAPE_500;
-    --accent_color_700: @GRAPE_700;
-    --accent_color_900: @GRAPE_900;
-    --accent_color: color-mix(in srgb, @GRAPE_300, @GRAPE_500 25%);
+    --accent-color-100: var(--GRAPE-100);
+    --accent-color-300: var(--GRAPE-300);
+    --accent-color-500: var(--GRAPE-500);
+    --accent-color-700: var(--GRAPE-700);
+    --accent-color-900: var(--GRAPE-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .COCOA:root {
-    --accent_color_100: @COCOA_100;
-    --accent_color_300: @COCOA_300;
-    --accent_color_500: @COCOA_500;
-    --accent_color_700: @COCOA_700;
-    --accent_color_900: @COCOA_900;
-    --accent_color: color-mix(in srgb, @COCOA_300, @COCOA_500 25%);
+    --accent-color-100: var(--COCOA-100);
+    --accent-color-300: var(--COCOA-300);
+    --accent-color-500: var(--COCOA-500);
+    --accent-color-700: var(--COCOA-700);
+    --accent-color-900: var(--COCOA-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .SLATE:root {
-    --accent_color_100: @SLATE_100;
-    --accent_color_300: @SLATE_300;
-    --accent_color_500: @SLATE_500;
-    --accent_color_700: @SLATE_700;
-    --accent_color_900: @SLATE_900;
-    --accent_color: color-mix(in srgb, @SLATE_300, @SLATE_500 25%);
+    --accent-color-100: var(--SLATE-100);
+    --accent-color-300: var(--SLATE-300);
+    --accent-color-500: var(--SLATE-500);
+    --accent-color-700: var(--SLATE-700);
+    --accent-color-900: var(--SLATE-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .LATTE:root {
-    --accent_color_100: @LATTE_100;
-    --accent_color_300: @LATTE_300;
-    --accent_color_500: @LATTE_500;
-    --accent_color_700: @LATTE_700;
-    --accent_color_900: @LATTE_900;
-    --accent-color: color-mix(in srgb, @LATTE_300, @LATTE_500 25%);
+    --accent-color-100: var(--LATTE-100);
+    --accent-color-300: var(--LATTE-300);
+    --accent-color-500: var(--LATTE-500);
+    --accent-color-700: var(--LATTE-700);
+    --accent-color-900: var(--LATTE-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
 
 .golden:root {
-    --accent_color_100: @BANANA_100;
-    --accent_color_300: @BANANA_300;
-    --accent_color_500: @BANANA_500;
-    --accent_color_700: @BANANA_700;
-    --accent_color_900: @BANANA_900;
-    --accent_color: color-mix(in srgb, @BANANA_300, @BANANA_500 25%);
+    --accent-color-100: var(--BANANA-100);
+    --accent-color-300: var(--BANANA-300);
+    --accent-color-500: var(--BANANA-500);
+    --accent-color-700: var(--BANANA-700);
+    --accent-color-900: var(--BANANA-900);
+    --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
 }
+/* 
+@media (prefers-color-scheme: dark) {
+    .BLUEBERRY:root {
+        --accent-color-100: var(--BLUEBERRY-300);
+        --accent-color-300: var(--BLUEBERRY-500);
+        --accent-color-500: var(--BLUEBERRY-700);
+        --accent-color-700: var(--BLUEBERRY-900);
+        --accent-color-900: var(--BLUEBERRY-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .MINT:root {
+        --accent-color-100: var(--MINT-300);
+        --accent-color-300: var(--MINT-500);
+        --accent-color-500: var(--MINT-700);
+        --accent-color-700: var(--MINT-900);
+        --accent-color-900: var(--MINT-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+
+    .LIME:root {
+        --accent-color-100: var(--LIME-300);
+        --accent-color-300: var(--LIME-500);
+        --accent-color-500: var(--LIME-700);
+        --accent-color-700: var(--LIME-900);
+        --accent-color-900: var(--LIME-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .BANANA:root {
+        --accent-color-100: var(--BANANA-300);
+        --accent-color-300: var(--BANANA-500);
+        --accent-color-500: var(--BANANA-700);
+        --accent-color-700: var(--BANANA-900);
+        --accent-color-900: var(--BANANA-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .ORANGE:root {
+        --accent-color-100: var(--ORANGE-300);
+        --accent-color-300: var(--ORANGE-500);
+        --accent-color-500: var(--ORANGE-700);
+        --accent-color-700: var(--ORANGE-900);
+        --accent-color-900: var(--ORANGE-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .STRAWBERRY:root {
+        --accent-color-100: var(--STRAWBERRY-300);
+        --accent-color-300: var(--STRAWBERRY-500);
+        --accent-color-500: var(--STRAWBERRY-700);
+        --accent-color-700: var(--STRAWBERRY-900);
+        --accent-color-900: var(--STRAWBERRY-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .BUBBLEGUM:root {
+        --accent-color-100: var(--BUBBLEGUM-300);
+        --accent-color-300: var(--BUBBLEGUM-500);
+        --accent-color-500: var(--BUBBLEGUM-700);
+        --accent-color-700: var(--BUBBLEGUM-900);
+        --accent-color-900: var(--BUBBLEGUM-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .GRAPE:root {
+        --accent-color-100: var(--GRAPE-300);
+        --accent-color-300: var(--GRAPE-500);
+        --accent-color-500: var(--GRAPE-700);
+        --accent-color-700: var(--GRAPE-900);
+        --accent-color-900: var(--GRAPE-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .COCOA:root {
+        --accent-color-100: var(--COCOA-300);
+        --accent-color-300: var(--COCOA-500);
+        --accent-color-500: var(--COCOA-700);
+        --accent-color-700: var(--COCOA-900);
+        --accent-color-900: var(--COCOA-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .SLATE:root {
+        --accent-color-100: var(--SLATE-300);
+        --accent-color-300: var(--SLATE-500);
+        --accent-color-500: var(--SLATE-700);
+        --accent-color-700: var(--SLATE-900);
+        --accent-color-900: var(--SLATE-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .LATTE:root {
+        --accent-color-100: var(--LATTE-300);
+        --accent-color-300: var(--LATTE-500);
+        --accent-color-500: var(--LATTE-700);
+        --accent-color-700: var(--LATTE-900);
+        --accent-color-900: var(--LATTE-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+
+    .golden:root {
+        --accent-color-100: var(--BANANA-300);
+        --accent-color-300: var(--BANANA-500);
+        --accent-color-500: var(--BANANA-700);
+        --accent-color-700: var(--BANANA-900);
+        --accent-color-900: var(--BANANA-900);
+        --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
+    }
+} */
 
 window.themed {
-    background-color: var(--accent_color_100);
+    background-color: var(--accent-color-100);
 }
 
 window.themed undershoot.top {
     background:
         linear-gradient(
-            var(--accent_color_100) 0%,
-            rgb(from var(--accent_color_100) r g b / calc(alpha * 0)) 50%
+            var(--accent-color-100) 0%,
+            rgb(from var(--accent-color-100) r g b / calc(alpha * 0)) 50%
         );
 }
 
 window.themed undershoot.bottom {
     background:
         linear-gradient(
-            rgb(from var(--accent_color_100) r g b / calc(alpha * 0)) 50%,
-            var(--accent_color_100) 100%
+            rgb(from var(--accent-color-100) r g b / calc(alpha * 0)) 50%,
+            var(--accent-color-100) 100%
         );
 }
 
@@ -166,7 +421,7 @@ window.themed overshoot.left {
 
 window.themed text selection {
     color: white;
-    background-color: var(--accent_color_900);
+    background-color: var(--accent-color-900);
 }
 
 window.themed titlebar,
@@ -174,15 +429,15 @@ window.themed titlebar image,
 window.themed .themedbutton > button > box > image,
 window.themed .themedbutton > image,
 window.themed {
-    color: var(--accent_color_900);
+    color: var(--accent-color-900);
 }
 
 window.themed titlebar,
 window.themed textview,
 window.themed editablelabel.editing {
     background-color: transparent;
-    border-bottom-color: var(--accent_color_100);
-    color: hsl(from var(--accent_color_900) h calc(s * 0.77) calc(l * 0.77));
+    /* border-bottom-color: var(--accent-color-100); */
+    color: hsl(from var(--accent-color-900) h calc(s * 0.77) calc(l * 0.77));
 }
 
 /* Fix the emoticon entry having note color background */
@@ -192,7 +447,7 @@ window.themed entry {
 }
 
 window.themed editablelabel {
-    color: var(--accent_color_900);
+    color: var(--accent-color-900);
     border: 1px solid transparent;
 }
 
@@ -202,11 +457,11 @@ window.themed editablelabel:focus {
 }
 
 window.themed editablelabel.editing {
-    border-color: var(--accent_color_700);
+    border-color: var(--accent-color-700);
 }
 
 window.themed:backdrop editablelabel,
 window.themed:backdrop actionbar,
 window.themed:backdrop actionbar image {
-    color: rgb(from var(--accent_color_900) r g b / calc(alpha * 0.65));
+    color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.65));
 }

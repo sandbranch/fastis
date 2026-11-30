@@ -43,7 +43,7 @@ public class Jorts.ScribblyController : Object {
     }
 
     ~ScribblyController () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
         widget = null;
     }
 }

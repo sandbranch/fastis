@@ -115,7 +115,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
         int indent_width, h;
         layout.get_pixel_size (out indent_width, out h);
 
-        debug ("NEW SIZE: %i", indent_width);
+        //debug ("NEW SIZE: %i", indent_width);
         list_buffer.indent_width = indent_width;
     }
 
@@ -151,7 +151,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
 
         var first_line = start.get_line ();
         var last_line = end.get_line ();
-        debug ("got " + first_line.to_string () + " to " + last_line.to_string ());
+        //debug ("got " + first_line.to_string () + " to " + last_line.to_string ());
 
         var selected_is_list = list_buffer.is_list (first_line, last_line);
 
@@ -187,7 +187,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
 
                 list_buffer.get_iter_at_line_offset (out start, line_number, 0);
                 var text_in_line = list_buffer.get_slice (start, end, false);
-                print ("\nLength detected: %i", text_in_line.length);
+                //debug ("Length detected: %i", text_in_line.length);
 
                 if (text_in_line == _listprefix.to_string ()) {
                     print ("\nremoving prefix at line %i", line_number);
@@ -228,6 +228,6 @@ public class Jorts.TextView : Jorts.HyperTextView {
     }
 
     ~TextView () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

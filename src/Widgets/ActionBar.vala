@@ -193,6 +193,6 @@
     }
 
     ~ActionBar () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

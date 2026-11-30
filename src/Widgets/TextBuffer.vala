@@ -191,6 +191,6 @@ public class Jorts.TextBuffer : Gtk.TextBuffer {
     }
 
     ~TextBuffer () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

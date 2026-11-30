@@ -76,6 +76,6 @@ public class Jorts.ColorBox : Gtk.Box {
     }
 
     ~ColorBox () {
-        debug ("Destroyed");
+        //debug ("Destroyed");
     }
 }

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: jorts\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-13 16:02+0000\n"
-"PO-Revision-Date: 2026-11-29 10:48+0000\n"
+"PO-Revision-Date: 2026-10-24 19:27+0000\n"
 "Last-Translator: gallegonovato <gallegonovato@noreply.codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/elly-code/"
 "jorts/es/>\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #: data/jorts.desktop.in.in:4 data/jorts.metainfo.xml.in.in:9
 msgid "Jorts"
@@ -133,7 +133,7 @@ msgstr "elementary OS"
 
 #: data/jorts.metainfo.xml.in.in:76
 msgid "A sticky note with the \"Blueberry\" theme"
-msgstr "Una nota adhesiva con el tema «Blueberry»"
+msgstr "Una nota adhesiva con el tema \"Blueberry\""
 
 #: data/jorts.metainfo.xml.in.in:80
 msgid ""
@@ -243,7 +243,7 @@ msgstr ""
 
 #: data/jorts.metainfo.xml.in.in:133
 msgid "A lot of tiny goodies"
-msgstr "Un montón de pequeños extras"
+msgstr "Un montón de cositas ricas"
 
 #: data/jorts.metainfo.xml.in.in:135
 msgid "Alas, back to default icon, but pride is forever"
@@ -673,7 +673,9 @@ msgstr "Mostrar notas al iniciar sesión"
 
 #: src/Views/PreferencesView.vala:144
 msgid "May be out of sync with system settings in some cases"
-msgstr "Es posible que en algunos casos no coincida con los ajustes del sistema"
+msgstr ""
+"En algunos casos, puede que no estén sincronizadas con la configuración del "
+"sistema"
 
 #: src/Views/PreferencesView.vala:162
 msgid "Support us!"
