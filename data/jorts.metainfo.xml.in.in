@@ -22,12 +22,17 @@
     </description>
 
     <releases>
-        <release version="4.4.3" date="2026-11-01">
+        <release version="4.4.4" date="2026-11-01">
             <description>
-                <p>Updated translations</p>
+                <p>Jorts of the Fisher-Yates</p>
                 <ul>
-                    <p>Updated translations</p>
-                    <li>Behaviour tweak: All the stickies stay in place when creating a new one from desktop actions</li>
+                    <li>When creating new notes, you are now more likely to get new colors</li>
+                    <li>All the stickies now stay in place when creating a new one from desktop actions ("Right click on the icon")</li>
+                    <li>Updated Estonian translation thanks to @jrtcdbrg!</li>
+                    <li>Updated Spanish translation thanks to @gallegonovato!</li>
+                    <li>Updated German and French</li>
+                    <li>Updated screenshots</li>
+                    <li>For developers: A new development icon thanks to @wpkelso!</li>
                 </ul>
             </description>
         </release>
@@ -63,7 +68,7 @@
                     <li>Use up to date technologies</li>
                     <li>Updated Estonian translation thanks to @jrtcdbrg!</li>
                     <li>Updated Spanish translation thanks to @gallegonovato!</li>
-                    <li>Update for german and french</li>
+                    <li>Updated German and French</li>
                 </ul>
                 <p>/!\ If you do not see your notes and Jorts save migration failed:</p>
                 <p>Go into your Home folder, display hidden files, and look in the folders .var/app/io.github.elly_code/data/, .var/app/io.github.ellie_commons/data/, likely in some subfolder.</p>
