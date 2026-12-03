@@ -11,8 +11,8 @@ public class Jorts.PreferenceWindow : Gtk.Window {
         Object (
             title: _("Preferences - Jorts"),
             application: (Gtk.Application)app,
-            height_request: 270,
-            width_request: 480,
+            height_request: 288,
+            width_request: 512,
             resizable: false,
             hide_on_close: true
         );
