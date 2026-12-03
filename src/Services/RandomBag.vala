@@ -12,15 +12,19 @@
   */
 public class Jorts.RandomBag : Object {
 
-#if DEVEL
-    private Rand random_generator = new Rand.with_seed (0);
-    private Gee.LinkedList<Jorts.Themes> current_bag = new Gee.LinkedList<Jorts.Themes> ();
-#else
-    private Rand random_generator = new Rand ();
-    private Gee.LinkedList<Jorts.Themes> current_bag = new Gee.LinkedList<Jorts.Themes> ();
-#endif
+    private Rand random_generator;
+    private Gee.LinkedList<Jorts.Themes> current_bag;
 
-    construct {
+    public RandomBag (int? seed = null) {
+
+        if (seed != null) {
+            random_generator = new Rand.with_seed (seed);
+
+        } else {
+            random_generator = new Rand ();
+        }
+
+        current_bag = new Gee.LinkedList<Jorts.Themes> ();
         new_bag ();
     }
 

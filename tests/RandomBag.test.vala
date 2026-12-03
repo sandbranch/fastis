@@ -4,8 +4,8 @@
 
 public void test_randombag () {
 
-	// Values for seed "0", forced for devel builds
-	var test_bag = new Jorts.RandomBag ();
+	// We use seed "0"
+	var test_bag = new Jorts.RandomBag (0);
 
 	try {
 		print ("\n * Testing initial bag\n");
