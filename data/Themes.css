@@ -158,17 +158,6 @@
     --accent-color-700: var(--BLUEBERRY-700);
     --accent-color-900: var(--BLUEBERRY-900);
     --accent_color: color-mix(in srgb, var(--accent-color-300), var(--accent-color-500) 25%);
-
-    @media (prefers-color-scheme: dark) {
-        .BLUEBERRY:root {
-            --accent-color-100: var(--BLUEBERRY-300);
-            --accent-color-300: var(--BLUEBERRY-500);
-            --accent-color-500: var(--BLUEBERRY-700);
-            --accent-color-700: var(--BLUEBERRY-900);
-            --accent-color-900: var(--BLUEBERRY-900);
-            --accent_color: color-mix(in srgb, var(--accent-color-500), var(--accent-color-700) 25%);
-        }
-    }
 }
 
 .MINT:root {

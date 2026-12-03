@@ -25,7 +25,7 @@ public class Jorts.PreferenceWindow : Gtk.Window {
 #if DEVEL
         add_css_class (STYLE_DEVEL);
 #endif
-        
+
         // TRANSLATORS: Feel free to improvise. The goal is a playful wording to convey the idea of app-wide settings for Jorts
         var title_label = new Gtk.Label ("<b>%s</b>".printf (_("Preferences for your Jorts"))) {
             use_markup = true

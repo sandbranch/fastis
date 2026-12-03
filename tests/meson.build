@@ -44,23 +44,27 @@ endif
 #========================
 # Services
 
+unit_tests = {
+    'RandomBag': files (
+        meson.project_source_root() + '/src/Objects/Themes.vala',
+        meson.project_source_root() + '/src/Services/RandomBag.vala',
+    )
+}
 
-# Storage: Load and save
+test_deps = [
+        dependency('gee-0.8'),
+        dependency('gobject-2.0'),
+        #dependency('json-glib-1.0'),
+    ]
 
-### Services
-
-# Build some services and enums. Do random manipulations and compare
-
-
-#========================
-#  Widgets
-# build specific widgets:
-
-# Textview
-# Add initial text. Activate lists on a sentence. Compare with reference. Change lists. Compare with reference
-
-# preferences dialog
-# show the window. No binds.
-
-# notes
-# show window. No storage.
+foreach name, t_sources : unit_tests
+    test(
+        name,
+        executable(
+            name,
+            name + '.test.vala',
+            vala_args: '--define=DEVEL',
+            sources: t_sources,
+            dependencies: test_deps)
+        )
+endforeach

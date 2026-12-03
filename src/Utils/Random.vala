@@ -129,14 +129,4 @@ Have a great day!🎇
         return true;
 
     }
-
-    public string themelist_as_str (Gee.ArrayList<Themes> themelist) {
-        var str_list = "";
-
-        foreach (var item in themelist) {
-            str_list = str_list + item.to_nicename () + " ";
-        }
-
-        return str_list;
-    }
 }

@@ -17,7 +17,7 @@ public class Jorts.Settings : GLib.Settings {
         KEY_HIDEBAR,
         KEY_LIST,
         KEY_AUTOSTART
-	};
+    };
 
     // Ensure only once instance, accessible whenever needed.
     private static Settings? instance;
@@ -28,15 +28,15 @@ public class Jorts.Settings : GLib.Settings {
         return instance;
     }
 
-	private Settings () {
-		Object (schema_id: APP_ID);
+    private Settings () {
+        Object (schema_id: APP_ID);
 
-		foreach (var key in KEYS_TO_INIT) {
-			init (key);
-		}
-	}
+        foreach (var key in KEYS_TO_INIT) {
+            init (key);
+        }
+    }
 
     inline void init (string key) {
-		bind (key, this, key, SettingsBindFlags.DEFAULT);
-	}
+        bind (key, this, key, SettingsBindFlags.DEFAULT);
+    }
 }

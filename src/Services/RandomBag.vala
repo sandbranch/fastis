@@ -6,17 +6,21 @@
  */
 
  /**
-  * To avoid 
+  * To keep new themes fresh, the NoteMabafer
   *
   * 
   */
 public class Jorts.RandomBag : Object {
 
-    private Rand random_generator;
-    private Gee.ArrayList<Jorts.Themes> bag_themes;
+#if DEVEL
+    private Rand random_generator = new Rand.with_seed (0);
+    private Gee.LinkedList<Jorts.Themes> current_bag = new Gee.LinkedList<Jorts.Themes> ();
+#else
+    private Rand random_generator = new Rand ();
+    private Gee.LinkedList<Jorts.Themes> current_bag = new Gee.LinkedList<Jorts.Themes> ();
+#endif
 
     construct {
-        random_generator = new Rand ();
         new_bag ();
     }
 
@@ -26,68 +30,95 @@ public class Jorts.RandomBag : Object {
      * This way we do not get two colors in succession
      */
     private void new_bag (Themes? skipped_theme = null) {
-        Gee.ArrayList<Jorts.Themes> themes = new Gee.ArrayList<Jorts.Themes>.wrap (Jorts.Themes.all ());
+        debug ("New bag required");
+        current_bag.clear ();
 
-        if (skipped_theme != null) {
-            themes.remove (skipped_theme);
+        foreach (var theme in Jorts.Themes.all ()) {
+            if ((skipped_theme != null) && (theme == skipped_theme)) {
+                continue;
+            }
+
+            current_bag.add (theme);
         }
 
-        shuffle (ref themes);
-        bag_themes = themes;
-
-        debug ("NEW BAG: %s", Utils.themelist_as_str (themes));
-    }    
+        shuffle ();
+    }
 
     /**
      * I CAST DURSTENFELD ALGORITHM
      *
      * https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle
      */
-    private void shuffle (ref Gee.ArrayList<Themes> list) {
+    public void shuffle () {
         int random_index_before_i;
         Themes random_theme_before_i;
         Themes last_untouched;
 
-        debug ("SHUFFLE TIME: %s", Utils.themelist_as_str (list));
-
-        for (var i = list.size - 1; i > 0; i--) {
+        for (var i = current_bag.size - 1; i > 0; i--) {
             random_index_before_i = random_generator.int_range (0, i + 1); // End excluded, we get only till i
-            random_theme_before_i = list[random_index_before_i];
-            last_untouched = list[i];
+            random_theme_before_i = current_bag[random_index_before_i];
+            last_untouched = current_bag[i];
 
             // Swap
-            list.remove_at (random_index_before_i);
-            list.insert (random_index_before_i, last_untouched);
-            list.remove_at (i);
-            list.insert (i, random_theme_before_i);
+            current_bag.remove_at (random_index_before_i);
+            current_bag.insert (random_index_before_i, last_untouched);
+            current_bag.remove_at (i);
+            current_bag.insert (i, random_theme_before_i);
         }
-
-        debug ("RESULT: %s", Utils.themelist_as_str (list));
     }
 
+    /**
+     * Pull the next one in the queue
+     *
+     * This is safe, you dont need to worry about how much is left in the bag
+     */
     public Themes next_theme () {
-        if (bag_themes.size <= 1) {
-            var last_theme_in_bag = bag_themes.first ();
-            new_bag (last_theme_in_bag);
+        debug ("NEXT THEME");
 
+        // Empty bag? Make a new one on the spot
+        // This shouldnt occur but id rather have it just in case
+        if (current_bag.size == 0) {
+            new_bag ();
+            return current_bag.poll_head ();
+        }
+
+        // End of bag?
+        if (current_bag.size == 1) {
+            var last_theme_in_bag = current_bag.poll_head ();
+            new_bag (last_theme_in_bag);
             return last_theme_in_bag;
         }
 
-        var next = bag_themes.first ();
-        bag_themes.remove_at (0);
+        // Just get the next in the queue
+        var next = current_bag.first ();
+        current_bag.remove_at (0);
 
         return next;
     }
 
+    /**
+     * Remove from the current bag
+     * 
+     * This is safe, you dont need to worry about how much is left in the bag
+     */
     public void remove (Themes to_remove) {
-        debug ("Removing %s...", to_remove.to_nicename ());
+        debug ("Removing %s (Already present)", to_remove.to_nicename ());
+        current_bag.remove (to_remove);
 
-        if (bag_themes.size > 1) {
-            bag_themes.remove (to_remove);
-            return;
+        // Was that the last one? New bag then
+        if (current_bag.size == 0) {
+            new_bag (to_remove);
         }
-        
-        var last_theme_in_bag = bag_themes.first ();
-        new_bag (last_theme_in_bag);
+    }
+
+    public string flat () {
+        string flat_list = "";
+
+        foreach (var theme in current_bag) {
+            flat_list += theme.to_nicename () + " ";
+        }
+
+        print ("Current bag content: %s\n", flat_list);
+        return flat_list.chomp ();
     }
 }

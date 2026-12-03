@@ -125,7 +125,7 @@ public class Jorts.Storage : Object {
     * pull out of subfolder
     */
     public void migrate_old_storage () {
-        debug ("Migrating old storage... (if relevant)");
+        debug ("Migrating old storage… (if relevant)");
 
         // TODO: Remove the below cruft after a while
         // Datadir subfolder with old appid should be renamed
@@ -147,7 +147,7 @@ public class Jorts.Storage : Object {
                     warning ("Failed to move storage location: %s\n", e.message);
                 }
             }
-            
+
             var old_appid_folder_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name);
             var old_appid_folder = File.new_for_path (old_appid_folder_path);
             old_appid_folder.delete_async.begin (0);

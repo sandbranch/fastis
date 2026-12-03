@@ -42,7 +42,7 @@
     public bool scribble {
         get { return _scribble;}
         set { scribbly_set (value);}
-    }    
+    }
 
     public signal void changed ();
 
@@ -172,7 +172,7 @@
         }
 
         remove_css_class (STYLE_SCRIBBLED);
-    }    
+    }
 
     ~NoteView () {
         actionbar.destroy ();
