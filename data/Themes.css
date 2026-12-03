@@ -435,7 +435,7 @@ window.themed entry {
     color: black;
 }
 
-window.themed editablelabel {
+/* window.themed editablelabel {
     color: var(--accent-color-900);
     border: 1px solid transparent;
 }
@@ -447,7 +447,7 @@ window.themed editablelabel:focus {
 
 window.themed editablelabel.editing {
     border-color: var(--accent-color-700);
-}
+} */
 
 window.themed:backdrop editablelabel,
 window.themed:backdrop actionbar,
