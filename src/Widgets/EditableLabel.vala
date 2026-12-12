@@ -6,107 +6,87 @@
  */
 
 /**
-* A subclass of Gtk.EditableLabel, incorporating some conveniences
-*/
-public class Jorts.EditableLabel : Granite.Box {
+ * A subclass of Gtk.EditableLabel, incorporating some conveniences
+ */
+public class Jorts.EditableLabel : Granite.Bin {
 
     private const string STYLE_MONOSPACE = "monospace";
     private Gtk.EditableLabel editablelabel;
+
+    /**
+     * Connect to this signal to know whenever text has changed
+     */
     public signal void changed ();
 
+    /**
+     * The text displayed by the EditableLabel
+     */
     public string text {
         owned get {return editablelabel.text.dup ();}
         set {editablelabel.text = value;}
     }
 
+    /**
+     * Whether the EditableLabel is currently in text-editing mode
+     *
+     * Set this to true to start editing
+     */
     public bool editing {
         get {return editablelabel.editing;}
         set {editablelabel.editing = value;}
     }
 
+    /**
+     * Whether the label uses the default monospaced font
+     */
     public bool monospace {
-        get {return STYLE_MONOSPACE in this.css_classes;}
-        set {mono_set (value);}
+        get {return STYLE_MONOSPACE in css_classes;}
+        set {
+            if (value) {
+                add_css_class (STYLE_MONOSPACE);
+                return;
+            }
+            remove_css_class (STYLE_MONOSPACE);
+        }
     }
 
     public EditableLabel () {
         Object (
-            orientation: Gtk.Orientation.HORIZONTAL,
-            spacing: Granite.Box.Spacing.DOUBLE,
-            tooltip_markup: Granite.markup_accel_tooltip (
-                {"<Control>L"},
-                //TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
-                _("Click to edit the title")
-            )
+            margin_start: 20,
+            margin_end: 20
         );
     }
 
     construct {
-        var motion_controller = new Gtk.EventControllerMotion ();
-        add_controller (motion_controller);
-
         editablelabel = new Gtk.EditableLabel ("") {
             xalign = 0.5f,
             halign = Gtk.Align.CENTER,
             valign = Gtk.Align.CENTER,
+            tooltip_markup = Granite.markup_accel_tooltip (
+                {"<Control>L"},
+                //TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
+                _("Click to edit the title")
+            )
         };
-
-        var dummy_button = new Gtk.Button.from_icon_name ("edit-symbolic") {opacity = 0};
-        var button = new Gtk.Button.from_icon_name ("edit-symbolic");
-        button.add_css_class (STYLE_THEMEDBUTTON);
-
-        var revealer = new Gtk.Revealer () {
-            child = button,
-            transition_type = Gtk.RevealerTransitionType.CROSSFADE
-        };
-
-                // Dummy button so the label is perfectly centered
-        append (dummy_button);
-        append (editablelabel);
-        append (revealer);
-
-        // TODO: This is really evil
-        var stack = editablelabel.get_last_child ();
-        var label = (Gtk.Label)stack.get_first_child ();
-        label.ellipsize = Pango.EllipsizeMode.MIDDLE;
-
-        motion_controller.bind_property (
-            "contains-pointer",
-            revealer, "reveal-child",
-            GLib.BindingFlags.DEFAULT
-        );
-
-        motion_controller.enter.connect (on_enter);
-        motion_controller.leave.connect (on_leave);
+        child = editablelabel;
 
         editablelabel.changed.connect (repeat_change);
-        dummy_button.clicked.connect (on_click);
-        button.clicked.connect (on_click);
+
+        var gestureclick = new Gtk.GestureClick ();
+        add_controller (gestureclick);
+
+        gestureclick.released.connect (on_click);
     }
 
     /**
-    * Not using a lambda as they tend to memory leak
-    */
-    private void repeat_change () {changed ();}
-
-    private void mono_set (bool if_mono) {
-        if (if_mono) {
-            this.add_css_class (STYLE_MONOSPACE);
-            return;
-        }
-        remove_css_class (STYLE_MONOSPACE);
+     * Not using a lambda as they tend to memory leak
+     */
+    private void repeat_change () {
+        changed ();
     }
 
     private void on_click () {
-        editablelabel.editing = !editablelabel.editing;
-    }
-
-    private void on_enter () {
-        set_cursor_from_name ("text");
-    }
-
-    private void on_leave () {
-        set_cursor_from_name ("default");
+        editing = true;
     }
 
     ~EditableLabel () {
