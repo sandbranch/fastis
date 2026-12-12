@@ -53,13 +53,13 @@ icon_variant = get_option('icon_variant')
 
 if icon_variant == 'halloween'
     add_project_arguments('--define=HALLOWEEN', language: 'vala')
-    BRANDING_LIGHT = '#ffa154'
+    BRANDING_LIGHT = '#FFC27D'
     BRANDING_DARK = '#f37329'
 
 
 else
     add_project_arguments('--define=DEFAULT', language: 'vala')
-    BRANDING_LIGHT = '#64baff'
+    BRANDING_LIGHT = '#8CD5FF'
     BRANDING_DARK = '#3689e6'
 
 endif
