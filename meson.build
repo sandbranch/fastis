@@ -1,8 +1,8 @@
 project(
     'jorts',
-    ['c', 'vala'],                  # The floor is vala
+    ['c', 'vala'],        # The floor is vala
     license: 'GPL-3.0-or-later',
-    version: '4.4.4',               # YY.0M[.MINOR]
+    version: '26.12',               # YY.0M[.MICRO] (Calendar Versioning https://calver.org/)
     meson_version: '>= 1.1'         # Use meson.option instead of meson_options.txt
     )
 
