@@ -18,32 +18,62 @@
 
     public Gtk.ScrolledWindow scrolled;
 
+    /**
+     * The content of the EditableLabel (the "Sticky Note title")
+     */
     public string title {
         owned get { return editablelabel.text;}
         set { editablelabel.text = value;}
     }
 
+    /**
+     * The content of the TextView (the "Sticky Note text")
+     */
     public string content {
         owned get { return textview.text;}
         set { textview.text = value;}
     }
 
+    /**
+     * Whether the view uses the default monospaced font
+     */
     public bool monospace {
         get { return textview.monospace;}
-        set { mono_set (value);}
+        set { 
+            editablelabel.monospace = value;
+            textview.monospace = value;
+            popover.monospace = value;
+            NoteData.latest_mono = value;
+        }
     }
 
+    /**
+     * The Theme used by the View (the "Sticky Note color")
+     */
     public Themes color {
         get { return popover.color;}
         set { popover.color = value;}
     }
 
-    private bool _scribble;
+    /**
+     * Whether unfocused text is scribbled
+     */
     public bool scribble {
-        get { return _scribble;}
-        set { scribbly_set (value);}
+        get {
+            return STYLE_SCRIBBLED in css_classes;
+        }
+        set {
+            if (value) {
+                add_css_class (STYLE_SCRIBBLED);
+                return;
+            }
+            remove_css_class (STYLE_SCRIBBLED);
+        }
     }
 
+    /**
+     * Connect to this signal to know whenever something has changed
+     */
     public signal void changed ();
 
     public SimpleActionGroup actions { get; construct; }
@@ -134,13 +164,6 @@
         set_focus_child (textview);
     }
 
-    private void mono_set (bool if_mono) {
-        editablelabel.monospace = if_mono;
-        textview.monospace = if_mono;
-        popover.monospace = if_mono;
-        NoteData.latest_mono = if_mono;
-    }
-
     private void action_focus_title () {editablelabel.editing = true;}
     private void action_show_emoji () {emoji_button.activate ();}
     private void action_show_menu () {menu_button.activate ();}
@@ -159,19 +182,6 @@
         NoteData.latest_zoom = new_zoom;
 
         //window.has_changed ();
-    }
-
-    /**
-    * Wrapper to abstract setting/removing CSS as a bool
-    */
-    private void scribbly_set (bool if_scribbly) {
-        debug ("Scribbly mode changed!");
-        if (if_scribbly) {
-            add_css_class (STYLE_SCRIBBLED);
-            return;
-        }
-
-        remove_css_class (STYLE_SCRIBBLED);
     }
 
     ~NoteView () {
