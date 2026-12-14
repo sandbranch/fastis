@@ -64,7 +64,7 @@ cd builddir
 then compile
 
 ```bash
-ninja
+meson compile
 ```
 
 Update translations
@@ -81,7 +81,7 @@ ninja page.codeberg.elly_code.jorts-pot ; ninja page.codeberg.elly_code.jorts-up
 To install, use `sudo ninja install`, then execute with `page.codeberg.elly_code.jorts`
 
 ```bash
-sudo ninja install
+sudo meson install
 ```
 
 ```bash
@@ -93,7 +93,7 @@ you can also just run the binary in builddir if you do not wish to install
 To uninstall, navigate to the same folder, then 
 
 ```bash
-sudo ninja uninstall
+sudo meson uninstall
 ```
 
 

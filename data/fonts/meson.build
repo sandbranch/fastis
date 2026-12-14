@@ -10,7 +10,7 @@ target_font_dir = datadir / 'fonts'
 install_data(
     'RedactedScript-Regular.ttf',
     install_dir: target_font_dir
-)
+    )
 
 
 # You want to call fc-cache on install unless DESTDIR is set;
@@ -23,5 +23,5 @@ meson.add_install_script(
     fontconfig,
     target_font_dir,
     skip_if_destdir: true
-)
+    )
 

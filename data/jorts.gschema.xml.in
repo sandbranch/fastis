@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <enum id="@APP_ID@.list-prefix">
-    <value value='0' nick="disabled"/>
-    <value value='1' nick="bullet"/>
-    <value value='2' nick="dash"/>
-    <value value='3' nick="wave"/>
-    <value value='4' nick="dot"/>
-  </enum>
+	<enum id="@APP_ID@.list-prefix">
+		<value value='0' nick="disabled"/>
+		<value value='1' nick="bullet"/>
+		<value value='2' nick="dash"/>
+		<value value='3' nick="wave"/>
+		<value value='4' nick="dot"/>
+	</enum>
 
-  <schema path="@APP_PATH@/" id="@APP_ID@">
+	<schema path="@APP_PATH@/" id="@APP_ID@">
 		<key name="scribbly-mode-active" type="b">
 			<default>false</default>
 			<summary>Change font to an illegible one</summary>

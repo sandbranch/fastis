@@ -93,5 +93,3 @@ The Installer sets it once, then it is between you and God.
  - Slow to start.
  Windows has to load a lot of libraries Linux kinda has loaded already by default.
 
- - XDG_DATA_DIRS points to the root of where apps dump their configurations. It isnt sandboxed.
- There is a vala flag to create a folder to put data in

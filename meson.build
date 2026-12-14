@@ -123,13 +123,15 @@ config_data = configuration_data(
 subdir('po')
 subdir('data')
 subdir('src')
+subdir('tests')
 
 if windows
     subdir('build-aux' / 'windows')
 endif
 
-subdir('tests')
-
+if get_option('doc')
+  subdir('docs')
+endif
 
 gnome.post_install(
     glib_compile_schemas: true,
