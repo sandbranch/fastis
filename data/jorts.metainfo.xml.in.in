@@ -146,15 +146,12 @@
         <id>io.github.xchan14.larawan</id>
     </suggests>
 
-    <requires>
-        <display_length>360</display_length>
-    </requires>
     <recommends>
-        <control>keyboard</control>
-        <control>pointing</control>
+        <display_length compare="ge">360</display_length>
     </recommends>
     <supports>
+        <control>pointing</control>
+        <control>keyboard</control>
         <control>touch</control>
-        <control>tablet</control>
     </supports>
 </component>
