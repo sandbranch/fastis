@@ -6,17 +6,19 @@
  */
 
 /**
-* Represents the file on-disk, and takes care of the annoying  
-* 
-* void          save (Json.Array)  --> Save to the storage file data
-* Json.Array   load ()           --> Load and return 
-*
-* save() takes a Json.Node instead of an NoteData[] so we avoid looping twice through all notes
-* It is agressively persistent in 
-*/
+ * Represents the storage file on-disk, handling proper path and taking care of potential migrations internally  
+ * 
+ * Used by the {@link Jorts.NoteManager}
+ *
+ * @param the name of the storage file
+ */
 public class Jorts.Storage : Object {
 
-    private const string STORAGE_FILENAME = "saved_state.json";
+    /**
+     * We define Storage as if it weren't only for Jorts. It just feels more "proper" to me
+     */
+    public string filename {get; construct;}
+
     private File datadir;
     private string storage_file_path;
     private File storage_file;
@@ -25,9 +27,11 @@ public class Jorts.Storage : Object {
     private const string[] LEGACY_SUBFOLDER = {"io.github.ellie_commons.jorts",
                                                 "io.github.elly_code.jorts"};
 
-    /*************************************************/
-    construct {
+    public Storage (string filename) {
+        Object (filename: filename);
+    }
 
+    construct {
         string path_data;
         if (is_sandboxed ()) {
             path_data = Environment.get_user_data_dir ();
@@ -39,17 +43,16 @@ public class Jorts.Storage : Object {
         datadir = File.new_for_path (path_data);
         ensure_datadir ();
 
-        storage_file_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, STORAGE_FILENAME);
+        storage_file_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, filename);
         print ("\nAll your notes are safe at: %s\n", storage_file_path);
         storage_file = File.new_for_path (storage_file_path);
 
         migrate_old_storage ();
     }
 
-    /*************************************************/
     /**
-    * Persistently check for the data directory and create if there is none 
-    */
+     * Persistently check for the data directory and create if there is none 
+     */
     private void ensure_datadir () {
         debug ("do we have a data directory?");
         if (datadir.query_exists ()) {
@@ -66,10 +69,9 @@ public class Jorts.Storage : Object {
         }
     }
 
-    /*************************************************/
     /**
-    * Converts a Json.Node into a string and take care of saving it
-    */
+     * Converts a Json.Node into a string and take care of saving it
+     */
     public void save (Json.Array json_data) {
         ensure_datadir ();
         debug ("Writing %u elements (Should be same number as sticky notes)", json_data.get_length ());
@@ -88,10 +90,9 @@ public class Jorts.Storage : Object {
         print ("\n (%u notes saved)", json_data.get_length ());
     }
 
-    /*************************************************/
     /**
-    * Grab from storage, into a Json.Node we can parse. Insist if necessary
-    */
+     * Grab from storage, into a Json.Node we can parse. Insist if necessary
+     */
     public Json.Array load () {
         debug ("Loading from storage letsgo");
         var parser = new Json.Parser ();
@@ -111,19 +112,18 @@ public class Jorts.Storage : Object {
         return array;
     }
 
-    /*************************************************/
     /**
-    * In unsandboxed setups we create our own subfolder to ensure everything is tidy
-    * We keep this as a function for possible future packagings
-    */
-    public bool is_sandboxed () {
+     * In unsandboxed setups we create our own subfolder to ensure everything is tidy
+     *
+     * We keep this as a function so we can extend it if needed
+     */
+    inline bool is_sandboxed () {
         return File.new_for_path ("/.flatpak-info").query_exists ();
     }
 
-    /*************************************************/
     /**
-    * pull out of subfolder
-    */
+     * pull out of subfolder
+     */
     public void migrate_old_storage () {
         debug ("Migrating old storage… (if relevant)");
 
@@ -131,7 +131,7 @@ public class Jorts.Storage : Object {
         // Datadir subfolder with old appid should be renamed
         foreach (string old_appid_folder_name in LEGACY_SUBFOLDER) {
 
-            var old_appid_storage_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name, STORAGE_FILENAME);
+            var old_appid_storage_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name, filename);
             var old_appid_storage_file = File.new_for_path (old_appid_storage_path);
 
             if (old_appid_storage_file.query_exists ()) {

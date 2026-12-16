@@ -6,10 +6,12 @@
  */
 
 /**
-* Responsible for keeping track of various Sticky Notes windows
-* It does its thing on its own. Make sure to call init() to summon all notes from storage
-*/
+ * Responsible for keeping track of various Sticky Notes windows
+ * It does its thing on its own. Make sure to call init() to summon all notes from storage
+ */
 public class Jorts.NoteManager : Object {
+
+    inline const string STORAGE_FILENAME = "saved_state.json";
 
     private static uint debounce_timer_id;
     private static bool saving_lock = true;
@@ -23,7 +25,7 @@ public class Jorts.NoteManager : Object {
 
     construct {
         open_notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
-        storage = new Jorts.Storage ();
+        storage = new Jorts.Storage (STORAGE_FILENAME);
         application = ((Jorts.Application)GLib.Application.get_default ());
         random_bag = new Jorts.RandomBag ();
     }
@@ -39,7 +41,6 @@ public class Jorts.NoteManager : Object {
         Json.Array loaded_data = storage.load ();
 
         if (loaded_data.get_length () == 0) {
-
             var note_data = new NoteData ();
             note_data.theme = DEFAULT_THEME;
 
@@ -60,9 +61,11 @@ public class Jorts.NoteManager : Object {
     }
 
     /**
-     * Create new instances of StickyNoteWindow
+     * Create new instances of {@link Jorts.StickyNoteWindow} representing a sticky note
      * Should we have data, we can pass it off, else create from random data
      * If we have data, nice, just load it into a new instance. Else we do a lil new note
+     *
+     * @param optionally a {@link Jorts.NoteData} to make into a sticky note
      */
     public void create_note (NoteData? data = null) {
         debug ("Lets do a note");
