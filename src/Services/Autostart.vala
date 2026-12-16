@@ -6,7 +6,7 @@
  */
 
  /**
-  * A simple Libportal abstraction layer
+  * A simple {@link Xdp.Portal} abstraction layer
   */
 public class Jorts.Autostart {
 

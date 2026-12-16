@@ -6,9 +6,13 @@
  */
 
  /**
-  * To keep new themes fresh, the NoteMabafer
+  * To keep new themes fresh, the {@link Jorts.NoteManager} delegates choosing random themes to this object.
   *
-  * 
+  * We use the Tetris approach of having a bag with every color shuffled, minus the last color picked from previous bag.
+  *
+  * This approach avoids "unfair" randomness where the same colors show up again and again. Currently the worst case scenario is a COLOR1 - COLOR2 - COLOR1 serie.
+  *
+  * @param optionally a seed can be set for testing purposes 
   */
 public class Jorts.RandomBag : Object {
 
@@ -16,7 +20,6 @@ public class Jorts.RandomBag : Object {
     private Gee.LinkedList<Jorts.Themes> current_bag;
 
     public RandomBag (int? seed = null) {
-
         if (seed != null) {
             random_generator = new Rand.with_seed (seed);
 
@@ -32,6 +35,8 @@ public class Jorts.RandomBag : Object {
      * A bag of shuffled themes, skipping the last that came out before
      *
      * This way we do not get two colors in succession
+     *
+     * @param optionally a theme to skip when making a new bag
      */
     private void new_bag (Themes? skipped_theme = null) {
         debug ("New bag required");
@@ -75,6 +80,8 @@ public class Jorts.RandomBag : Object {
      * Pull the next one in the queue
      *
      * This is safe, you dont need to worry about how much is left in the bag
+     *
+     * @return a {Jorts.Themes} that can be used as theme for a sticky note.
      */
     public Themes next_theme () {
         debug ("NEXT THEME");
@@ -115,6 +122,9 @@ public class Jorts.RandomBag : Object {
         }
     }
 
+    /**
+     * Debugging purposes only
+     */
     public string flat () {
         string flat_list = "";
 

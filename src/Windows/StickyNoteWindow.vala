@@ -7,15 +7,26 @@
 
 
 /**
-* Represents a Sticky Note, with its own settings and content
-* There is a View, which contains the text
-* There is a Popover, which manages the per-window settings (Tail wagging the dog situation)
-* Can be packaged into a noteData file for convenient storage
-* Reports to the NoteManager for saving
-*/
+ * Represents a sticky note, with its own settings and content
+ * There is a View, which contains the text
+ * There is a Popover, which manages the per-window settings (Tail wagging the dog situation)
+ * Can be packaged into a noteData file for convenient storage
+ * Reports to the NoteManager for saving
+ *
+ * @param a {@link Jorts.NoteData} to construct the Sticky Note with
+ */
 public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
+    /**
+     * Communicate to the {@link Jorts.NoteManager} that something has changed and it must save to {@link Jorts.Storage}
+     */
     public signal void changed ();
+
+    /**
+     * Communicate to the {@link Jorts.NoteManager} to delete itself
+     *
+     * @param "this", so the NoteManager doesn't have to guess from focused windows
+     */
     public signal void delete_request (StickyNoteWindow sticky_note);
 
     public Jorts.NoteView view;
@@ -141,8 +152,8 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     }
 
     /**
-    * Simple handler for the EditableLabel
-    */
+     * Simple handler for the {@link Jorts.EditableLabel}
+     */
     private void on_editable_changed () {
         //TRANSLATORS: "%s" is replaced by a specific sticky note title
         //Ex: "To remember - Jorts"
@@ -156,9 +167,11 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     }
 
     /**
-    * Package the note into a NoteData and pass it back.
-    * Used by NoteManager to pass all informations conveniently for storage
-    */
+     * Package the note into a NoteData and pass it back.
+     * Used by {@link Jorts.NoteManager} to pass all informations conveniently for storage.
+     *
+     * @return the {@link Jorts.NoteData} representation of the sticky note
+     */
     public NoteData packaged () {
         debug ("Packaging into a noteData…");
 

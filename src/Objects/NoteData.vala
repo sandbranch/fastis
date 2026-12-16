@@ -37,7 +37,7 @@ public class Jorts.NoteData {
     }    
 
     /**
-     * Parse a node to create an associated NoteData object
+     * Parse a {@link Json.Object} node to create an associated {@link Jorts.NoteData} object
      */
     public NoteData.from_json (Json.Object node) {
         // Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile

@@ -5,18 +5,19 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
-/*************************************************/
 /**
- * Implemented by childs of ZoomedWindow
+ * Implemented by childs of {@link Jorts.ZoomedWindow}
  */
 public interface Jorts.Zoomable : Gtk.Widget {
 
     /**
-     * Called by ZoomedWindow after changing zoom value.
+     * Called by {@link Jorts.ZoomedWindow} after changing zoom value.
      *
      * The default implementation does nothing.
      *
      * If you need to do some changes, such as display the new value, or refresh some displayed elements, override this.
+     *
+     * @param a user-readable value of a zoom the widget has just been set to
      */
     public virtual void on_zoom_changed (int new_zoom) {
         debug ("Zoom changed: %i", new_zoom);

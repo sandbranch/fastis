@@ -5,11 +5,11 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
-/*************************************************/
 /**
-* Responsible to apply RedactedScript font
-* Give it a window and it will simply follow settings
-*/
+ * A service to handle swapping themes for us.
+ *
+ * @param a window to apply themes to.
+ */
 public class Jorts.ColorController : Object {
 
     private unowned Jorts.StickyNoteWindow window;

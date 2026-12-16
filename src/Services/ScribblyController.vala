@@ -5,11 +5,11 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
-/*************************************************/
 /**
-* Responsible to apply RedactedScript font
-* Give it a window and it will simply follow settings
-*/
+ * A service to handle scribbling unfocused text for us.
+ *
+ * @param a {Gtk.Widget} with text to scribble.
+ */
 public class Jorts.ScribblyController : Object {
 
     private const string STYLE_SCRIBBLED = "scribbled";

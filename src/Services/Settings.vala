@@ -5,6 +5,9 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
+/**
+ * A custom wrapper for GSettings so we set and get like any other object
+ */
 public class Jorts.Settings : GLib.Settings {
 
     public bool scribbly_mode_active {get; set;}

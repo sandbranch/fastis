@@ -7,10 +7,9 @@
 
 // vala-lint=skip-file
 
-/*************************************************/
 /**
-* A register of all possible zoom values we have
-*/
+ * A register of all possible zoom values we have
+ */
 public enum Jorts.Zoom {
     ANTSIZED,
     MUCHSMALLER,
@@ -28,10 +27,9 @@ public enum Jorts.Zoom {
     MASSIVE,
     URPARENT;
 
-    /*************************************************/
     /**
-    * Returns an Int representation we can use to display and store the value
-    */
+     * Returns an Int representation we can use to display and store the value
+     */
     public int to_int () {
         switch (this) {
             case ANTSIZED: return 20;
@@ -53,18 +51,16 @@ public enum Jorts.Zoom {
         }
     }
 
-    /*************************************************/
     /**
-    * CSS name is s + size. CSS classes cannot start name with number
-    */
+     * CSS name is s + size. CSS classes cannot start name with number
+     */
     public string to_css_class () {
         return "s" + this.to_int ().to_string ();
     }
 
-    /*************************************************/
     /**
-    * We cannot save Enums in JSON, so this recovers the enum from stored int
-    */
+     * We cannot save Enums in JSON, so this recovers the enum from stored int
+     */
     public static Zoom from_int (int wtf_is_this) {
         switch (wtf_is_this) {
             case 20: return ANTSIZED;
@@ -86,10 +82,9 @@ public enum Jorts.Zoom {
         }
     }
 
-    /*************************************************/
     /**
-    * We have to scale some UI elements according to zoom
-    */
+     * We have to scale some UI elements according to zoom
+     */
     public int to_ui_size () {
         switch (this) {
             case ANTSIZED: return 24;

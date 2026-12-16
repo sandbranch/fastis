@@ -7,10 +7,9 @@
 
 // vala-lint=skip-file
 
-/*************************************************/
 /**
-* A register of all themes we have
-*/
+ * A register of all themes we have
+ */
 public enum Jorts.Themes {
     BLUEBERRY,
     MINT,
@@ -26,10 +25,9 @@ public enum Jorts.Themes {
     IDK,
     GOLDEN;
 
-    /*************************************************/
     /**
-    * for use in CSS. Ex: @BLUEBERRY_500
-    */
+     * for use in CSS. Ex: @BLUEBERRY_500
+     */
     public string to_string () {
         switch (this) {
             case BLUEBERRY:     return "BLUEBERRY";
@@ -49,18 +47,16 @@ public enum Jorts.Themes {
         }
     }
 
-    /*************************************************/
     /**
-    * for use to pinpoint to the correct elementary stylesheet
-    */
+     * for use to pinpoint to the correct elementary stylesheet
+     */
     public string to_css_class () {
         return this.to_string ().ascii_down ();
     }
 
-    /*************************************************/
     /**
-    * for the UI, as translated, proper name
-    */
+     * for the UI, as translated, proper name
+     */
     public string to_nicename () {
         switch (this) {
             //TRANSLATORS: These are the names of the elementary OS colours: https://elementary.io/brand
@@ -82,18 +78,16 @@ public enum Jorts.Themes {
         }
     }
 
-    /*************************************************/
     /**
-    * convenient list of all supported themes
-    */
+     * convenient list of all supported themes
+     */
     public static Themes[] all () {
         return {BLUEBERRY, MINT, LIME, BANANA, ORANGE, STRAWBERRY, BUBBLEGUM, GRAPE, COCOA, SLATE, LATTE};
     }
 
-    /*************************************************/
     /**
-    * convenient list of all supported themes
-    */
+     * convenient list of all supported themes
+     */
     public static string[] all_string () {
         return {"BLUEBERRY", "MINT", "LIME", "BANANA", "ORANGE", "STRAWBERRY", "BUBBLEGUM", "GRAPE", "COCOA", "SLATE", "LATTE"};
     }

@@ -5,20 +5,13 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
-/* CONTENT
-randrange does not include upper bound.
-
-random_theme(skip_theme)
-random_title()
-random_emote(skip_emote)
-random_note(skip_theme)
-
-*/
 namespace Jorts.Utils {
 
 
     /**
      * Placeholders for titles
+     *
+     * @return a localized whimsy string
      */
     public string random_title () {
         string[] alltitles = {
@@ -86,6 +79,9 @@ namespace Jorts.Utils {
     /**
      * Generates emotes for the emote menu button
      * Optionally, skips one (typically the one to change from)
+     * 
+     * @param Optionally an emote to skip.
+     * @return A random emote we can use.
      */
     public string random_emote (string? skip_emote = null) {
         Gee.ArrayList<string> allemotes = new Gee.ArrayList<string> ();
@@ -102,6 +98,9 @@ namespace Jorts.Utils {
     /**
      * Hey! Looking in the source code is cheating!
      * Only for new notes which are not the first one
+     *
+     * @param reference to an empty, new {@link Jorts.NoteData} we can rewrite
+     * @return true if the blank slate has been set to The Golden Sticky
      */
     public bool golden_sticky (ref NoteData blank_slate) {
 
