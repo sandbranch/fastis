@@ -39,7 +39,7 @@
      */
     public bool monospace {
         get { return textview.monospace;}
-        set { 
+        set {
             editablelabel.monospace = value;
             textview.monospace = value;
             popover.monospace = value;
