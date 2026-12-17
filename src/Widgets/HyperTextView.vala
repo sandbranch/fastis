@@ -236,7 +236,7 @@ public class Jorts.HyperTextView : Gtk.TextView {
             has_tooltip = true;
             tooltip_markup = string.joinv ("\n", {
                 _("Follow Link"),
-                Granite.TOOLTIP_SECONDARY_TEXT_MARKUP.printf (_("Control + Click"))
+                Jorts.TOOLTIP_SECONDARY_TEXT_MARKUP.printf (_("Control + Click"))
             });
 
         } else if (uri_hovering_over == null && has_tooltip) {

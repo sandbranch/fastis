@@ -10,7 +10,7 @@
 * Gives off zoom_changed signal to tell the user has clicked one of three
 * The signal transmits a Jorts.ZoomType Enum
 */
-public class Jorts.ZoomBox : Granite.Box {
+public class Jorts.ZoomBox : Jorts.Box {
 
     private Gtk.Button zoom_default_button;
     private int _zoom = 100;
@@ -39,7 +39,7 @@ public class Jorts.ZoomBox : Granite.Box {
         //TRANSLATORS: These are displayed on small linked buttons in a menu. User can click them to change zoom
         var zoom_out_button = new Gtk.Button.from_icon_name ("zoom-out-symbolic") {
             action_name = ZoomedWindow.ACTION_PREFIX + ZoomedWindow.ACTION_ZOOM_OUT,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>minus", "<Control>KP_Subtract"},
                 _("Zoom out")
                 )
@@ -47,7 +47,7 @@ public class Jorts.ZoomBox : Granite.Box {
 
         zoom_default_button = new Gtk.Button () {
             action_name = ZoomedWindow.ACTION_PREFIX + ZoomedWindow.ACTION_ZOOM_DEFAULT,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 { "<Control>equal", "<Control>0", "<Control>KP_0" },
                 _("Default zoom level")
                 )
@@ -55,7 +55,7 @@ public class Jorts.ZoomBox : Granite.Box {
 
         var zoom_in_button = new Gtk.Button.from_icon_name ("zoom-in-symbolic") {
             action_name = ZoomedWindow.ACTION_PREFIX + ZoomedWindow.ACTION_ZOOM_IN,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>plus", "<Control>KP_Add"},
                 _("Zoom in")
                 )

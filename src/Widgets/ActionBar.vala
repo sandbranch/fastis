@@ -6,11 +6,11 @@
  */
 
 /**
- * We use Granite.Bin to subclass ActionBar
+ * We use Adw.Bin to subclass ActionBar
  *
  * Everything is kept there but most widgets are public
  */
- public class Jorts.ActionBar : Granite.Bin {
+ public class Jorts.ActionBar : Adw.Bin {
 
     public Gtk.ActionBar actionbar;
     public Gtk.Button list_button;
@@ -36,7 +36,7 @@
             icon_name = "list-add-symbolic",
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>n"},
                 //TRANSLATORS: The 5 next ones are tooltips for buttons. You are not constrained by space
                 _("New sticky note")
@@ -50,7 +50,7 @@
             icon_name = "edit-delete-symbolic",
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control><Shift>w"},
                 _("Delete sticky note")
             ),
@@ -64,7 +64,7 @@
             icon_name = "window-close-symbolic",
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>w"},
                 _("Close sticky note (keeps it, reopen it from the tray)")
             ),
@@ -78,7 +78,7 @@
             icon_name = "view-list-symbolic",
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Shift>F12"},
                 _("Toggle list")
             ),
@@ -92,7 +92,7 @@
             icon_name = Jorts.Utils.random_emote (),
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>period"},
                 _("Insert emoji")
             ),
@@ -106,7 +106,7 @@
             icon_name = "open-menu-symbolic",
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>g", "<Control>o"},
                 _("Preferences for this sticky note")
             ),

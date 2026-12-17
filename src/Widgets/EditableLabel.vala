@@ -8,7 +8,7 @@
 /**
  * A subclass of Gtk.EditableLabel, incorporating some conveniences
  */
-public class Jorts.EditableLabel : Granite.Bin {
+public class Jorts.EditableLabel : Adw.Bin {
 
     private const string STYLE_MONOSPACE = "monospace";
     private Gtk.EditableLabel editablelabel;
@@ -62,7 +62,7 @@ public class Jorts.EditableLabel : Granite.Bin {
             xalign = 0.5f,
             halign = Gtk.Align.CENTER,
             valign = Gtk.Align.CENTER,
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>L"},
                 //TRANSLATORS: Tooltip when a user hovers the title of a sticky note. You are not constrained by space
                 _("Click to edit the title")

@@ -29,7 +29,7 @@ public class Jorts.SettingsBox : Gtk.Box {
         widget.hexpand = true;
         widget.valign = Gtk.Align.CENTER;
 
-        var label = new Granite.HeaderLabel (text) {
+        var label = new Jorts.HeaderLabel (text) {
             mnemonic_widget = widget,
             valign = Gtk.Align.CENTER,  //We need this else labels without descriptions keep a space for it
             hexpand = true,

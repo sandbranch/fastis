@@ -52,7 +52,7 @@ public class Jorts.Popover : Gtk.Popover {
    }
 
     construct {
-        var view = new Granite.Box (VERTICAL, SINGLE) {
+        var view = new Jorts.Box (VERTICAL, SINGLE) {
             margin_top = SPACING_DOUBLE,
             margin_bottom = SPACING_DOUBLE,
             margin_start = SPACING_DOUBLE,

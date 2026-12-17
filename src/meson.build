@@ -14,7 +14,7 @@ config_file = configure_file(
 #================================
 dependencies = [
         dependency('gtk4', version: '>=4.14'),          # Because of working on oldbuntu.  Should be 4.16: var(--prop) css notation for theming
-        dependency('granite-7', version: '>=7.6.0'),    # Version both in appcenter and flathub
+        dependency('libadwaita-1'),                    # sandbranch: instead of granite-7, follow the desktop's style
         dependency('gee-0.8'),
         dependency('gobject-2.0'),
         dependency('json-glib-1.0'),
@@ -32,6 +32,7 @@ sources = files (
     'Objects' / 'ListPrefix.vala',
 
     'Utils' / 'Random.vala',
+    'Utils' / 'Plain.vala',
 
     'Services' / 'RandomBag.vala',
     'Services' / 'Settings.vala',

@@ -35,7 +35,7 @@ public class Jorts.PreferenceWindow : Gtk.Window {
             title_widget = title_label,
             show_title_buttons = false
         };
-        titlebar.add_css_class (Granite.STYLE_CLASS_FLAT);
+        titlebar.add_css_class ("flat");
 
         child = new Gtk.WindowHandle () {
             child = new Jorts.PreferencesView ()

@@ -78,7 +78,7 @@ public class Jorts.Application : Gtk.Application {
         debug ("Jorts Startup…");
         base.startup ();
         Gtk.init ();
-        Granite.init ();
+        Adw.init ();
 
         add_action_entries (ACTION_ENTRIES, this);
         set_accels_for_action (ACTION_PREFIX + ACTION_QUIT, {"<Control>Q"});
@@ -93,23 +93,8 @@ public class Jorts.Application : Gtk.Application {
         var action_restore = lookup_action (Application.ACTION_RESTORE_LAST);
         ((SimpleAction)action_restore).set_enabled (false);
 
-        // Force the eOS icon theme, and set the blueberry as fallback, if for some reason it fails for individual notes
-        unowned var granite_settings = Granite.Settings.get_default ();
-        unowned var gtk_settings = Gtk.Settings.get_default ();
-
-        gtk_settings.gtk_icon_theme_name = "elementary";
-        gtk_settings.gtk_theme_name = DEFAULT_STYLESHEET;
-
-        // Also follow dark if system is dark lIke mY sOul.
-        gtk_settings.gtk_application_prefer_dark_theme = (
-                granite_settings.prefers_color_scheme == DARK
-            );
-
-        granite_settings.notify["prefers-color-scheme"].connect (() => {
-            gtk_settings.gtk_application_prefer_dark_theme = (
-                    granite_settings.prefers_color_scheme == DARK
-                );
-        });
+        // sandbranch: no forced elementary GTK and icon themes. libadwaita follows the
+        // desktop's style and its light/dark preference; the notes keep their own colours.
 
         /* Quit if all sticky notes are closed and preferences arent shown */
         window_removed.connect (check_if_quit);

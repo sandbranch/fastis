@@ -5,7 +5,7 @@
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
  */
 
- public class Jorts.PreferencesView : Granite.Box {
+ public class Jorts.PreferencesView : Jorts.Box {
 
     public Gtk.Button close_button;
 
@@ -17,7 +17,7 @@
     public PreferencesView () {
         Object (
             orientation: Gtk.Orientation.VERTICAL,
-            child_spacing: Granite.Box.Spacing.SINGLE,
+            child_spacing: Jorts.Box.Spacing.SINGLE,
             margin_start: SPACING_DOUBLE,
             margin_end: SPACING_DOUBLE,
             margin_top: SPACING_DOUBLE,
@@ -27,7 +27,7 @@
 
     construct {
         // the box with all the settings
-        var settingsbox = new Granite.Box (VERTICAL, SINGLE) {
+        var settingsbox = new Jorts.Box (VERTICAL, SINGLE) {
             valign = Gtk.Align.START,
             vexpand = true
         };
@@ -99,7 +99,7 @@
         //TRANSLATORS: Button to restore sticky notes the application
         var restore_button = new Gtk.Button () {
             label = _("Restore note"),
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Ctrl>R"},
                 _("Restore the last deleted sticky note")
             ),
@@ -134,7 +134,7 @@
 
         /*************************************************/
         // Bar at the bottom
-        var actionbar = new Granite.Box (HORIZONTAL, HALF) {
+        var actionbar = new Jorts.Box (HORIZONTAL, HALF) {
             valign = Gtk.Align.END,
             margin_top = SPACING_STANDARD,
             hexpand = true,
@@ -151,13 +151,13 @@
             action_name = "window.close",
             width_request = 96,
             label = _("Close"),
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Alt>F4"},
                 _("Close preferences")
             )
         };
 
-        var right_box = new Granite.Box (HORIZONTAL, HALF) {
+        var right_box = new Jorts.Box (HORIZONTAL, HALF) {
             halign = Gtk.Align.END
         };
         right_box.append (restore_button);

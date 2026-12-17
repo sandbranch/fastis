@@ -10,7 +10,7 @@
 * Allows user to switch between normal and monospace font
 * Exposes bool monospace, also sends it via signal
 */
-public class Jorts.MonospaceBox : Granite.Box {
+public class Jorts.MonospaceBox : Jorts.Box {
 
     private Gtk.ToggleButton mono_monospace_toggle;
 
@@ -33,7 +33,7 @@ public class Jorts.MonospaceBox : Granite.Box {
         var mono_default_toggle = new Gtk.ToggleButton () {
             action_name = NoteView.ACTION_PREFIX + NoteView.ACTION_TOGGLE_MONO,
             child = new Gtk.Label (_("Default")),
-            tooltip_markup = Granite.markup_accel_tooltip (
+            tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>m"},
                 _("Use default text font")
             ),
@@ -43,7 +43,7 @@ public class Jorts.MonospaceBox : Granite.Box {
         mono_monospace_toggle = new Gtk.ToggleButton () {
             action_name = NoteView.ACTION_PREFIX + NoteView.ACTION_TOGGLE_MONO,
             child = new Gtk.Label (_("Monospace")),
-                tooltip_markup = Granite.markup_accel_tooltip (
+                tooltip_markup = Jorts.markup_accel_tooltip (
                 {"<Control>m"},
                 _("Use monospaced font")
             )
