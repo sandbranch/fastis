@@ -18,6 +18,8 @@ dependencies = [
         dependency('gee-0.8'),
         dependency('gobject-2.0'),
         dependency('json-glib-1.0'),
+        dependency('libsoup-3.0'),                      # sandbranch: Nextcloud Notes sync
+        dependency('libsecret-1'),                      # sandbranch: app password in the keyring
         meson.get_compiler('vala').find_library('posix'),     # sandbranch: getpid for the tray icon's bus name
     ]
 
@@ -42,6 +44,7 @@ sources = files (
     'Services' / 'ColorController.vala',
     'Services' / 'TrayIcon.vala',
     'Services' / 'Positions.vala',
+    'Services' / 'NextcloudSync.vala',
 
     'Widgets' / 'EditableLabel.vala',
     'Widgets' / 'HyperTextView.vala',

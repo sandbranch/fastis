@@ -56,6 +56,12 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
      * window positions, so the fastis-positions GNOME Shell extension reports and applies them.
      */
     public string note_id;     // sandbranch: names the note's .md file
+
+    // sandbranch: Nextcloud sync state, see NoteData
+    public int64 nc_id = 0;
+    public string nc_etag = "";
+    public string nc_base = "";
+    public string nc_title_base = "";
     public int pos_x = -1;
     public int pos_y = -1;
 
@@ -96,6 +102,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         );
         last_active = notedata.last_active;
         note_id = notedata.id;
+        nc_id = notedata.nc_id;
+        nc_etag = notedata.nc_etag;
+        nc_base = notedata.nc_base;
+        nc_title_base = notedata.nc_title_base;
         pos_x = notedata.x;
         pos_y = notedata.y;
     }
@@ -221,6 +231,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
         var data = new NoteData () {
             id = note_id,
+            nc_id = this.nc_id,
+            nc_etag = this.nc_etag,
+            nc_base = this.nc_base,
+            nc_title_base = this.nc_title_base,
             title = note_title,
             content = note_content,
             theme = note_theme,

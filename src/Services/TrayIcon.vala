@@ -48,6 +48,9 @@ public class Jorts.TrayIcon : Object {
         Bus.watch_name_on_connection (connection, WATCHER, BusNameWatcherFlags.NONE, register_with_watcher);
 
         Application.note_manager.notes_changed.connect (queue_rebuild);
+        if (Application.sync != null) {
+            Application.sync.status_changed.connect (queue_rebuild);
+        }
         rebuild ();
     }
 
@@ -105,9 +108,26 @@ public class Jorts.TrayIcon : Object {
         }
 
         entries.add (new TrayMenu.Entry.separator (TrayMenu.ID_SEP2));
+
+        // Options: Nextcloud sync status and preferences
+        var sync = Application.sync;
+        if (sync != null && sync.configured ()) {
+            entries.add (new TrayMenu.Entry.action (TrayMenu.ID_SYNC_STATUS, sync_status (sync), false));
+            entries.add (new TrayMenu.Entry.action (TrayMenu.ID_SYNC_NOW, _("Sync now"), !sync.busy));
+        }
+        entries.add (new TrayMenu.Entry.action (TrayMenu.ID_PREFERENCES, _("Preferences…"), true));
+        entries.add (new TrayMenu.Entry.separator (TrayMenu.ID_SEP3));
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_QUIT, _("Quit"), true));
 
         menu.set_entries (entries);
+    }
+
+    private static string sync_status (NextcloudSync sync) {
+        if (sync.busy) {return _("Syncing with Nextcloud…");}
+        if (sync.last_error != null) {return _("Not synced: %s").printf (sync.last_error);}
+        if (sync.last_sync == 0) {return _("Not synced yet");}
+        var time = new DateTime.from_unix_local (sync.last_sync);
+        return _("Synced with Nextcloud at %s").printf (time.format ("%H:%M"));
     }
 
     private void on_clicked (TrayMenu.Entry entry) {
@@ -119,6 +139,8 @@ public class Jorts.TrayIcon : Object {
             case TrayMenu.ID_HIDE_ALL: manager.hide_all (); break;
             case TrayMenu.ID_NEW: manager.new_note (); break;
             case TrayMenu.ID_QUIT: app.activate_action (Application.ACTION_QUIT, null); break;
+            case TrayMenu.ID_SYNC_NOW: Application.sync.sync_now (); break;
+            case TrayMenu.ID_PREFERENCES: app.activate_action (Application.ACTION_SHOW_PREFERENCES, null); break;
             default:
                 // The note may have been deleted since the menu was built
                 if (entry.note != null && manager.open_notes.contains (entry.note)) {
@@ -197,6 +219,10 @@ public class Jorts.TrayMenu : Object {
     public const int ID_SEP1 = 4;
     public const int ID_SEP2 = 5;
     public const int ID_QUIT = 6;
+    public const int ID_SYNC_STATUS = 7;
+    public const int ID_SYNC_NOW = 8;
+    public const int ID_PREFERENCES = 9;
+    public const int ID_SEP3 = 10;
     public const int ID_NOTES = 100;
 
     public class Entry : Object {

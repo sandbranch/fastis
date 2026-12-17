@@ -29,5 +29,20 @@
 			<summary>Autostart the app</summary>
 			<description>Cannot read systems flag, so may desync if user does shit</description>
 		</key>
+		<key name="nc-server" type="s">
+			<default>''</default>
+			<summary>Nextcloud server</summary>
+			<description>Address of the Nextcloud server to sync sticky notes with (Notes app). Empty: no sync.</description>
+		</key>
+		<key name="nc-user" type="s">
+			<default>''</default>
+			<summary>Nextcloud user</summary>
+			<description>User name on the Nextcloud server. The app password is kept in the keyring.</description>
+		</key>
+		<key name="nc-category" type="s">
+			<default>'Stickies'</default>
+			<summary>Nextcloud Notes category</summary>
+			<description>The notes in this category (a folder under Notes) are the sticky notes.</description>
+		</key>
 	</schema>
 </schemalist>

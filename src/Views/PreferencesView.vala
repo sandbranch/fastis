@@ -75,6 +75,12 @@
 
 
         /***********************************************/
+        /*      sandbranch: Nextcloud Notes sync       */
+        /***********************************************/
+        settingsbox.append (nextcloud_section ());
+
+
+        /***********************************************/
         /*               Restore_last                  */
         /***********************************************/
 
@@ -146,5 +152,83 @@
 
     private void handle_toggle_autostart () {
         autostart.set_enabled (autostart_toggle.active);
+    }
+
+    /**
+     * sandbranch: the Nextcloud account. The app password goes to the keyring, the rest to
+     * settings. Connect checks the login and the Notes app, then syncs.
+     */
+    private Gtk.Widget nextcloud_section () {
+        var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {margin_top = 12};
+
+        var heading = new Gtk.Label (_("Sync with Nextcloud Notes")) {xalign = 0};
+        heading.add_css_class ("heading");
+        box.append (heading);
+
+        var explain = new Gtk.Label (_("The notes in one category of Nextcloud Notes are your sticky notes. Colours, sizes and positions stay on this computer. Create an app password in Nextcloud under Settings, Security.")) {
+            xalign = 0, wrap = true, max_width_chars = 50
+        };
+        explain.add_css_class ("dim-label");
+        box.append (explain);
+
+        var grid = new Gtk.Grid () {row_spacing = 6, column_spacing = 12, margin_top = 6};
+        var server = new Gtk.Entry () {hexpand = true, placeholder_text = "https://cloud.example.com"};
+        var user = new Gtk.Entry () {hexpand = true};
+        var password = new Gtk.PasswordEntry () {hexpand = true, show_peek_icon = true};
+        var category = new Gtk.Entry () {hexpand = true};
+        server.text = Application.settings.get_string (NextcloudSync.KEY_SERVER);
+        user.text = Application.settings.get_string (NextcloudSync.KEY_USER);
+        category.text = NextcloudSync.category ();
+        if (NextcloudSync.password () != null) {
+            password.placeholder_text = _("(saved in the keyring)");
+        }
+
+        string[] labels = {_("Server"), _("User"), _("App password"), _("Category")};
+        Gtk.Widget[] fields = {server, user, password, category};
+        for (int i = 0; i < labels.length; i++) {
+            grid.attach (new Gtk.Label (labels[i]) {xalign = 1}, 0, i);
+            grid.attach (fields[i], 1, i);
+        }
+        box.append (grid);
+
+        var status = new Gtk.Label ("") {xalign = 0, wrap = true, max_width_chars = 50};
+        status.add_css_class ("dim-label");
+        var connect = new Gtk.Button.with_label (_("Connect")) {halign = Gtk.Align.END};
+        connect.add_css_class ("suggested-action");
+        var row = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12);
+        status.hexpand = true;
+        row.append (status);
+        row.append (connect);
+        box.append (row);
+
+        connect.clicked.connect (() => {
+            Application.settings.set_string (NextcloudSync.KEY_SERVER, server.text.strip ());
+            Application.settings.set_string (NextcloudSync.KEY_USER, user.text.strip ());
+            Application.settings.set_string (NextcloudSync.KEY_CATEGORY, category.text.strip ());
+            if (password.text != "") {
+                try {
+                    NextcloudSync.store_password (password.text);
+                    password.text = "";
+                    password.placeholder_text = _("(saved in the keyring)");
+                } catch (Error e) {
+                    status.label = _("Could not save the app password in the keyring: %s").printf (e.message);
+                    return;
+                }
+            }
+            status.label = _("Connecting…");
+            connect.sensitive = false;
+            Application.sync.test_connection.begin ((obj, res) => {
+                var problem = Application.sync.test_connection.end (res);
+                connect.sensitive = true;
+                if (problem == null) {
+                    status.label = _("Connected. Notes in \"%s\" are synced.").printf (NextcloudSync.category ());
+                    Application.sync.sync_now ();
+                } else {
+                    status.label = problem;
+                }
+            });
+        });
+
+        return box;
     }
 }

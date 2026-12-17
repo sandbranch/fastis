@@ -24,6 +24,7 @@ public class Jorts.Application : Gtk.Application {
     public static Jorts.NoteManager note_manager;
     private static Jorts.PreferenceWindow preferences;
     private Jorts.TrayIcon? tray_icon = null;    // sandbranch
+    public static Jorts.NextcloudSync? sync = null;   // sandbranch
     private bool started = false;                // sandbranch: the first activate opens notes as saved
 
     // Used for commandline option handling
@@ -128,6 +129,9 @@ public class Jorts.Application : Gtk.Application {
         }
 
         note_manager.init ();
+
+        // sandbranch: Nextcloud Notes sync (does nothing until an account is set)
+        sync = new Jorts.NextcloudSync ();
 
         // sandbranch: tray icon (show/hide all, new note, recent notes)
         if (get_dbus_connection () != null) {

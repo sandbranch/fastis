@@ -1,0 +1,468 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-FileCopyrightText:  2026 sandbranch
+ */
+
+/**
+ * sandbranch: two-way sync of sticky notes with Nextcloud Notes (API v1).
+ *
+ * The notes in one Nextcloud category (default "Stickies") are the stickies. Each sticky
+ * remembers its Nextcloud id, the server's etag, and its text and title as last synced
+ * (nc_base, nc_title_base), so a sync round can tell who changed what:
+ *
+ *   changed only on the server   take the server's version
+ *   changed only here            upload it (PUT with If-Match: etag)
+ *   changed on both sides        keep ours and upload it; the server's version becomes a
+ *                                separate "(conflict)" sticky, so nothing is lost
+ *   new on the server            a new sticky
+ *   new here                     created on the server, in the category
+ *   gone from the server         removed here, unless edited since the last sync (then
+ *                                uploaded again)
+ *   deleted here                 deleted on the server (remembered while offline)
+ *
+ * Colour, size, position and hidden stay on this computer. Only the category's notes are
+ * ever read or written.
+ *
+ * The app password lives in the keyring (libsecret). FASTIS_NC_PASSWORD overrides it, for
+ * tests without a keyring.
+ */
+public class Jorts.NextcloudSync : Object {
+
+    const string API = "/index.php/apps/notes/api/v1";
+    const uint PERIOD_SECONDS = 60;
+    const uint PUSH_DELAY_MS = 3000;
+    const string STATE_FILE = "sync.json";
+
+    public const string KEY_SERVER = "nc-server";
+    public const string KEY_USER = "nc-user";
+    public const string KEY_CATEGORY = "nc-category";
+
+    /**
+     * Something the tray and preferences show changed: last sync time or error
+     */
+    public signal void status_changed ();
+
+    public int64 last_sync { get; private set; default = 0; }   // unix time, 0 = never
+    public string? last_error { get; private set; default = null; }
+    public bool busy { get; private set; default = false; }
+
+    private Soup.Session session;
+    private bool again = false;
+    private bool own_save = false;  // saves made by sync itself must not start another sync
+    private uint push_id = 0;
+    private string list_etag = "";
+    private Gee.HashSet<string> pending_deletes;   // Nextcloud note ids, as text
+    private string state_path;
+
+    private static Secret.Schema? _schema = null;
+    private static unowned Secret.Schema schema () {
+        if (_schema == null) {
+            _schema = new Secret.Schema (APP_ID + ".Nextcloud", Secret.SchemaFlags.NONE,
+                "server", Secret.SchemaAttributeType.STRING,
+                "user", Secret.SchemaAttributeType.STRING);
+        }
+        return _schema;
+    }
+
+    public NextcloudSync () {
+        session = new Soup.Session () {
+            user_agent = "Fastis/" + APP_VERSION,
+            timeout = 30
+        };
+        pending_deletes = new Gee.HashSet<string> ();
+        state_path = Path.build_filename (Environment.get_user_data_dir (), APP_ID, STATE_FILE);
+        load_state ();
+
+        var manager = Application.note_manager;
+        manager.saved.connect (queue_push);
+        manager.deleted_from_server.connect ((id) => {
+            pending_deletes.add (id.to_string ());
+            save_state ();
+            queue_push ();
+        });
+
+        Timeout.add_seconds (PERIOD_SECONDS, () => {
+            sync.begin ();
+            return Source.CONTINUE;
+        });
+        Idle.add (() => {sync.begin (); return Source.REMOVE;});
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Account                                                             */
+    /* ------------------------------------------------------------------ */
+
+    public static string server () {
+        var s = Application.settings.get_string (KEY_SERVER).strip ();
+        while (s.has_suffix ("/")) {s = s.substring (0, s.length - 1);}
+        if (s != "" && !s.has_prefix ("http://") && !s.has_prefix ("https://")) {
+            s = "https://" + s;
+        }
+        return s;
+    }
+
+    public static string user () {
+        return Application.settings.get_string (KEY_USER).strip ();
+    }
+
+    public static string category () {
+        var c = Application.settings.get_string (KEY_CATEGORY).strip ();
+        return c == "" ? "Stickies" : c;
+    }
+
+    public static string? password () {
+        var env = Environment.get_variable ("FASTIS_NC_PASSWORD");
+        if (env != null && env != "") {return env;}
+        if (server () == "" || user () == "") {return null;}
+        try {
+            return Secret.password_lookup_sync (schema (), null, "server", server (), "user", user ());
+        } catch (Error e) {
+            warning ("Keyring: %s", e.message);
+            return null;
+        }
+    }
+
+    public static void store_password (string password) throws Error {
+        Secret.password_store_sync (schema (), Secret.COLLECTION_DEFAULT,
+            "%s Nextcloud (%s)".printf (NICENAME, server ()), password, null,
+            "server", server (), "user", user ());
+    }
+
+    public static void forget_password () {
+        try {
+            Secret.password_clear_sync (schema (), null, "server", server (), "user", user ());
+        } catch (Error e) {}
+    }
+
+    public bool configured () {
+        return server () != "" && user () != "" && password () != null;
+    }
+
+    /**
+     * Checks the account: logs in and asks for the Notes app's API versions.
+     * Returns null when it works, or what went wrong.
+     */
+    public async string? test_connection () {
+        if (!configured ()) {return _("Server, user and app password are needed");}
+        try {
+            var msg = request ("GET", server () + "/ocs/v2.php/cloud/capabilities?format=json", null);
+            msg.request_headers.append ("OCS-APIRequest", "true");
+            var bytes = yield send (msg);
+            if (msg.status_code == 401) {return _("The server refused the user name or app password");}
+            if (msg.status_code != 200) {return _("The server answered %u").printf (msg.status_code);}
+            var parser = new Json.Parser ();
+            parser.load_from_data ((string) bytes.get_data (), (ssize_t) bytes.get_size ());
+            var caps = parser.get_root ().get_object ().get_object_member ("ocs")
+                .get_object_member ("data").get_object_member ("capabilities");
+            if (!caps.has_member ("notes")) {return _("The Notes app is not installed on this server");}
+            foreach (var v in caps.get_object_member ("notes").get_array_member ("api_version").get_elements ()) {
+                if (v.get_string ().has_prefix ("1.")) {return null;}
+            }
+            return _("This Notes app has no API version 1");
+        } catch (Error e) {
+            return e.message;
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Sync                                                                */
+    /* ------------------------------------------------------------------ */
+
+    private void queue_push () {
+        if (own_save) {return;}
+        if (push_id != 0) {Source.remove (push_id);}
+        push_id = Timeout.add (PUSH_DELAY_MS, () => {
+            push_id = 0;
+            sync.begin ();
+            return Source.REMOVE;
+        });
+    }
+
+    public void sync_now () {
+        sync.begin ();
+    }
+
+    private class Remote {
+        public int64 id;
+        public string etag;
+        public string title;
+        public string content;
+
+        public Remote.from_json (Json.Object o) {
+            id = o.get_int_member ("id");
+            etag = o.get_string_member_with_default ("etag", "");
+            title = o.get_string_member_with_default ("title", "");
+            content = o.get_string_member_with_default ("content", "");
+        }
+    }
+
+    public async void sync () {
+        if (busy) {again = true; return;}
+        if (!configured ()) {return;}
+        busy = true;
+        status_changed ();
+
+        try {
+            yield sync_round ();
+            last_error = null;
+            last_sync = GLib.get_real_time () / 1000000;
+        } catch (Error e) {
+            last_error = e.message;
+            debug ("Sync failed: %s", e.message);
+        }
+
+        busy = false;
+        status_changed ();
+        if (again) {
+            again = false;
+            sync.begin ();
+        }
+    }
+
+    private async void sync_round () throws Error {
+        var manager = Application.note_manager;
+
+        // Deletions made here, also while offline
+        foreach (var id in pending_deletes.to_array ()) {
+            var msg = request ("DELETE", notes_url ("/" + id), null);
+            yield send (msg);
+            if (msg.status_code == 200 || msg.status_code == 404) {
+                pending_deletes.remove (id);
+            } else {
+                throw new IOError.FAILED (_("Deleting a note on the server failed (%u)"), msg.status_code);
+            }
+        }
+        save_state ();
+
+        // The category's notes; 304 means nothing changed on the server
+        var list = request ("GET", notes_url ("?category=" + Uri.escape_string (category (), null, true)), null);
+        if (list_etag != "") {list.request_headers.append ("If-None-Match", list_etag);}
+        var list_bytes = yield send (list);
+        check (list, _("Reading notes"));
+
+        Gee.HashMap<string, Remote>? remote = null;     // by Nextcloud id, as text
+        if (list.status_code != 304) {
+            remote = new Gee.HashMap<string, Remote> ();
+            foreach (var element in parse_array (list_bytes).get_elements ()) {
+                var r = new Remote.from_json (element.get_object ());
+                remote[r.id.to_string ()] = r;
+            }
+        }
+
+        var matched = new Gee.HashSet<string> ();
+        var notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
+        notes.add_all (manager.open_notes);
+
+        foreach (unowned var note in notes) {
+            if (!manager.open_notes.contains (note)) {continue;}
+            var content = note.note_content;
+            var title = note.note_title;
+
+            if (note.nc_id == 0) {
+                yield create_remote (note, title, content);
+                continue;
+            }
+
+            Remote? r = remote != null ? remote[note.nc_id.to_string ()] : null;
+            if (r != null) {matched.add (note.nc_id.to_string ());}
+            bool local_changed = content != note.nc_base || title != note.nc_title_base;
+
+            if (remote != null && r == null) {
+                // Gone from the server
+                if (local_changed) {
+                    note.nc_id = 0;
+                    yield create_remote (note, title, content);
+                } else {
+                    manager.delete_note (note, false);
+                }
+                continue;
+            }
+
+            bool remote_changed = r != null && r.etag != note.nc_etag;
+
+            if (remote_changed && !local_changed) {
+                apply_remote (note, r);
+            } else if (local_changed && !remote_changed) {
+                yield update_remote (note, title, content);
+            } else if (local_changed && remote_changed) {
+                if (r.content == content && r.title == title) {
+                    mark_synced (note, r.etag, title, content);
+                } else {
+                    yield keep_both (note, r, title, content);
+                }
+            }
+        }
+
+        // New on the server
+        if (remote != null) {
+            foreach (var r in remote.values) {
+                if (matched.contains (r.id.to_string ())) {continue;}
+                bool known = false;
+                foreach (unowned var note in manager.open_notes) {
+                    if (note.nc_id == r.id) {known = true; break;}
+                }
+                if (known) {continue;}
+                var data = new NoteData ();
+                data.title = r.title;
+                data.content = r.content;
+                data.nc_id = r.id;
+                data.nc_etag = r.etag;
+                data.nc_base = r.content;
+                data.nc_title_base = r.title;
+                manager.create_note (data);
+            }
+            var etag = list.response_headers.get_one ("ETag");
+            list_etag = etag ?? "";
+        }
+
+        own_save = true;
+        manager.immediately_save ();
+        own_save = false;
+        save_state ();
+    }
+
+    private async void create_remote (StickyNoteWindow note, string title, string content) throws Error {
+        var body = new Json.Object ();
+        body.set_string_member ("title", title);
+        body.set_string_member ("content", content);
+        body.set_string_member ("category", category ());
+        var msg = request ("POST", notes_url (""), body);
+        var bytes = yield send (msg);
+        check (msg, _("Creating a note"));
+        var r = new Remote.from_json (parse_object (bytes));
+        note.nc_id = r.id;
+        // The server may adjust the title, for example to keep file names unique
+        if (r.title != title) {note.note_title = r.title;}
+        mark_synced (note, r.etag, r.title, content);
+        list_etag = "";
+    }
+
+    private async void update_remote (StickyNoteWindow note, string title, string content) throws Error {
+        var body = new Json.Object ();
+        body.set_string_member ("title", title);
+        body.set_string_member ("content", content);
+        var msg = request ("PUT", notes_url ("/%lld".printf (note.nc_id)), body);
+        msg.request_headers.append ("If-Match", "\"%s\"".printf (note.nc_etag));
+        var bytes = yield send (msg);
+
+        if (msg.status_code == 412) {
+            // Changed on the server meanwhile: the answer is the server's version
+            yield keep_both (note, new Remote.from_json (parse_object (bytes)), title, content);
+            return;
+        }
+        if (msg.status_code == 404) {
+            note.nc_id = 0;
+            yield create_remote (note, title, content);
+            return;
+        }
+        check (msg, _("Saving a note"));
+        var r = new Remote.from_json (parse_object (bytes));
+        if (r.title != title) {note.note_title = r.title;}
+        mark_synced (note, r.etag, r.title, content);
+        list_etag = "";
+    }
+
+    /**
+     * Both sides changed: the server's version becomes its own "(conflict)" sticky, ours is
+     * uploaded over it. Both versions survive, here and on Nextcloud.
+     */
+    private async void keep_both (StickyNoteWindow note, Remote r, string title, string content) throws Error {
+        var copy = new NoteData ();
+        copy.title = _("%s (conflict)").printf (r.title);
+        copy.content = r.content;
+        copy.theme = note.note_theme;
+        Application.note_manager.create_note (copy);
+
+        note.nc_etag = r.etag;
+        yield update_remote (note, title, content);
+    }
+
+    private void apply_remote (StickyNoteWindow note, Remote r) {
+        if (note.note_title != r.title) {note.note_title = r.title;}
+        if (note.note_content != r.content) {note.note_content = r.content;}
+        mark_synced (note, r.etag, r.title, r.content);
+    }
+
+    private void mark_synced (StickyNoteWindow note, string etag, string title, string content) {
+        note.nc_etag = etag;
+        note.nc_base = content;
+        note.nc_title_base = title;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* HTTP and state                                                      */
+    /* ------------------------------------------------------------------ */
+
+    private async Bytes send (Soup.Message msg) throws Error {
+        var bytes = yield session.send_and_read_async (msg, Priority.DEFAULT, null);
+        debug ("%s %s -> %u", msg.method, msg.uri.get_path (), msg.status_code);
+        return bytes;
+    }
+
+    private string notes_url (string rest) {
+        return server () + API + "/notes" + rest;
+    }
+
+    private Soup.Message request (string method, string url, Json.Object? body) {
+        var msg = new Soup.Message (method, url);
+        var auth = Base64.encode ("%s:%s".printf (user (), password () ?? "").data);
+        msg.request_headers.append ("Authorization", "Basic " + auth);
+        msg.request_headers.append ("Accept", "application/json");
+        if (body != null) {
+            var node = new Json.Node (Json.NodeType.OBJECT);
+            node.set_object (body);
+            var generator = new Json.Generator ();
+            generator.set_root (node);
+            msg.set_request_body_from_bytes ("application/json", new Bytes (generator.to_data (null).data));
+        }
+        return msg;
+    }
+
+    private void check (Soup.Message msg, string what) throws Error {
+        var code = msg.status_code;
+        if (code == 200 || code == 304) {return;}
+        if (code == 0) {throw new IOError.NETWORK_UNREACHABLE (_("%s: no connection to the server"), what);}
+        if (code == 401) {throw new IOError.PERMISSION_DENIED (_("%s: the server refused the app password"), what);}
+        throw new IOError.FAILED (_("%s: the server answered %u"), what, code);
+    }
+
+    private Json.Array parse_array (Bytes bytes) throws Error {
+        var parser = new Json.Parser ();
+        parser.load_from_data ((string) bytes.get_data (), (ssize_t) bytes.get_size ());
+        return parser.get_root ().get_array ();
+    }
+
+    private Json.Object parse_object (Bytes bytes) throws Error {
+        var parser = new Json.Parser ();
+        parser.load_from_data ((string) bytes.get_data (), (ssize_t) bytes.get_size ());
+        return parser.get_root ().get_object ();
+    }
+
+    private void load_state () {
+        try {
+            var parser = new Json.Parser ();
+            parser.load_from_file (state_path);
+            var o = parser.get_root ().get_object ();
+            foreach (var v in o.get_array_member ("pending_deletes").get_elements ()) {
+                pending_deletes.add (v.get_int ().to_string ());
+            }
+        } catch (Error e) {}
+    }
+
+    private void save_state () {
+        var o = new Json.Object ();
+        var a = new Json.Array ();
+        foreach (var id in pending_deletes) {a.add_int_element (int64.parse (id));}
+        o.set_array_member ("pending_deletes", a);
+        var node = new Json.Node (Json.NodeType.OBJECT);
+        node.set_object (o);
+        var generator = new Json.Generator ();
+        generator.set_root (node);
+        try {
+            DirUtils.create_with_parents (Path.get_dirname (state_path), 0700);
+            FileUtils.set_contents (state_path, generator.to_data (null));
+        } catch (Error e) {
+            warning ("Sync state: %s", e.message);
+        }
+    }
+}

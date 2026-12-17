@@ -72,7 +72,7 @@ public class Jorts.NoteManager : Object {
      *
      * @param optionally a {@link Jorts.NoteData} to make into a sticky note
      */
-    public void create_note (NoteData? data = null) {
+    public StickyNoteWindow create_note (NoteData? data = null) {
         debug ("Lets do a note");
         Jorts.StickyNoteWindow note;
         Gtk.Application app = ((Gtk.Application) GLib.Application.get_default ());
@@ -104,6 +104,7 @@ public class Jorts.NoteManager : Object {
             note.present ();
         }
         notes_changed ();
+        return note;
     }
 
     /**
@@ -163,7 +164,21 @@ public class Jorts.NoteManager : Object {
     /**
      * Delete a note by remove it from the active list and closing its window
      */
-    public void delete_note (StickyNoteWindow note) {
+    /**
+     * sandbranch: emitted after every save, so sync can push soon after an edit
+     */
+    public signal void saved ();
+
+    /**
+     * sandbranch: a deleted note that was on Nextcloud is deleted there too
+     */
+    public signal void deleted_from_server (int64 nc_id);
+
+    public void delete_note (StickyNoteWindow note, bool also_on_server = true) {
+        if (also_on_server && note.nc_id > 0) {
+            deleted_from_server (note.nc_id);
+        }
+
         //debug ("Removing a note…");
 
         last_deleted = note.packaged ();
@@ -213,6 +228,7 @@ public class Jorts.NoteManager : Object {
         };
 
         storage.save (array);
+        saved ();
     }
 
     public void new_note () {
@@ -228,6 +244,9 @@ public class Jorts.NoteManager : Object {
         }
 
         last_deleted.hidden = false;
+        // sandbranch: its Nextcloud copy was deleted with it, so upload it as a new note
+        last_deleted.nc_id = 0;
+        last_deleted.nc_etag = "";
         create_note (last_deleted);
 
         var action_restore = application.lookup_action (Application.ACTION_RESTORE_LAST);

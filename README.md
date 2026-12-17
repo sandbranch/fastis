@@ -14,13 +14,24 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
 - Start at login through a plain XDG autostart entry.
 - Linux only, packaged as a .deb (see `sandbranch/fastis-debs`).
 
-Planned: notes as Markdown, a fold-out formatting row, and sync with
-Nextcloud Notes (one category of notes shown as stickies).
+- Notes are Markdown: one `.md` file per note.
+- Two-way sync with Nextcloud Notes (Preferences): the notes in one category
+  (default `Stickies`) are the sticky notes. Colour, size and position stay on
+  each computer. If a note was changed on both sides, both versions are kept.
 
-App ID `io.github.sandbranch.Fastis`. Notes are kept in
-`~/.local/share/io.github.sandbranch.Fastis/saved_state.json`; on first start,
-notes from Jorts (`page.codeberg.elly_code.jorts`, .deb or Flatpak) are copied
-over if Fästis has none yet.
+Planned: Markdown shown formatted, and a fold-out formatting row.
+
+App ID `io.github.sandbranch.Fastis`. Files, in
+`~/.local/share/io.github.sandbranch.Fastis/`:
+
+- `notes/<id>.md`: the text of each note. Deleted notes move to `notes/deleted/`.
+- `state.json`: title, colour, size, position and sync state of each note.
+- `sync.json`: deletions not yet sent to Nextcloud (while offline).
+
+The Nextcloud app password is kept in the keyring. On first start, notes from
+Jorts (`page.codeberg.elly_code.jorts`, .deb or Flatpak) are copied over if
+Fästis has none yet, and converted to Markdown; Jorts' file is kept as
+`saved_state.json.jorts-backup`.
 
 ## Building
 
@@ -30,7 +41,11 @@ ninja -C build
 meson test -C build
 ```
 
-Needs valac, GTK 4, libadwaita 1, libgee 0.8 and json-glib.
+Needs valac, GTK 4, libadwaita 1, libgee 0.8, json-glib, libsoup 3 and
+libsecret.
+
+`fastis-debs/test-sync` tests the sync end to end against a throwaway
+Nextcloud in docker.
 
 ## Branches
 

@@ -27,6 +27,12 @@ public class Jorts.NoteData {
     public int height;
     public bool hidden;         // sandbranch: closed (hidden) but kept, not deleted
     public int64 last_active;   // sandbranch: unix time the note was last focused or edited
+    // sandbranch: Nextcloud Notes sync. nc_id 0 = not on the server yet. nc_base and
+    // nc_title_base are the text and title as last synced, to tell local from remote edits.
+    public int64 nc_id;
+    public string nc_etag;
+    public string nc_base;
+    public string nc_title_base;
     public int x;               // sandbranch: last position on screen, -1 if unknown. Set and
     public int y;               // applied by the fastis-positions GNOME Shell extension
 
@@ -44,6 +50,10 @@ public class Jorts.NoteData {
         last_active = GLib.get_real_time () / 1000000;
         x = -1;
         y = -1;
+        nc_id = 0;
+        nc_etag = "";
+        nc_base = "";
+        nc_title_base = "";
     }    
 
     /**
@@ -68,6 +78,10 @@ public class Jorts.NoteData {
         last_active = node.get_int_member_with_default ("last_active", 0);
         x           = (int)node.get_int_member_with_default ("x", -1);
         y           = (int)node.get_int_member_with_default ("y", -1);
+        nc_id       = node.get_int_member_with_default ("nc_id", 0);
+        nc_etag     = node.get_string_member_with_default ("nc_etag", "");
+        nc_base     = node.get_string_member_with_default ("nc_base", "");
+        nc_title_base = node.get_string_member_with_default ("nc_title_base", "");
     }
 
     /**
@@ -102,6 +116,14 @@ public class Jorts.NoteData {
         builder.add_int_value (x);
         builder.set_member_name ("y");
         builder.add_int_value (y);
+        builder.set_member_name ("nc_id");
+        builder.add_int_value (nc_id);
+        builder.set_member_name ("nc_etag");
+        builder.add_string_value (nc_etag);
+        builder.set_member_name ("nc_base");
+        builder.add_string_value (nc_base);
+        builder.set_member_name ("nc_title_base");
+        builder.add_string_value (nc_title_base);
         builder.end_object ();
 
         return builder.get_root ().get_object ();
