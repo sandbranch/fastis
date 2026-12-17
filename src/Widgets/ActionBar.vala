@@ -185,8 +185,8 @@
      * If user leaves list prefix blank, then they dont need the button.
      */
     private void on_prefix_changed () {
-        var is_disabled = Application.settings.get_enum (KEY_LIST) == ListPrefix.DISABLED;
-        list_button.visible = !is_disabled;
+        // sandbranch: lists are Markdown, the list button is always there
+        list_button.visible = true;
     }
 
     ~ActionBar () {

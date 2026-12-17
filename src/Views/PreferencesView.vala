@@ -34,23 +34,7 @@
         /*               lists                 */
         /***************************************/
 
-        var list_dropdown = new Gtk.DropDown.from_strings (ListPrefix.all_dropdown ()) {
-            halign = Gtk.Align.END,
-            hexpand = false,
-            valign = Gtk.Align.CENTER
-        };
-
-        list_dropdown.selected = Application.settings.get_enum (KEY_LIST);
-        list_dropdown.notify["selected"].connect (() => {
-            Application.settings.set_enum (KEY_LIST, (int)list_dropdown.selected);
-        });
-
-        var lists_box = new SettingsBox (
-            _("List item prefix"),
-            null, //_("If disabled, the toggle list button will be hidden"),
-            list_dropdown);
-
-        settingsbox.append (lists_box);
+        // sandbranch: no list prefix setting, lists are Markdown ("- ")
 
 
         /*************************************************/

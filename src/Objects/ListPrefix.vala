@@ -36,14 +36,8 @@ public enum Jorts.ListPrefix {
      * Character representation to be used
      */
     public string to_string () {
-        switch (this) {
-            case 0: return "";
-            case 1: return " • ";
-            case 2: return " - ";
-            case 3: return " ~ ";
-            case 4: return " . ";
-            default: return " • ";
-        }
+        // sandbranch: notes are Markdown, so a list item is always "- "
+        return "- ";
     }
 
     /**

@@ -55,6 +55,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
      * sandbranch: last position on screen (-1 if unknown). Wayland gives apps no say over
      * window positions, so the fastis-positions GNOME Shell extension reports and applies them.
      */
+    public string note_id;     // sandbranch: names the note's .md file
     public int pos_x = -1;
     public int pos_y = -1;
 
@@ -94,6 +95,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
             default_height: notedata.height
         );
         last_active = notedata.last_active;
+        note_id = notedata.id;
         pos_x = notedata.x;
         pos_y = notedata.y;
     }
@@ -218,6 +220,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         get_default_size (out this_width, out this_height);
 
         var data = new NoteData () {
+            id = note_id,
             title = note_title,
             content = note_content,
             theme = note_theme,

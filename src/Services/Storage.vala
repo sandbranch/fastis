@@ -70,46 +70,160 @@ public class Jorts.Storage : Object {
         }
     }
 
-    /**
-     * Converts a Json.Node into a string and take care of saving it
+    /*
+     * sandbranch: notes are Markdown files now.
+     *
+     *   <datadir>/notes/<id>.md     the text of each note, nothing else (what a Nextcloud
+     *                               note's content is, so syncing only moves these files)
+     *   <datadir>/state.json        everything else per note: id, title, colour, zoom,
+     *                               size, position, hidden, last used
+     *   <datadir>/notes/deleted/    deleted notes are moved here, never thrown away
+     *
+     * The old single saved_state.json (Jorts) is converted once and kept as
+     * saved_state.json.jorts-backup.
      */
-    public void save (Json.Array json_data) {
-        ensure_datadir ();
-        debug ("Writing %u elements (Should be same number as sticky notes)", json_data.get_length ());
+    private const string NOTES_DIR = "notes";
+    private const string STATE_FILE = "state.json";
+    private const string BACKUP_SUFFIX = ".jorts-backup";
 
-        try {
-            var generator = new Json.Generator ();
-            var node = new Json.Node (Json.NodeType.ARRAY);
-            node.set_array (json_data);
-            generator.set_root (node);
-            generator.to_file (storage_file_path);
+    // What each note's .md file held when last read or written, to write only changes
+    private Gee.HashMap<string, string> written = new Gee.HashMap<string, string> ();
 
-        } catch (Error e) {
-            warning ("Failed to save notes %s", e.message);
-        }
+    private string notes_path () {
+        return Path.build_filename (datadir.get_path (), NOTES_DIR);
+    }
 
-        debug ("\n (%u notes saved)", json_data.get_length ());
+    private string md_path (string id) {
+        return Path.build_filename (notes_path (), id + ".md");
+    }
+
+    private string state_path () {
+        return Path.build_filename (datadir.get_path (), STATE_FILE);
     }
 
     /**
-     * Grab from storage, into a Json.Node we can parse. Insist if necessary
+     * Old list prefixes (" • ", " - ", " ~ ", " . ") become Markdown list items ("- ")
      */
-    public Json.Array load () {
-        debug ("Loading from storage letsgo");
-        var parser = new Json.Parser ();
-        var array = new Json.Array ();
-
+    public static string to_markdown (string text) {
         try {
-            parser.load_from_mapped_file (storage_file_path);
-            var node = parser.get_root ();
-            array = node.get_array ();
+            var prefix = new Regex ("^(?: ?[•~] | [-.] )", RegexCompileFlags.MULTILINE);
+            return prefix.replace (text, -1, 0, "- ");
+        } catch (RegexError e) {
+            return text;
+        }
+    }
 
-        } catch (Error e) {
-            warning ("Failed to load from storage %s", e.message);
+    /**
+     * Save every note: changed .md files, then state.json. A note missing from json_data
+     * was deleted: its file moves to notes/deleted/.
+     */
+    public void save (Json.Array json_data) {
+        ensure_datadir ();
+        DirUtils.create_with_parents (notes_path (), 0700);
 
+        var state = new Json.Array ();
+        var seen = new Gee.HashSet<string> ();
+
+        foreach (var element in json_data.get_elements ()) {
+            var obj = element.get_object ();
+            var id = obj.get_string_member_with_default ("id", "");
+            if (id == "") {continue;}
+            seen.add (id);
+
+            var content = obj.get_string_member_with_default ("content", "");
+            if (!written.has_key (id) || written[id] != content) {
+                try {
+                    FileUtils.set_contents (md_path (id), content);
+                    written[id] = content;
+                } catch (FileError e) {
+                    warning ("Failed to save note %s: %s", id, e.message);
+                }
+            }
+
+            var meta = new Json.Object ();
+            foreach (unowned string member in obj.get_members ()) {
+                if (member != "content") {
+                    meta.set_member (member, obj.get_member (member).copy ());
+                }
+            }
+            state.add_object_element (meta);
         }
 
-        debug ("Retrieved %ui elements", array.get_length ());
+        foreach (var id in written.keys.to_array ()) {
+            if (seen.contains (id)) {continue;}
+            var deleted_dir = Path.build_filename (notes_path (), "deleted");
+            DirUtils.create_with_parents (deleted_dir, 0700);
+            FileUtils.rename (md_path (id), Path.build_filename (deleted_dir, id + ".md"));
+            written.unset (id);
+        }
+
+        try {
+            var generator = new Json.Generator () {pretty = true};
+            var node = new Json.Node (Json.NodeType.ARRAY);
+            node.set_array (state);
+            generator.set_root (node);
+            FileUtils.set_contents (state_path (), generator.to_data (null));
+        } catch (Error e) {
+            warning ("Failed to save note state: %s", e.message);
+        }
+        debug ("%u notes saved", json_data.get_length ());
+    }
+
+    /**
+     * Every note, as JSON objects with their text in "content". Converts Jorts'
+     * saved_state.json the first time.
+     */
+    public Json.Array load () {
+        if (!FileUtils.test (state_path (), FileTest.EXISTS) && storage_file.query_exists ()) {
+            return convert_from_jorts ();
+        }
+
+        var array = new Json.Array ();
+        try {
+            var parser = new Json.Parser ();
+            parser.load_from_mapped_file (state_path ());
+            foreach (var element in parser.get_root ().get_array ().get_elements ()) {
+                var obj = element.get_object ();
+                var id = obj.get_string_member_with_default ("id", "");
+                if (id == "") {continue;}
+                string content = "";
+                try {
+                    FileUtils.get_contents (md_path (id), out content);
+                } catch (FileError e) {
+                    warning ("Note %s has no text file: %s", id, e.message);
+                }
+                written[id] = content;
+                obj.set_string_member ("content", content);
+                array.add_object_element (obj);
+            }
+        } catch (Error e) {
+            if (FileUtils.test (state_path (), FileTest.EXISTS)) {
+                warning ("Failed to load notes: %s", e.message);
+            }
+        }
+        debug ("Loaded %u notes", array.get_length ());
+        return array;
+    }
+
+    private Json.Array convert_from_jorts () {
+        var array = new Json.Array ();
+        try {
+            var parser = new Json.Parser ();
+            parser.load_from_mapped_file (storage_file_path);
+            foreach (var element in parser.get_root ().get_array ().get_elements ()) {
+                var obj = element.get_object ();
+                if (!obj.has_member ("id")) {
+                    obj.set_string_member ("id", Uuid.string_random ());
+                }
+                obj.set_string_member ("content", to_markdown (obj.get_string_member_with_default ("content", "")));
+                array.add_object_element (obj);
+            }
+            save (array);
+            FileUtils.rename (storage_file_path, storage_file_path + BACKUP_SUFFIX);
+            message ("Converted %u notes to Markdown files in %s", array.get_length (), notes_path ());
+        } catch (Error e) {
+            warning ("Failed to convert old notes: %s", e.message);
+        }
         return array;
     }
 
@@ -126,7 +240,7 @@ public class Jorts.Storage : Object {
      * pull out of subfolder
      */
     public void migrate_old_storage () {
-        if (storage_file.query_exists ()) {
+        if (storage_file.query_exists () || FileUtils.test (state_path (), FileTest.EXISTS)) {
             return;
         }
         foreach (unowned string legacy in LEGACY_DATA) {

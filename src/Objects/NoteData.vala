@@ -17,6 +17,7 @@ public class Jorts.NoteData {
     public static int latest_zoom = DEFAULT_ZOOM;
     public static bool latest_mono = DEFAULT_MONO;
 
+    public string id;           // sandbranch: stable id, names the note's .md file
     public string title;
     public Jorts.Themes theme;
     public string content;
@@ -31,6 +32,7 @@ public class Jorts.NoteData {
 
     // The standard constructor only does random
     public NoteData () {
+        id = Uuid.string_random ();
         title = Jorts.Utils.random_title ();
         theme = DEFAULT_THEME;
         content = "";
@@ -49,6 +51,7 @@ public class Jorts.NoteData {
      */
     public NoteData.from_json (Json.Object node) {
         // Translators: "Forgot title!" is optional. It never happened for me when testing, and may appear only if users tampered with the savefile
+        id          = node.get_string_member_with_default ("id", Uuid.string_random ());
         title       = node.get_string_member_with_default ("title", (_("Forgot title!")));
         theme       = (Jorts.Themes)node.get_int_member_with_default ("color", DEFAULT_THEME);
         content     = node.get_string_member_with_default ("content", "");
@@ -75,6 +78,8 @@ public class Jorts.NoteData {
 
         // Lets fkin gooo
         builder.begin_object ();
+        builder.set_member_name ("id");
+        builder.add_string_value (id);
         builder.set_member_name ("title");
         builder.add_string_value (title);
         builder.set_member_name ("color");
