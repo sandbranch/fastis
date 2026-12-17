@@ -31,7 +31,7 @@ public class Jorts.Autostart {
             FileUtils.set_contents (path, string.join ("\n",
                 "[Desktop Entry]",
                 "Type=Application",
-                "Name=Jorts",   // NAME: follows the rename
+                "Name=" + NICENAME,
                 "Exec=" + APP_ID,
                 "Icon=" + APP_ID,
                 "X-GNOME-Autostart-enabled=true",

@@ -53,7 +53,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
     /**
      * sandbranch: last position on screen (-1 if unknown). Wayland gives apps no say over
-     * window positions, so the jorts-positions GNOME Shell extension reports and applies them.
+     * window positions, so the fastis-positions GNOME Shell extension reports and applies them.
      */
     public int pos_x = -1;
     public int pos_y = -1;
@@ -140,10 +140,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
 
 #if DEVEL
-        title = _("%s - Jorts (Development)").printf (view.title);
+        title = _("%s - %s (Development)").printf (view.title, NICENAME);
         add_css_class (STYLE_DEVEL);
 #else
-        title = _("%s - Jorts").printf (view.title);
+        title = _("%s - %s").printf (view.title, NICENAME);
 #endif
 
 
@@ -198,9 +198,9 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         //Ex: "To remember - Jorts"
         //The text is shown in overviews of all open windows, accompanying the window
 #if DEVEL
-        title = _("%s - Jorts (Development)").printf (view.title);
+        title = _("%s - %s (Development)").printf (view.title, NICENAME);
 #else
-        title = _("%s - Jorts").printf (view.title);
+        title = _("%s - %s").printf (view.title, NICENAME);
 #endif
         has_changed ();
     }

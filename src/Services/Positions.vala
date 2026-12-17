@@ -4,7 +4,7 @@
  */
 
 /**
- * sandbranch: note positions, over D-Bus, for the jorts-positions GNOME Shell extension.
+ * sandbranch: note positions, over D-Bus, for the fastis-positions GNOME Shell extension.
  *
  * On Wayland an app cannot read or set where its windows are; only the compositor can.
  * The extension reports where each note window is moved to (SetPosition) and asks where
@@ -12,7 +12,7 @@
  * GtkApplicationWindow object path, which the shell knows as gtk_window_object_path.
  * The position itself is stored with the note in saved_state.json.
  */
-[DBus (name = "page.codeberg.elly_code.jorts.Positions")]
+[DBus (name = "io.github.sandbranch.Fastis.Positions")]
 public class Jorts.Positions : Object {
 
     public const string PATH_SUFFIX = "/Positions";

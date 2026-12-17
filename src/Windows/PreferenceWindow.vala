@@ -9,7 +9,7 @@ public class Jorts.PreferenceWindow : Gtk.Window {
 
     public PreferenceWindow (Jorts.Application app) {
         Object (
-            title: _("Preferences - Jorts"),
+            title: _("Preferences - %s").printf (NICENAME),
             application: (Gtk.Application)app,
             height_request: 288,
             width_request: 512,
@@ -27,7 +27,7 @@ public class Jorts.PreferenceWindow : Gtk.Window {
 #endif
 
         // TRANSLATORS: Feel free to improvise. The goal is a playful wording to convey the idea of app-wide settings for Jorts
-        var title_label = new Gtk.Label ("<b>%s</b>".printf (_("Preferences for your Jorts"))) {
+        var title_label = new Gtk.Label ("<b>%s</b>".printf (_("Preferences for %s").printf (NICENAME))) {
             use_markup = true
         };
 

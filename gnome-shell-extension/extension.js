@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 sandbranch
 //
-// Jorts note positions. On Wayland only the compositor can place windows, so:
-//  - when a Jorts note window is moved, report where it is to Jorts (SetPosition), which
+// Fästis note positions. On Wayland only the compositor can place windows, so:
+//  - when a Jorts note window is moved, report where it is to Fästis (SetPosition), which
 //    saves the position with the note in saved_state.json;
-//  - when a Jorts note window appears, ask Jorts where it belongs (GetPosition) and put
+//  - when a Jorts note window appears, ask Fästis where it belongs (GetPosition) and put
 //    it there.
-// Jorts answers on its own D-Bus object <app path>/Positions; windows are named by their
+// Fästis answers on its own D-Bus object <app path>/Positions; windows are named by their
 // GtkApplicationWindow object path.
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const APP_ID = 'page.codeberg.elly_code.jorts';
-const IFACE = 'page.codeberg.elly_code.jorts.Positions';
+const APP_ID = 'io.github.sandbranch.Fastis';
+const IFACE = 'io.github.sandbranch.Fastis.Positions';
 const SAVE_DELAY_MS = 400;
 
 export default class JortsPositions extends Extension {
@@ -68,7 +68,7 @@ export default class JortsPositions extends Extension {
                 if (!this._tracked?.has(window))
                     return;
                 if (!reply) {
-                    // Jorts did not answer: never overwrite its saved position with
+                    // Fästis did not answer: never overwrite its saved position with
                     // wherever the shell happened to place the window
                     state.restoring = false;
                     state.noAnswer = true;
@@ -145,7 +145,7 @@ export default class JortsPositions extends Extension {
                 try {
                     callback(conn.call_finish(res));
                 } catch (e) {
-                    // An older Jorts without positions, or it quit: nothing to do
+                    // An older Fästis without positions, or it quit: nothing to do
                     callback(null);
                 }
             });

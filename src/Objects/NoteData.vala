@@ -27,7 +27,7 @@ public class Jorts.NoteData {
     public bool hidden;         // sandbranch: closed (hidden) but kept, not deleted
     public int64 last_active;   // sandbranch: unix time the note was last focused or edited
     public int x;               // sandbranch: last position on screen, -1 if unknown. Set and
-    public int y;               // applied by the jorts-positions GNOME Shell extension
+    public int y;               // applied by the fastis-positions GNOME Shell extension
 
     // The standard constructor only does random
     public NoteData () {

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+    <id>@APP_ID@</id>
+    <metadata_license>CC0-1.0</metadata_license>
+    <project_license>GPL-3.0-or-later</project_license>
+    <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+    <translation type="gettext">@APP_ID@</translation>
+
+    <name>Fästis</name>
+    <summary>Colourful sticky notes for the desktop</summary>
+    <description>
+        <p>Sticky notes in many colours, to keep short notes on your screen.</p>
+        <ul>
+            <li>Close a note without deleting it, and bring it back from the tray icon</li>
+            <li>Show or hide all notes at once, and reopen recent ones from the tray</li>
+            <li>Notes come back where you left them (with the Fästis positions GNOME Shell extension)</li>
+            <li>Follows the desktop's light or dark style</li>
+        </ul>
+        <p>Based on Jorts by Lains, Stella and Charlie and the Jorts contributors.</p>
+    </description>
+
+    <developer id="io.github.sandbranch">
+        <name>sandbranch</name>
+    </developer>
+    <url type="homepage">https://git.katalyst.now/sandbranch/jorts</url>
+    <url type="vcs-browser">https://git.katalyst.now/sandbranch/jorts</url>
+
+    <branding>
+      <color type="primary" scheme_preference="light">#f9d65c</color>
+      <color type="primary" scheme_preference="dark">#a67c00</color>
+    </branding>
+
+    <content_rating type="oars-1.1"/>
+
+    <releases>
+        <release version="@APP_VERSION@" date="2026-12-17">
+            <description>
+                <p>First Fästis release, based on Jorts 26.12.</p>
+            </description>
+        </release>
+    </releases>
+
+    <provides>
+        <binary>@APP_ID@</binary>
+    </provides>
+</component>

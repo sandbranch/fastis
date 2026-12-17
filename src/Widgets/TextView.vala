@@ -83,7 +83,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
         );
 
         var menuitem_quit = new GLib.MenuItem (
-            _("Quit Jorts"),
+            _("Quit %s").printf (NICENAME),
             Application.ACTION_PREFIX + Application.ACTION_QUIT
         );
 

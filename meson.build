@@ -1,5 +1,5 @@
 project(
-    'jorts',
+    'fastis',
     ['c', 'vala'],        # The floor is vala
     license: 'GPL-3.0-or-later',
     version: '26.12',               # YY.0M[.MICRO] (Calendar Versioning https://calver.org/)
@@ -8,11 +8,12 @@ project(
 
 app_name = meson.project_name()
 app_version = meson.project_version()
-nicename = 'Jorts'
-publisher = 'elly-code'
+nicename = 'Fästis'
+publisher = 'sandbranch'
 
-app_id = 'page.codeberg.elly_code.' + app_name
-app_path = '/page/codeberg/elly-code/' + app_name
+# sandbranch: our own app, based on Jorts (codeberg.org/elly-code/jorts)
+app_id = 'io.github.sandbranch.Fastis'
+app_path = '/io/github/sandbranch/Fastis'
 
 #================================
 # Preparation
@@ -95,7 +96,7 @@ subdir('tests')
 install_data(
     'gnome-shell-extension' / 'metadata.json',
     'gnome-shell-extension' / 'extension.js',
-    install_dir: datadir / 'gnome-shell' / 'extensions' / 'jorts-positions@sandbranch.github.io'
+    install_dir: datadir / 'gnome-shell' / 'extensions' / 'fastis-positions@sandbranch.github.io'
     )
 
 if get_option('doc')

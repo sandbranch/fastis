@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.5
 Type=Application
-Name=Jorts
+Name=Fästis
 GenericName=Sticky notes
 Comment=Write on colourful little squares
 Icon=@APP_ID@
@@ -9,7 +9,7 @@ Exec=@APP_ID@
 Terminal=false
 Actions=NewNote;Preferences;
 Categories=Office;GTK;
-Keywords=text;plain;plaintext;notepad;notes;sticky;post-it;
+Keywords=text;notes;sticky;post-it;markdown;nextcloud;lappar;anteckningar;
 StartupNotify=true
 SingleMainWindow=false
 

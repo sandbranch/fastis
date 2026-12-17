@@ -117,7 +117,7 @@ public class Jorts.Application : Gtk.Application {
         );
 
         preferences = new Jorts.PreferenceWindow (this);
-        // sandbranch: note positions for the jorts-positions GNOME Shell extension. Exported
+        // sandbranch: note positions for the fastis-positions GNOME Shell extension. Exported
         // before any note opens, because the extension asks as soon as a window appears.
         if (get_dbus_connection () != null) {
             try {

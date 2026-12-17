@@ -23,9 +23,10 @@ public class Jorts.Storage : Object {
     private string storage_file_path;
     private File storage_file;
 
-    // Remove after a while
-    private const string[] LEGACY_SUBFOLDER = {"io.github.ellie_commons.jorts",
-                                                "io.github.elly_code.jorts"};
+    // sandbranch: notes from Jorts (the .deb we built before the rename, and the Flatpak).
+    // Copied, never moved, and only while Fästis has no notes of its own yet.
+    private const string[] LEGACY_DATA = {".local/share/page.codeberg.elly_code.jorts",
+                                          ".var/app/page.codeberg.elly_code.jorts/data"};
 
     public Storage (string filename) {
         Object (filename: filename);
@@ -125,32 +126,19 @@ public class Jorts.Storage : Object {
      * pull out of subfolder
      */
     public void migrate_old_storage () {
-        debug ("Migrating old storage… (if relevant)");
-
-        // TODO: Remove the below cruft after a while
-        // Datadir subfolder with old appid should be renamed
-        foreach (string old_appid_folder_name in LEGACY_SUBFOLDER) {
-
-            var old_appid_storage_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name, filename);
-            var old_appid_storage_file = File.new_for_path (old_appid_storage_path);
-
-            if (old_appid_storage_file.query_exists ()) {
-                debug ("\nFound old storage location: %s", old_appid_folder_name);
-
-                try {
-                    old_appid_storage_file.move (storage_file, GLib.FileCopyFlags.OVERWRITE);
-                    debug ("\nSucessfully moved old storage location (was %s)", old_appid_storage_path);
-
-
-
-                } catch (Error e) {
-                    warning ("Failed to move storage location: %s\n", e.message);
-                }
+        if (storage_file.query_exists ()) {
+            return;
+        }
+        foreach (unowned string legacy in LEGACY_DATA) {
+            var old_file = File.new_for_path (Path.build_filename (Environment.get_home_dir (), legacy, filename));
+            if (!old_file.query_exists ()) {continue;}
+            try {
+                old_file.copy (storage_file, FileCopyFlags.NONE);
+                message ("Copied notes from %s", old_file.get_path ());
+                return;
+            } catch (Error e) {
+                warning ("Could not copy notes from %s: %s", old_file.get_path (), e.message);
             }
-
-            var old_appid_folder_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, Environment.get_user_data_dir (), old_appid_folder_name);
-            var old_appid_folder = File.new_for_path (old_appid_folder_path);
-            old_appid_folder.delete_async.begin (0);
         }
     }
 }

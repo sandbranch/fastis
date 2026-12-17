@@ -141,7 +141,7 @@ public class Jorts.TrayItem : Object {
 
     public string category { owned get {return "ApplicationStatus";} }
     public string id { owned get {return APP_ID;} }
-    public string title { owned get {return _("Sticky notes");} }
+    public string title { owned get {return NICENAME;} }
     public string status { owned get {return "Active";} }
     public int window_id { get {return 0;} }
     public string icon_name { owned get {return APP_ID + "-symbolic";} }
