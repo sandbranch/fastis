@@ -170,3 +170,58 @@ window.golden {
     background: linear-gradient(110deg, #A16E25, #FBEA93, #DFBB42,
 				                    	#A16E25, #FBEA93, #DFBB42);
 }
+
+/* sandbranch: on libadwaita (Ubuntu's Yaru flavour included) instead of elementary's stylesheet.
+ * libadwaita fades header and action bars to 50% in unfocused windows and paints the action
+ * bar in the header colour. A sticky note is read while unfocused, so keep it crisp and let
+ * the bars blend into the paper. */
+window.themed headerbar,
+window.themed headerbar:backdrop,
+window.themed actionbar > revealer > box,
+window.themed actionbar > revealer > box:backdrop {
+    background: none;
+    box-shadow: none;
+    border: none;
+}
+
+window.themed headerbar:backdrop > windowhandle,
+window.themed actionbar > revealer > box:backdrop > * {
+    filter: none;
+}
+
+window.themed actionbar > revealer > box {
+    padding: 4px 6px 6px 6px;
+}
+
+/* Rounded paper with a soft drop shadow (the shadow shows under a compositor) */
+window.themed.csd,
+window.themed.csd:backdrop {
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), 0 6px 18px rgba(0, 0, 0, 0.16);
+    outline: none;
+}
+
+/* Title: bold and in the note's darkest tone, a touch lighter when unfocused */
+window.themed editablelabel {
+    font-weight: 800;
+    letter-spacing: .03em;
+}
+
+window.themed:backdrop editablelabel {
+    color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.8));
+}
+
+/* Action icons: the note's dark tone, softer when unfocused, full on hover */
+window.themed actionbar image {
+    color: var(--accent-color-900);
+    -gtk-icon-shadow: none;
+}
+
+window.themed:backdrop actionbar image {
+    color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.55));
+}
+
+window.themed actionbar .themedbutton:hover,
+window.themed actionbar .themedbutton:focus {
+    background-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.12));
+}
