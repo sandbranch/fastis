@@ -44,7 +44,7 @@ public class Jorts.Storage : Object {
         ensure_datadir ();
 
         storage_file_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, filename);
-        print ("\nAll your notes are safe at: %s\n", storage_file_path);
+        debug ("\nAll your notes are safe at: %s\n", storage_file_path);
         storage_file = File.new_for_path (storage_file_path);
 
         migrate_old_storage ();
@@ -87,7 +87,7 @@ public class Jorts.Storage : Object {
             warning ("Failed to save notes %s", e.message);
         }
 
-        print ("\n (%u notes saved)", json_data.get_length ());
+        debug ("\n (%u notes saved)", json_data.get_length ());
     }
 
     /**
@@ -135,11 +135,11 @@ public class Jorts.Storage : Object {
             var old_appid_storage_file = File.new_for_path (old_appid_storage_path);
 
             if (old_appid_storage_file.query_exists ()) {
-                print ("\nFound old storage location: %s", old_appid_folder_name);
+                debug ("\nFound old storage location: %s", old_appid_folder_name);
 
                 try {
                     old_appid_storage_file.move (storage_file, GLib.FileCopyFlags.OVERWRITE);
-                    print ("\nSucessfully moved old storage location (was %s)", old_appid_storage_path);
+                    debug ("\nSucessfully moved old storage location (was %s)", old_appid_storage_path);
 
 
 

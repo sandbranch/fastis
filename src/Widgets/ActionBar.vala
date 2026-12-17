@@ -22,11 +22,7 @@
 
     const int REVEAL_DELAY = 250;   // in ms
 
-#if ANDROID
-    const int ICON_SIZE = 48;
-#else
     const int ICON_SIZE = 32;
-#endif
 
     construct {
 

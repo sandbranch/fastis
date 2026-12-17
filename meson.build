@@ -66,42 +66,8 @@ endif
 
 
 #================================
-# OS and Ports related
-
-linux = get_option('profile') == 'linux'
-windows = get_option('profile') == 'windows'
-android = get_option('profile') == 'android'
-
-
-# Here is to autodetect and adjust
-# Remember however that people may do cross compiling, so do not assume by default it is for linux
-# So avoid else conditions adding linux stuff
-build_machine_system = build_machine.system()
-
-if build_machine_system == 'windows'
-    windows = true
-endif
-
-# Here is to adjust the project accordingly to stuff
-# Porting efforts: add your OS here
-
-if windows
-    add_project_arguments('--define=WINDOWS', language: 'vala')
-    appstream = false
-    libportal = false
-
-elif android
-    add_project_arguments('--define=ANDROID', language: 'vala')
-    appstream = false
-    libportal = false
-
-else
-    # Ideal case, Linux, with all the things
-    appstream = true
-    libportal = true
-
-endif
-
+# sandbranch: Linux only (upstream's Windows and Android port paths removed)
+appstream = true
 
 #================================
 # Add subfolders for Meson to look
@@ -131,10 +97,6 @@ install_data(
     'gnome-shell-extension' / 'extension.js',
     install_dir: datadir / 'gnome-shell' / 'extensions' / 'jorts-positions@sandbranch.github.io'
     )
-
-if windows
-    subdir('build-aux' / 'windows')
-endif
 
 if get_option('doc')
   subdir('docs')

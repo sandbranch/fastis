@@ -49,7 +49,7 @@ public class Jorts.NoteManager : Object {
             var note_data = new NoteData ();
             note_data.theme = DEFAULT_THEME;
 
-            print ("No note in storage! Let's create a new one\n");
+            debug ("No note in storage! Let's create a new one\n");
             create_note (note_data);
 
         } else {
@@ -57,7 +57,7 @@ public class Jorts.NoteManager : Object {
                 var json_obj = json_data.dup_object ();
                 var note_data = new NoteData.from_json (json_obj);
 
-                print ("Loaded: %s\n", note_data.title);
+                debug ("Loaded: %s\n", note_data.title);
                 create_note (note_data);
             }
         }
@@ -87,8 +87,6 @@ public class Jorts.NoteManager : Object {
             var random_data = new NoteData ();
             random_data.theme = random_bag.next_theme ();
 
-            // One chance at the golden sticky
-            Utils.golden_sticky (ref random_data);
 
             note = new StickyNoteWindow (random_data) {
                 application = app

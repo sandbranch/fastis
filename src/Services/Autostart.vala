@@ -1,56 +1,43 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText:  2017-2024 Lains
- *                          2025 Contributions from the ellie_Commons community (github.com/ellie-commons/)
- *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
+ * SPDX-FileCopyrightText:  2026 sandbranch
  */
 
- /**
-  * A simple {@link Xdp.Portal} abstraction layer
-  */
+/**
+ * sandbranch: start at login with a plain XDG autostart entry
+ * (~/.config/autostart/APP_ID.desktop), which works for a .deb install.
+ * Upstream asked the Flatpak background portal instead.
+ */
 public class Jorts.Autostart {
 
-    Xdp.Portal portal;
-    GenericArray<weak string> cmd;
-
-    //public signal void result (bool if_accepted);
-
-    public Autostart () {
-        portal = new Xdp.Portal ();
-        cmd = new GenericArray<weak string> ();
-        cmd.add (APP_ID);
+    private static string entry_path () {
+        return Path.build_filename (Environment.get_user_config_dir (), "autostart", APP_ID + ".desktop");
     }
 
-    public async void request_set () {
-        try {
-            var result = yield portal.request_background (
-                null,
-                _("Set Jorts to start with the computer"),
-                cmd,
-                Xdp.BackgroundFlags.AUTOSTART,
-                null);
-
-            print ("Autostart set: %b", result);
-
-        } catch (Error e) {
-            warning (e.message);
-        }
-
+    public static bool is_set () {
+        return FileUtils.test (entry_path (), FileTest.EXISTS);
     }
 
-    public async void request_remove () {
+    public void set_enabled (bool enabled) {
+        var path = entry_path ();
         try {
-            var result = yield portal.request_background (
-                null,
-                _("Remove Jorts from system autostart"),
-                cmd,
-                Xdp.BackgroundFlags.NONE,
-                null);
-
-            print ("Autostart remove: %b", result);
-
+            if (!enabled) {
+                if (FileUtils.test (path, FileTest.EXISTS)) {
+                    FileUtils.unlink (path);
+                }
+                return;
+            }
+            DirUtils.create_with_parents (Path.get_dirname (path), 0755);
+            FileUtils.set_contents (path, string.join ("\n",
+                "[Desktop Entry]",
+                "Type=Application",
+                "Name=Jorts",   // NAME: follows the rename
+                "Exec=" + APP_ID,
+                "Icon=" + APP_ID,
+                "X-GNOME-Autostart-enabled=true",
+                ""));
         } catch (Error e) {
-            warning (e.message);
+            warning ("Autostart: %s", e.message);
         }
     }
 }

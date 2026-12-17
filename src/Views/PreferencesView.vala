@@ -9,10 +9,8 @@
 
     public Gtk.Button close_button;
 
-#if LIBPORTAL
     Gtk.Switch autostart_toggle;
     Jorts.Autostart autostart;
-#endif
 
     public PreferencesView () {
         Object (
@@ -112,8 +110,6 @@
             /*               Autostart Request                  */
             /****************************************************/
 
-// Not all OSes have libportal
-#if LIBPORTAL
             autostart_toggle = new Gtk.Switch ();
 
             Application.settings.bind (KEY_AUTOSTART,
@@ -121,16 +117,16 @@
                 GLib.SettingsBindFlags.DEFAULT);
 
             autostart = new Jorts.Autostart ();
+            autostart_toggle.active = Jorts.Autostart.is_set ();
             autostart_toggle.notify["state"].connect (handle_toggle_autostart);
             //autostart.fail.connect (toast.)
 
             var autostart_box = new Jorts.SettingsBox (
                 _("Show notes on log in"),
-                _("May be out of sync with system settings in some cases"),
+                null,
                 autostart_toggle);
 
             settingsbox.append (autostart_box);
-#endif
 
         /*************************************************/
         // Bar at the bottom
@@ -139,12 +135,6 @@
             margin_top = SPACING_STANDARD,
             hexpand = true,
             vexpand = false
-        };
-
-        // Monies?
-        var donate_link = new Gtk.LinkButton.with_label (DONATE_LINK, _("Support us!")) {
-            halign = Gtk.Align.START,
-            hexpand = true
         };
 
         var close = new Gtk.Button () {
@@ -158,26 +148,19 @@
         };
 
         var right_box = new Jorts.Box (HORIZONTAL, HALF) {
-            halign = Gtk.Align.END
+            halign = Gtk.Align.END,
+            hexpand = true
         };
         right_box.append (restore_button);
         right_box.append (close);
 
-        actionbar.append (donate_link);
         actionbar.append (right_box);
 
         append (settingsbox);
         append (actionbar);
     }
 
-#if LIBPORTAL
     private void handle_toggle_autostart () {
-        if (autostart_toggle.active) {
-            autostart.request_set.begin ();
-            return;
-        }
-
-        autostart.request_remove.begin ();
+        autostart.set_enabled (autostart_toggle.active);
     }
-#endif
 }

@@ -34,13 +34,6 @@ install_data(
 
 
 #========================
-# metainfo confuses windows, icons are handled differently there, 
-# So we finish early
-if windows
-    subdir_done()
-endif
-
-#========================
 # ICONS
 subdir('icons')
 
