@@ -18,6 +18,7 @@ dependencies = [
         dependency('gee-0.8'),
         dependency('gobject-2.0'),
         dependency('json-glib-1.0'),
+        meson.get_compiler('vala').find_library('posix'),     # sandbranch: getpid for the tray icon's bus name
     ]
 
 #================================
@@ -38,6 +39,7 @@ sources = files (
     'Services' / 'NoteManager.vala',
     'Services' / 'ScribblyController.vala',
     'Services' / 'ColorController.vala',
+    'Services' / 'TrayIcon.vala',
 
     'Widgets' / 'EditableLabel.vala',
     'Widgets' / 'HyperTextView.vala',

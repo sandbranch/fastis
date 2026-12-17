@@ -23,6 +23,8 @@ public class Jorts.Application : Gtk.Application {
     public static Jorts.Settings settings;
     public static Jorts.NoteManager note_manager;
     private static Jorts.PreferenceWindow preferences;
+    private Jorts.TrayIcon? tray_icon = null;    // sandbranch
+    private bool started = false;                // sandbranch: the first activate opens notes as saved
 
     // Used for commandline option handling
     public static bool new_note = false;
@@ -36,6 +38,8 @@ public class Jorts.Application : Gtk.Application {
     public const string ACTION_NEW = "action-new";
     public const string ACTION_SAVE = "action-save";
     public const string ACTION_RESTORE_LAST = "action-restore-last";
+    public const string ACTION_SHOW_ALL = "action-show-all";    // sandbranch
+    public const string ACTION_HIDE_ALL = "action-hide-all";    // sandbranch
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_QUIT, on_quit },
@@ -44,7 +48,9 @@ public class Jorts.Application : Gtk.Application {
         { ACTION_SHOW_PREFERENCES, action_show_preferences },
         { ACTION_NEW, action_new_note },
         { ACTION_SAVE, action_save_all },
-        { ACTION_RESTORE_LAST, action_restore_last }
+        { ACTION_RESTORE_LAST, action_restore_last },
+        { ACTION_SHOW_ALL, action_show_all },
+        { ACTION_HIDE_ALL, action_hide_all }
     };
 
     public Application () {
@@ -127,6 +133,11 @@ public class Jorts.Application : Gtk.Application {
 
         preferences = new Jorts.PreferenceWindow (this);
         note_manager.init ();
+
+        // sandbranch: tray icon (show/hide all, new note, recent notes)
+        if (get_dbus_connection () != null) {
+            tray_icon = new Jorts.TrayIcon (get_dbus_connection ());
+        }
 #if DEVEL
         action_show_preferences ();
 #endif
@@ -135,6 +146,11 @@ public class Jorts.Application : Gtk.Application {
     protected override void activate () {
         debug ("Jorts, activate!");
         if (new_note) {note_manager.create_note (); new_note = false;}
+
+        // sandbranch: launching Jorts again while every note is hidden brings them all back
+        else if (started && note_manager.visible_count () == 0) {note_manager.show_all ();}
+        started = true;
+
         if (show_pref) {action_show_preferences (); show_pref = false;}
     }
 
@@ -167,6 +183,14 @@ public class Jorts.Application : Gtk.Application {
 
     private void action_save_all () {
         note_manager.save_all ();
+    }
+
+    private void action_show_all () {
+        note_manager.show_all ();
+    }
+
+    private void action_hide_all () {
+        note_manager.hide_all ();
     }
 
     private void action_restore_last () {

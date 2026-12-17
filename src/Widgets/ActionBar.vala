@@ -51,12 +51,26 @@
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
             tooltip_markup = Granite.markup_accel_tooltip (
-                {"<Control>w"},
+                {"<Control><Shift>w"},
                 _("Delete sticky note")
             ),
             has_frame = false
         };
         delete_item.add_css_class (STYLE_THEMEDBUTTON);
+
+        // sandbranch: close without deleting. The note stays in the tray menu.
+        var hide_item = new Gtk.Button () {
+            action_name = StickyNoteWindow.ACTION_PREFIX + StickyNoteWindow.ACTION_HIDE,
+            icon_name = "window-close-symbolic",
+            width_request = ICON_SIZE,
+            height_request = ICON_SIZE,
+            tooltip_markup = Granite.markup_accel_tooltip (
+                {"<Control>w"},
+                _("Close sticky note (keeps it, reopen it from the tray)")
+            ),
+            has_frame = false
+        };
+        hide_item.add_css_class (STYLE_THEMEDBUTTON);
 
         /* **** RIGHT **** */
         list_button = new Gtk.Button () {
@@ -108,6 +122,7 @@
         actionbar.revealed = false;
         actionbar.pack_start (new_item);
         actionbar.pack_start (delete_item);
+        actionbar.pack_start (hide_item);
         actionbar.pack_end (menu_button);
         actionbar.pack_end (emoji_button);
         actionbar.pack_end (list_button);

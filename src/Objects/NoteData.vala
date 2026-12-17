@@ -24,6 +24,8 @@ public class Jorts.NoteData {
     public int zoom;
     public int width;
     public int height;
+    public bool hidden;         // sandbranch: closed (hidden) but kept, not deleted
+    public int64 last_active;   // sandbranch: unix time the note was last focused or edited
 
     // The standard constructor only does random
     public NoteData () {
@@ -34,6 +36,8 @@ public class Jorts.NoteData {
         zoom = latest_zoom;
         width = DEFAULT_WIDTH;
         height = DEFAULT_HEIGHT;
+        hidden = false;
+        last_active = GLib.get_real_time () / 1000000;
     }    
 
     /**
@@ -53,6 +57,8 @@ public class Jorts.NoteData {
 
         width       = (int)node.get_int_member_with_default ("width", DEFAULT_WIDTH);
         height      = (int)node.get_int_member_with_default ("height", DEFAULT_HEIGHT);
+        hidden      = node.get_boolean_member_with_default ("hidden", false);
+        last_active = node.get_int_member_with_default ("last_active", 0);
     }
 
     /**
@@ -77,6 +83,10 @@ public class Jorts.NoteData {
         builder.add_int_value (width);
         builder.set_member_name ("height");
         builder.add_int_value (height);
+        builder.set_member_name ("hidden");
+        builder.add_boolean_value (hidden);
+        builder.set_member_name ("last_active");
+        builder.add_int_value (last_active);
         builder.end_object ();
 
         return builder.get_root ().get_object ();

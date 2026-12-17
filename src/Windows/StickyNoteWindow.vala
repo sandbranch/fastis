@@ -39,10 +39,17 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
     public const string ACTION_PREFIX = "win.";
     public const string ACTION_DELETE = "action-delete";
+    public const string ACTION_HIDE = "action-hide";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
-        { ACTION_DELETE, action_delete }
+        { ACTION_DELETE, action_delete },
+        { ACTION_HIDE, action_hide }
     };
+
+    /**
+     * sandbranch: unix time this note was last focused or edited, for the tray's recent list
+     */
+    public int64 last_active;
 
     public string note_title {
         owned get {return view.title.dup ();}
@@ -79,6 +86,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
             default_width: notedata.width,
             default_height: notedata.height
         );
+        last_active = notedata.last_active;
     }
 
     construct {
@@ -92,7 +100,9 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         insert_action_group ("win", actions);
 
         unowned var app = ((Gtk.Application)GLib.Application.get_default ());
-        app.set_accels_for_action (ACTION_PREFIX + ACTION_DELETE, {"<Control>W"});
+        // sandbranch: Ctrl+W closes (hides) the note, deleting moves to Ctrl+Shift+W
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_HIDE, {"<Control>W"});
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_DELETE, {"<Control><Shift>W"});
 
         add_css_class (STYLE_ANIMATED);
         add_css_class (STYLE_THEMED);
@@ -149,6 +159,26 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         view.textview.buffer.changed.connect (has_changed);
         popover.theme_changed.connect (color_controller.on_color_changed);
         zoomed_window.changed.connect (has_changed);
+
+        // sandbranch: closing the window (Alt+F4, the compositor) hides the note instead of
+        // destroying it. Deleting is only ever explicit.
+        close_request.connect (() => {
+            action_hide ();
+            return true;
+        });
+
+        notify["is-active"].connect (() => {
+            if (is_active) {
+                touch ();
+            }
+        });
+    }
+
+    /**
+     * sandbranch: mark the note as just used, and save
+     */
+    public void touch () {
+        has_changed ();
     }
 
     /**
@@ -185,16 +215,23 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
             monospace = note_monospace,
             zoom = note_zoom,
             width = this_width,
-            height = this_height
+            height = this_height,
+            hidden = !visible,
+            last_active = this.last_active
         };
 
         return data;
     }
 
     public void has_changed () {
+        last_active = GLib.get_real_time () / 1000000;   // sandbranch
         unowned var app = ((Gtk.Application)GLib.Application.get_default ());
         app.activate_action (Application.ACTION_SAVE, null);
         changed ();
+    }
+
+    private void action_hide () {
+        Application.note_manager.hide_note (this);
     }
 
     private void action_delete () {

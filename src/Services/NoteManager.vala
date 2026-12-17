@@ -19,6 +19,11 @@ public class Jorts.NoteManager : Object {
     private static Jorts.RandomBag random_bag;
 
     public Gee.ArrayList<unowned StickyNoteWindow> open_notes;
+
+    /**
+     * sandbranch: a note was added, removed, shown, hidden or renamed (the tray rebuilds its menu)
+     */
+    public signal void notes_changed ();
     private Jorts.Storage storage;
 
     private unowned Jorts.Application application;
@@ -92,9 +97,69 @@ public class Jorts.NoteManager : Object {
 
         /* LETSGO */
         open_notes.add (note);
+        note.notify["visible"].connect (() => notes_changed ());
+        note.notify["title"].connect (() => notes_changed ());
 
-        note.show ();
+        // sandbranch: a note closed (hidden) last session stays hidden until asked for
+        if (data == null || !data.hidden) {
+            note.show ();
+            note.present ();
+        }
+        notes_changed ();
+    }
+
+    /**
+     * sandbranch: close a note without deleting it. It stays in storage and in the tray.
+     */
+    public void hide_note (StickyNoteWindow note) {
+        note.set_visible (false);
+        immediately_save ();
+    }
+
+    /**
+     * sandbranch: bring a hidden note back, or raise a shown one
+     */
+    public void show_note (StickyNoteWindow note) {
         note.present ();
+        note.touch ();
+    }
+
+    public void show_all () {
+        foreach (unowned var note in open_notes) {
+            note.present ();
+        }
+        immediately_save ();
+    }
+
+    public void hide_all () {
+        foreach (unowned var note in open_notes) {
+            note.set_visible (false);
+        }
+        immediately_save ();
+    }
+
+    public uint visible_count () {
+        uint n = 0;
+        foreach (unowned var note in open_notes) {
+            if (note.visible) {n++;}
+        }
+        return n;
+    }
+
+    /**
+     * sandbranch: the most recently used notes, newest first
+     */
+    public Gee.List<unowned StickyNoteWindow> recent (int max) {
+        var sorted = new Gee.ArrayList<unowned StickyNoteWindow> ();
+        sorted.add_all (open_notes);
+        sorted.sort ((a, b) => {
+            if (a.last_active == b.last_active) {return 0;}
+            return a.last_active > b.last_active ? -1 : 1;
+        });
+        if (sorted.size > max) {
+            return sorted.slice (0, max);
+        }
+        return sorted;
     }
 
     /**
@@ -110,6 +175,7 @@ public class Jorts.NoteManager : Object {
 
         open_notes.remove (note);
         application.remove_window ((Gtk.Window)note);
+        notes_changed ();
 
         note.close ();
         note.dispose ();
@@ -163,6 +229,7 @@ public class Jorts.NoteManager : Object {
             return;
         }
 
+        last_deleted.hidden = false;
         create_note (last_deleted);
 
         var action_restore = application.lookup_action (Application.ACTION_RESTORE_LAST);
