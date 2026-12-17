@@ -72,6 +72,14 @@
 
         settingsbox.append (hidebar_box);
 
+        // sandbranch: format as you type
+        var autoformat_toggle = new Gtk.Switch ();
+        Application.settings.bind (KEY_AUTOFORMAT, autoformat_toggle, "active", GLib.SettingsBindFlags.DEFAULT);
+        settingsbox.append (new Jorts.SettingsBox (
+            _("Format as you type"),
+            _("\"* \" starts a list, \"[] \" a checkbox; Enter continues lists"),
+            autoformat_toggle));
+
 
 
         /***********************************************/

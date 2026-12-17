@@ -14,6 +14,7 @@
 
     public Gtk.ActionBar actionbar;
     public Gtk.Button list_button;
+    public Gtk.ToggleButton format_button;   // sandbranch: opens the formatting bar
     public Gtk.MenuButton emoji_button;
     public Gtk.EmojiChooser emojichooser_popover;
     public Gtk.MenuButton menu_button;
@@ -62,12 +63,25 @@
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
             tooltip_markup = Jorts.markup_accel_tooltip (
-                {"<Shift>F12"},
-                _("Toggle list")
+                TextView.ACCELS_LIST,
+                _("Bullet list")
             ),
             has_frame = false
         };
         list_button.add_css_class (STYLE_THEMEDBUTTON);
+
+        format_button = new Gtk.ToggleButton () {
+            icon_name = "pan-down-symbolic",
+            width_request = ICON_SIZE,
+            height_request = ICON_SIZE,
+            tooltip_text = _("More formatting"),
+            has_frame = false,
+            focus_on_click = false
+        };
+        format_button.add_css_class (STYLE_THEMEDBUTTON);
+        Application.settings.bind (KEY_FORMATBAR, format_button, "active", SettingsBindFlags.DEFAULT);
+        format_button.bind_property ("active", format_button, "icon-name", BindingFlags.SYNC_CREATE,
+            (b, from, ref to) => {to = from.get_boolean () ? "pan-up-symbolic" : "pan-down-symbolic"; return true;});
 
         emojichooser_popover = new Gtk.EmojiChooser ();
         emoji_button = new Gtk.MenuButton () {
@@ -108,6 +122,7 @@
         actionbar.pack_end (menu_button);
         actionbar.pack_end (emoji_button);
         actionbar.pack_end (list_button);
+        actionbar.pack_end (format_button);
 
         handle = new Gtk.WindowHandle () {
             child = actionbar
@@ -122,10 +137,6 @@
 
         // Randomize-skip emoji icon
         emojichooser_popover.show.connect (on_emoji_popover);
-
-        // Hide the list button if user has specified no list item symbol
-        on_prefix_changed ();
-        Application.settings.changed["list-prefix"].connect (on_prefix_changed);
 
         // Respect animation settings for showing ui elements
         unowned var gtk_settings = Gtk.Settings.get_default ();
@@ -179,14 +190,6 @@
                 emoji_button.icon_name
             )
         );
-    }
-
-    /**
-     * If user leaves list prefix blank, then they dont need the button.
-     */
-    private void on_prefix_changed () {
-        // sandbranch: lists are Markdown, the list button is always there
-        list_button.visible = true;
     }
 
     ~ActionBar () {

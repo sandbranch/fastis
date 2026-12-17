@@ -12,13 +12,15 @@ public class Jorts.Settings : GLib.Settings {
 
     public bool scribbly_mode_active {get; set;}
     public bool hide_bar {get; set;}
-    public ListPrefix list_prefix {get; set;}
+    public bool format_as_you_type {get; set;}   // sandbranch
+    public bool formatting_bar {get; set;}       // sandbranch
     public bool autostart {get; set;}
 
     private const string[] KEYS_TO_INIT = {
         KEY_SCRIBBLY,
         KEY_HIDEBAR,
-        KEY_LIST,
+        KEY_AUTOFORMAT,
+        KEY_FORMATBAR,
         KEY_AUTOSTART
     };
 

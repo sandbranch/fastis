@@ -19,7 +19,11 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
   (default `Stickies`) are the sticky notes. Colour, size and position stay on
   each computer. If a note was changed on both sides, both versions are kept.
 
-Planned: Markdown shown formatted, and a fold-out formatting row.
+- Markdown, lightly formatted as you write: bold looks bold, checkboxes are
+  real boxes you click, Markdown characters are dimmed. Ctrl+B, I, K, E,
+  Ctrl+1 to 3, Ctrl+Shift+7, 8, 9 and X; `* ` starts a list and `[] ` a
+  checkbox; Enter continues a list. More in a fold-out bar (the arrow on the
+  bottom bar). See `docs/formatting-review.md`.
 
 App ID `io.github.sandbranch.Fastis`. Files, in
 `~/.local/share/io.github.sandbranch.Fastis/`:

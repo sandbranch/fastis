@@ -21,12 +21,12 @@ namespace Jorts.Welcome {
             Note () {
                 title = _("Welcome to Fästis"),
                 theme = Jorts.Themes.BANANA,
-                content = _("Sticky notes for your desktop. Just write; everything is saved as you type.\n\n- ✕ or Ctrl+W puts a note away. It is not deleted.\n- The tray icon shows or hides all notes, and lists the recent ones.\n- To delete a note for good: the bin button, or Ctrl+Shift+W.\n- Notes come back where you left them.\n\nYou can delete these notes.")
+                content = _("Sticky notes for your desktop. Just write; it is saved as you type.\n\n- ✕ or Ctrl+W puts a note away. It is *not* deleted.\n- The tray icon shows or hides all notes and lists the recent ones.\n- Delete for good: the bin button, or Ctrl+Shift+W.\n- Ctrl+N new note, Ctrl+L title, Ctrl+P preferences.\n\nYou can delete these notes.")
             },
             Note () {
-                title = _("Shortcuts"),
+                title = _("Writing"),
                 theme = Jorts.Themes.BLUEBERRY,
-                content = _("- Ctrl+N: new note\n- Ctrl+W: put the note away\n- Ctrl+L: edit the title\n- Shift+F12: bullet list\n- Ctrl+.: emoji\n- Ctrl+M: monospace\n- Ctrl++ and Ctrl+-: zoom\n- Ctrl+H: scribble notes you are not looking at\n- Ctrl+T: hide the bottom bar\n- Ctrl+P: preferences")
+                content = _("Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nThe arrow on the bottom bar opens more formatting.")
             },
             Note () {
                 title = _("Sync with Nextcloud"),

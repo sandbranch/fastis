@@ -48,7 +48,10 @@ unit_tests = {
     'RandomBag': files (
         meson.project_source_root() + '/src/Objects/Themes.vala',
         meson.project_source_root() + '/src/Services/RandomBag.vala',
-    )
+    ),
+    'Markdown': files (
+        meson.project_source_root() + '/src/Utils/Markdown.vala',
+    ),
 }
 
 test_deps = [

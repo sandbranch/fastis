@@ -1,6 +1,7 @@
 # Formatting in Fästis: review and proposal
 
-Written 2026-12-17 for David to decide on. Nothing here is built yet.
+Written 2026-12-17 for David to decide on. **Decided the same day and built**
+(answers in section 5).
 
 The aim: notes stay simple and distraction free. Formatting comes in three
 layers, from always there to on request:
@@ -185,11 +186,13 @@ turn a sticky note into a word processor.
 Suggested order: fix Enter on an empty bullet, then styling, then layer 1,
 layer 2, layer 3.
 
-## 5. Decisions for you
+## 5. Decisions (David, 2026-12-17)
 
-1. `* ` typed at line start is stored as `- `. Fine? (Recommended.)
-2. Bullets shown as a dimmed `-`, or drawn as a `•` over it? (Dimmed `-` first,
-   the drawn dot is polish for later.)
-3. Ctrl+U left unused? (Recommended.)
-4. The fold-out toolbar list in layer 3: anything to add or drop?
-5. "Format as I type" on by default? (Recommended.)
+1. `* ` typed at line start is stored as `- `: yes.
+2. Bullets shown as a dimmed `-`: yes, no drawn dot.
+3. Ctrl+U left unused: yes.
+4. The fold-out toolbar list: as proposed.
+5. "Format as I type" on by default: yes.
+
+Built as proposed. Tests: `tests/Markdown.test.vala` (the rules) and
+`fastis-debs/test-format` (23 typing cases on a virtual screen).

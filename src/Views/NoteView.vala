@@ -152,6 +152,12 @@
         append (scrolled);
         append (actionbar);
 
+        // sandbranch: the fold-out formatting bar, below the bottom bar; it goes with the
+        // bottom bar when that is hidden (Ctrl+T)
+        var formatbar = new Jorts.FormatBar ();
+        actionbar.actionbar.bind_property ("revealed", formatbar, "visible", BindingFlags.SYNC_CREATE);
+        append (formatbar);
+
 
         /***************************************************/
         /*              CONNECTS AND BINDS                 */
@@ -163,9 +169,6 @@
         //Application.settings.bind ("hide-bar", actionbar, "revealed", SettingsBindFlags.INVERT_BOOLEAN);
         //textview.bind_property ("on_list_item", actionbar.list_button, "active", GLib.BindingFlags.DEFAULT);
 
-        Application.settings.bind (KEY_LIST,
-            textview, "listprefix",
-            GLib.SettingsBindFlags.DEFAULT);
     }
 
     // Randomize the button emoji when clicked

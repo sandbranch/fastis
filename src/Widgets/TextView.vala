@@ -3,53 +3,110 @@
  * SPDX-FileCopyrightText:  2017-2024 Lains
  *                          2025 Contributions from the ellie_Commons community (github.com/ellie-commons/)
  *                          2025-2026 Stella & Charlie (teamcons.carrd.co)
+ *                          2026 sandbranch
  */
 
 /**
- * A textview for our sticky notes.
- * Inherits Hypertextview to detect links and emails
- * Adds a list feature which is a hot mess
+ * The text of a sticky note. Inherits HyperTextView to detect links and e-mails.
+ *
+ * sandbranch: Markdown, in three layers (docs/formatting-review.md):
+ *  - styling: bold looks bold, headings are larger, Markdown characters are dimmed,
+ *    checkboxes are drawn as boxes you can click; the text itself is never changed
+ *  - shortcuts and the formatting bar's actions (Ctrl+B, I, K, E, 1-3, Shift+X, Shift+7,
+ *    Shift+8, Shift+9, Shift+D)
+ *  - format as you type (can be turned off): "* " and "[] " at the start of a line, lists
+ *    continued on Enter and ended on an empty item, Backspace and Tab on list items
+ * The rules themselves are in Utils/Markdown.vala.
  */
 public class Jorts.TextView : Jorts.HyperTextView {
 
-    // We subclass the buffer to manage the list feature at a lower level
-    // We need to keep a reference to its "Extended version"
     public Jorts.TextBuffer list_buffer;
 
-   /**
-    * We listen to the keyboard to intervene in some situations:
-    * - When someone backspaces on a prefix, to delete it
-    * - When someone hits Enter from a list item, to expand it
-    */
     private Gtk.EventControllerKey keyboard;
 
-    // We need to keep this reference so we can disconnect a handler after using it
-    private Gdk.FrameClock? frame_clock;
-
-    // Convenience
     public string text {
         owned get {return buffer.text.dup ();}
         set {buffer.text = value;}
     }
 
-    // Wrapper, handles changing prefixes in a convenient way
-    private ListPrefix _listprefix = ListPrefix.DISABLED;
-    public ListPrefix listprefix {
-        get {return _listprefix;}
-        set {
-            list_buffer.list_item_prefix = value.to_string ();
-            _listprefix = value;
-            refresh_indentation ();
-        }
-    }
-
     public SimpleActionGroup actions {get; construct;}
     public const string ACTION_PREFIX = "textview.";
     public const string ACTION_TOGGLE_LIST = "action_toggle_list";
+    public const string ACTION_NUMBERS = "md_numbers";
+    public const string ACTION_TASK = "md_task";
+    public const string ACTION_BOLD = "md_bold";
+    public const string ACTION_ITALIC = "md_italic";
+    public const string ACTION_STRIKE = "md_strike";
+    public const string ACTION_CODE = "md_code";
+    public const string ACTION_LINK = "md_link";
+    public const string ACTION_HEADING = "md_heading";   // cycles large, medium, small, normal
+    public const string ACTION_H1 = "md_h1";
+    public const string ACTION_H2 = "md_h2";
+    public const string ACTION_H3 = "md_h3";
+    public const string ACTION_DATE = "md_date";
+    public const string ACTION_CLEAR_DONE = "md_clear_done";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
-        { ACTION_TOGGLE_LIST, toggle_list}
+        { ACTION_TOGGLE_LIST, toggle_list},
+        { ACTION_NUMBERS, toggle_numbers},
+        { ACTION_TASK, toggle_task},
+        { ACTION_BOLD, action_bold},
+        { ACTION_ITALIC, action_italic},
+        { ACTION_STRIKE, action_strike},
+        { ACTION_CODE, action_code},
+        { ACTION_LINK, action_link},
+        { ACTION_HEADING, action_heading},
+        { ACTION_H1, action_h1},
+        { ACTION_H2, action_h2},
+        { ACTION_H3, action_h3},
+        { ACTION_DATE, action_date},
+        { ACTION_CLEAR_DONE, action_clear_done},
     };
+
+    /**
+     * Shortcuts, also shown in the tooltips of the formatting bar.
+     * Not "const": Vala does not NULL-terminate const arrays, and GTK reads a list of
+     * accels until NULL, so one action would take the next ones' keys too.
+     */
+    public static string[] ACCELS_BOLD = {"<Control>b"};
+    public static string[] ACCELS_ITALIC = {"<Control>i"};
+    public static string[] ACCELS_STRIKE = {"<Control><Shift>x"};
+    public static string[] ACCELS_CODE = {"<Control>e"};
+    public static string[] ACCELS_LINK = {"<Control>k"};
+    public static string[] ACCELS_LIST = {"<Control><Shift>8", "<Shift>F12"};
+    public static string[] ACCELS_NUMBERS = {"<Control><Shift>7"};
+    public static string[] ACCELS_TASK = {"<Control><Shift>9"};
+    public static string[] ACCELS_DATE = {"<Control><Shift>d"};
+
+    // Styling
+    private Gtk.TextTag tag_mark;
+    private Gtk.TextTag tag_bold;
+    private Gtk.TextTag tag_italic;
+    private Gtk.TextTag tag_strike;
+    private Gtk.TextTag tag_code;
+    private Gtk.TextTag tag_code_block;
+    private Gtk.TextTag tag_h1;
+    private Gtk.TextTag tag_h2;
+    private Gtk.TextTag tag_h3;
+    private Gtk.TextTag tag_quote;
+    private Gtk.TextTag tag_rule;
+    private Gtk.TextTag tag_done;
+    private Gtk.TextTag tag_box;
+    private Gtk.TextTag tag_box_pad;   // widens the " " of "[ ]" to the width of "x"
+    private Gtk.TextTag tag_link;
+    private Gee.HashMap<int, Gtk.TextTag> hang_tags;
+    private Gtk.TextTag[] md_tags;
+
+    private uint restyle_id = 0;
+    private Gdk.RGBA text_color;
+    private bool colors_known = false;
+    private bool space_typed = false;
+
+    private struct Box {
+        int start;    // offset of "["
+        bool done;
+    }
+    private Box[] boxes = {};
 
     public TextView () {
         Object (
@@ -64,167 +121,643 @@ public class Jorts.TextView : Jorts.HyperTextView {
     }
 
     construct {
-
         actions = new SimpleActionGroup ();
         actions.add_action_entries (ACTION_ENTRIES, this);
         insert_action_group ("textview", actions);
 
         unowned var app = ((Gtk.Application) GLib.Application.get_default ());
-        app.set_accels_for_action (ACTION_PREFIX + ACTION_TOGGLE_LIST, {"<Shift>F12"});
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_TOGGLE_LIST, ACCELS_LIST);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_NUMBERS, ACCELS_NUMBERS);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_TASK, ACCELS_TASK);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_BOLD, ACCELS_BOLD);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_ITALIC, ACCELS_ITALIC);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_STRIKE, ACCELS_STRIKE);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_CODE, ACCELS_CODE);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_LINK, ACCELS_LINK);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_H1, {"<Control>1"});
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_H2, {"<Control>2"});
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_H3, {"<Control>3"});
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_DATE, ACCELS_DATE);
 
         keyboard = new Gtk.EventControllerKey ();
         keyboard.key_pressed.connect (on_key_pressed);
         add_controller (keyboard);
+
+        // Clicking a checkbox ticks it. In the capture phase, before the text view moves
+        // the cursor.
+        var click = new Gtk.GestureClick () {
+            button = Gdk.BUTTON_PRIMARY,
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+        click.pressed.connect (on_pressed);
+        add_controller (click);
 
         // Alternate way to access preferences
         var menuitem_pref = new GLib.MenuItem (
             _("Show Preferences"),
             Application.ACTION_PREFIX + Application.ACTION_SHOW_PREFERENCES
         );
-
         var menuitem_quit = new GLib.MenuItem (
             _("Quit %s").printf (NICENAME),
             Application.ACTION_PREFIX + Application.ACTION_QUIT
         );
-
         var extra = new GLib.Menu ();
         var section = new GLib.Menu ();
-
         section.append_item (menuitem_pref);
         section.append_item (menuitem_quit);
         extra.append_section (null, section);
         extra_menu = extra;
 
-        // We pretty much only use list_buffer since it has the added features
         list_buffer = new Jorts.TextBuffer ();
         buffer = (Gtk.TextBuffer)list_buffer;
 
+        create_tags ();
+        buffer.changed.connect (queue_restyle);
+        buffer.insert_text.connect_after (on_text_inserted);
 
-        /***************************************************/
-        /*              CONNECTS AND BINDS                 */
-        /***************************************************/
-
-        // This a workaround to ensure we always have correct indent at windows start
-        realize.connect (refresh_indentation);
-        notify ["monospace"].connect (queue_refresh_indentation);
+        realize.connect (() => {
+            queue_restyle ();
+            var window = get_root () as Gtk.Window;
+            if (window != null) {
+                window.notify["is-active"].connect (update_code_font);
+            }
+        });
+        Application.settings.changed[KEY_SCRIBBLY].connect (update_code_font);
+        notify["monospace"].connect (queue_refresh_indentation);
     }
 
+    /* ------------------------------------------------------------------ */
+    /* Styling                                                             */
+    /* ------------------------------------------------------------------ */
 
-    private void refresh_indentation () {
-        var layout = create_pango_layout (_listprefix.to_string ());
-        int indent_width, h;
-        layout.get_pixel_size (out indent_width, out h);
-
-        //debug ("NEW SIZE: %i", indent_width);
-        list_buffer.indent_width = indent_width;
+    private void create_tags () {
+        tag_mark = buffer.create_tag ("md-mark");
+        tag_bold = buffer.create_tag ("md-bold", "weight", Pango.Weight.BOLD);
+        tag_italic = buffer.create_tag ("md-italic", "style", Pango.Style.ITALIC);
+        tag_strike = buffer.create_tag ("md-strike", "strikethrough", true);
+        tag_code = buffer.create_tag ("md-code", "family", "monospace");
+        tag_code_block = buffer.create_tag ("md-code-block", "family", "monospace");
+        tag_h1 = buffer.create_tag ("md-h1", "weight", Pango.Weight.BOLD, "scale", 1.5);
+        tag_h2 = buffer.create_tag ("md-h2", "weight", Pango.Weight.BOLD, "scale", 1.25);
+        tag_h3 = buffer.create_tag ("md-h3", "weight", Pango.Weight.BOLD, "scale", 1.1);
+        tag_quote = buffer.create_tag ("md-quote", "style", Pango.Style.ITALIC);
+        tag_rule = buffer.create_tag ("md-rule");
+        tag_done = buffer.create_tag ("md-done", "strikethrough", true);
+        tag_box = buffer.create_tag ("md-box");
+        tag_box_pad = buffer.create_tag ("md-box-pad");
+        tag_link = buffer.create_tag ("md-link", "underline", Pango.Underline.SINGLE);
+        hang_tags = new Gee.HashMap<int, Gtk.TextTag> ();
+        md_tags = {tag_mark, tag_bold, tag_italic, tag_strike, tag_code, tag_code_block, tag_h1,
+                   tag_h2, tag_h3, tag_quote, tag_rule, tag_done, tag_box, tag_box_pad, tag_link};
     }
 
     /**
-     * Refreshing after zoom changes requires to wait for layouting phase
-     * This is used so we wait for the appropriate moment to measure prefix size and update indentation
+     * Dimmed colours follow the note's text colour, which depends on the note colour and
+     * on dark mode. Checked on every frame, updated when it changed.
      */
-    public void queue_refresh_indentation () {
-        frame_clock = get_frame_clock ();
-
-        // No frame_clock, no widget to see, no need to proceed
-        // Without this the thing still works, but spits a lot of errors at app start
-        if (frame_clock == null) {
-            return;
+    public override void snapshot (Gtk.Snapshot snapshot) {
+        var color = get_color ();
+        if (!colors_known || !color.equal (text_color)) {
+            text_color = color;
+            colors_known = true;
+            Idle.add (() => {update_colors (); return Source.REMOVE;});
         }
+        base.snapshot (snapshot);
+    }
 
-        frame_clock.request_phase (LAYOUT);
-        frame_clock.layout.connect (clock);
+    private Gdk.RGBA with_alpha (double alpha) {
+        var c = text_color;
+        c.alpha = (float) (c.alpha * alpha);
+        return c;
+    }
+
+    private void update_colors () {
+        tag_mark.foreground_rgba = with_alpha (0.4);
+        tag_rule.foreground_rgba = with_alpha (0.35);
+        tag_done.foreground_rgba = with_alpha (0.5);
+        tag_quote.foreground_rgba = with_alpha (0.8);
+        tag_code.background_rgba = with_alpha (0.08);
+        tag_code_block.paragraph_background_rgba = with_alpha (0.06);
+        // Drawn instead, see snapshot_layer. Not quite 0: a fully transparent colour is ignored.
+        tag_box.foreground_rgba = with_alpha (0.002);
+        queue_draw ();
     }
 
     /**
-     * Clock 
+     * Scribble mode swaps the note's font when the note is not focused; code must not
+     * keep a readable font then.
      */
-    private void clock () {
-        refresh_indentation ();
-        frame_clock.layout.disconnect (clock);
+    private void update_code_font () {
+        var window = get_root () as Gtk.Window;
+        var scribbled = window != null && window.has_css_class (STYLE_SCRIBBLED) && !window.is_active;
+        tag_code.family_set = !scribbled;
+        tag_code_block.family_set = !scribbled;
     }
 
+    private void queue_restyle () {
+        if (restyle_id != 0) {return;}
+        restyle_id = Idle.add (() => {
+            restyle_id = 0;
+            restyle ();
+            return Source.REMOVE;
+        });
+    }
 
-    public void toggle_list () {
+    public void queue_refresh_indentation () {
+        // Hanging indents are measured in pixels: redo them for the new font size
+        foreach (var tag in hang_tags.values) {buffer.tag_table.remove (tag);}
+        hang_tags.clear ();
+        queue_restyle ();
+    }
+
+    private void restyle () {
         Gtk.TextIter start, end;
-        buffer.get_selection_bounds (out start, out end);
+        buffer.get_bounds (out start, out end);
+        foreach (var tag in md_tags) {buffer.remove_tag (tag, start, end);}
+        foreach (var tag in hang_tags.values) {buffer.remove_tag (tag, start, end);}
 
-        var first_line = start.get_line ();
-        var last_line = end.get_line ();
-        //debug ("got " + first_line.to_string () + " to " + last_line.to_string ());
+        // Ticked and unticked boxes take the same room, so their text lines up
+        tag_box_pad.letter_spacing = (text_width ("x") - text_width (" ")) * Pango.SCALE;
 
-        var selected_is_list = list_buffer.is_list (first_line, last_line);
+        Box[] found = {};
+        var text = buffer.text;
+        foreach (var span in Md.scan (text)) {
+            Gtk.TextTag? tag = null;
+            switch (span.style) {
+                case Md.Style.MARK: tag = tag_mark; break;
+                case Md.Style.BOLD: tag = tag_bold; break;
+                case Md.Style.ITALIC: tag = tag_italic; break;
+                case Md.Style.STRIKE: tag = tag_strike; break;
+                case Md.Style.CODE: tag = tag_code; break;
+                case Md.Style.CODE_BLOCK: tag = tag_code_block; break;
+                case Md.Style.H1: tag = tag_h1; break;
+                case Md.Style.H2: tag = tag_h2; break;
+                case Md.Style.H3: tag = tag_h3; break;
+                case Md.Style.QUOTE: tag = tag_quote; break;
+                case Md.Style.RULE: tag = tag_rule; break;
+                case Md.Style.DONE: tag = tag_done; break;
+                case Md.Style.LINK: tag = tag_link; break;
+                case Md.Style.BOX:
+                    tag = tag_box;
+                    found += Box () {start = span.start, done = span.n == 1};
+                    if (span.n == 0) {
+                        Gtk.TextIter p1, p2;
+                        buffer.get_iter_at_offset (out p1, span.start + 1);
+                        buffer.get_iter_at_offset (out p2, span.start + 2);
+                        buffer.apply_tag (tag_box_pad, p1, p2);
+                    }
+                    break;
+                case Md.Style.HANG:
+                    Gtk.TextIter ls;
+                    buffer.get_iter_at_offset (out ls, span.start);
+                    var prefix = list_buffer.line_text (ls.get_line ());
+                    tag = hang_tag (Md.sub (prefix, 0, span.n));
+                    break;
+            }
+            Gtk.TextIter a, b;
+            buffer.get_iter_at_offset (out a, span.start);
+            buffer.get_iter_at_offset (out b, span.end);
+            if (span.style == Md.Style.HANG || span.style == Md.Style.CODE_BLOCK) {
+                // Paragraph properties apply from the line's first character
+                if (!b.ends_line ()) {b.forward_to_line_end ();}
+            }
+            buffer.apply_tag (tag, a, b);
+        }
+        boxes = found;
+        queue_draw ();
+    }
+
+    private int text_width (string s) {
+        int width, height;
+        create_pango_layout (s).get_pixel_size (out width, out height);
+        return width;
+    }
+
+    /**
+     * Wrapped lines of a list item line up under its text, not under the marker
+     */
+    private Gtk.TextTag hang_tag (string prefix) {
+        var layout = create_pango_layout (prefix);
+        int width, height;
+        layout.get_pixel_size (out width, out height);
+        var tag = hang_tags[width];
+        if (tag == null) {
+            // GTK keeps the first line at the margin and moves the wrapped lines in
+            tag = buffer.create_tag (null,
+                "accumulative-margin", true,
+                "left-margin", 0,
+                "indent", -width);
+            hang_tags[width] = tag;
+        }
+        return tag;
+    }
+
+    /**
+     * Checkboxes: the "[ ]" text is invisible, a box is drawn over it
+     */
+    public override void snapshot_layer (Gtk.TextViewLayer layer, Gtk.Snapshot snapshot) {
+        if (layer != Gtk.TextViewLayer.ABOVE_TEXT || boxes.length == 0) {return;}
+        var color = with_alpha (0.75);
+        var fill = with_alpha (0.85);
+        Gdk.RGBA tick = {1, 1, 1, 0.95f};
+
+        foreach (var box in boxes) {
+            if (box.start + 3 > buffer.get_char_count ()) {continue;}
+            Gtk.TextIter a, b;
+            buffer.get_iter_at_offset (out a, box.start);
+            buffer.get_iter_at_offset (out b, box.start + 2);
+            Gdk.Rectangle ra, rb;
+            get_iter_location (a, out ra);
+            get_iter_location (b, out rb);
+            if (ra.y != rb.y) {continue;}   // wrapped in the middle: leave it
+
+            float size = ra.height * 0.62f;
+            float cx = (ra.x + rb.x + rb.width) / 2.0f;
+            float cy = ra.y + ra.height / 2.0f;
+            Graphene.Rect rect = {};
+            rect.init (cx - size / 2, cy - size / 2, size, size);
+            Gsk.RoundedRect rounded = {};
+            rounded.init_from_rect (rect, size * 0.22f);
+
+            if (box.done) {
+                snapshot.push_rounded_clip (rounded);
+                snapshot.append_color (fill, rect);
+                snapshot.pop ();
+                var path = new Gsk.PathBuilder ();
+                path.move_to (cx - size * 0.27f, cy + size * 0.02f);
+                path.line_to (cx - size * 0.07f, cy + size * 0.21f);
+                path.line_to (cx + size * 0.28f, cy - size * 0.2f);
+                var stroke = new Gsk.Stroke (size * 0.14f);
+                stroke.set_line_cap (Gsk.LineCap.ROUND);
+                stroke.set_line_join (Gsk.LineJoin.ROUND);
+                snapshot.append_stroke (path.to_path (), stroke, tick);
+            } else {
+                float w = float.max (1.2f, size * 0.1f);
+                snapshot.append_border (rounded, {w, w, w, w}, {color, color, color, color});
+            }
+        }
+    }
+
+    private void on_pressed (Gtk.GestureClick gesture, int n_press, double x, double y) {
+        if (boxes.length == 0) {return;}
+        int bx, by;
+        window_to_buffer_coords (Gtk.TextWindowType.WIDGET, (int) x, (int) y, out bx, out by);
+        Gtk.TextIter it;
+        if (!get_iter_at_location (out it, bx, by)) {return;}
+        var offset = it.get_offset ();
+        foreach (var box in boxes) {
+            if (offset >= box.start && offset < box.start + 3) {
+                buffer.begin_user_action ();
+                list_buffer.replace_range (box.start + 1, box.start + 2, box.done ? " " : "x");
+                buffer.end_user_action ();
+                gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+                return;
+            }
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Format as you type                                                  */
+    /* ------------------------------------------------------------------ */
+
+    private bool auto () {
+        return Application.settings.get_boolean (KEY_AUTOFORMAT);
+    }
+
+    private bool has_selection () {
+        Gtk.TextIter a, b;
+        return buffer.get_selection_bounds (out a, out b);
+    }
+
+    /**
+     * Inside a ``` code block nothing is formatted
+     */
+    private bool in_code_block (int line) {
+        var lines = list_buffer.lines ();
+        var inside = false;
+        for (var i = 0; i < line && i < lines.length; i++) {
+            var l = lines[i].chug ();
+            if (l.has_prefix ("```") || l.has_prefix ("~~~")) {inside = !inside;}
+        }
+        return inside;
+    }
+
+    private bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
+        var ctrl = (state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK)) != 0;
+        var shift = (state & Gdk.ModifierType.SHIFT_MASK) != 0;
+
+        // Ctrl+Shift+7, 8, 9: with Shift held the key is "&", "*", "(" (or, on a Swedish
+        // keyboard, "/", "(", ")"), so GTK's accels never match. Go by the digit on the key.
+        if ((state & Gdk.ModifierType.CONTROL_MASK) != 0 && shift) {
+            uint plain;
+            int group = (int) keyboard.get_group ();
+            if (get_display ().translate_key (keycode, 0, group, out plain, null, null, null)) {
+                switch (plain) {
+                    case Gdk.Key.@7: toggle_numbers (); return true;
+                    case Gdk.Key.@8: toggle_list (); return true;
+                    case Gdk.Key.@9: toggle_task (); return true;
+                    default: break;
+                }
+            }
+        }
+        if (ctrl || !auto ()) {return false;}
+
+        switch (keyval) {
+            case Gdk.Key.Return:
+            case Gdk.Key.KP_Enter:
+                return on_enter (shift);
+            case Gdk.Key.BackSpace:
+                return on_backspace ();
+            case Gdk.Key.Tab:
+            case Gdk.Key.ISO_Left_Tab:
+                return on_tab (shift || keyval == Gdk.Key.ISO_Left_Tab);
+            case Gdk.Key.space:
+                space_typed = true;
+                return false;
+            default:
+                return false;
+        }
+    }
+
+    /**
+     * "* " becomes "- ", "[] " a checkbox. Done just after the space arrives, as its own
+     * undo step, so Ctrl+Z brings back exactly what was typed.
+     */
+    private void on_text_inserted (ref Gtk.TextIter pos, string new_text, int length) {
+        if (!space_typed || new_text != " ") {return;}
+        space_typed = false;
+        Idle.add (() => {
+            int column;
+            var line = list_buffer.cursor_line (out column);
+            var before = Md.sub (list_buffer.line_text (line), 0, column);
+            var replacement = Md.autoformat (before);
+            if (replacement != null && !in_code_block (line)) {
+                Gtk.TextIter start;
+                buffer.get_iter_at_line (out start, line);
+                var offset = start.get_offset ();
+                buffer.begin_user_action ();
+                list_buffer.replace_range (offset, offset + column, replacement);
+                buffer.end_user_action ();
+            }
+            return Source.REMOVE;
+        });
+    }
+
+    private bool on_enter (bool shift) {
+        if (has_selection ()) {return false;}
+        int column;
+        var line = list_buffer.cursor_line (out column);
+        if (in_code_block (line)) {return false;}
+        var text = list_buffer.line_text (line);
+        var item = Md.parse (text);
+        if (item.kind == Md.Kind.NONE || column < item.prefix_length ()) {return false;}
 
         buffer.begin_user_action ();
-        if (selected_is_list) {
-            list_buffer.remove_list (first_line, last_line);
-
+        if (shift) {
+            // A new line in the same item, lined up under its text
+            buffer.insert_at_cursor ("\n" + string.nfill (item.prefix_length (), ' '), -1);
+        } else if (item.rest.strip () == "" && column == text.char_count ()) {
+            // Enter on an empty item: out one level, or out of the list
+            if (item.indent.length > 0) {
+                var step = int.min (item.indent.length, Md.indent_step (item));
+                list_buffer.replace_line (line, item.indent.substring (step) + item.marker);
+            } else {
+                list_buffer.replace_line (line, "");
+            }
         } else {
-            list_buffer.set_list (first_line, last_line);
+            buffer.insert_at_cursor ("\n" + item.indent + Md.next_marker (item), -1);
+            if (item.kind == Md.Kind.NUMBER) {
+                list_buffer.apply_edits (Md.renumber (list_buffer.lines (), line + 1));
+            }
         }
-        refresh_indentation ();
         buffer.end_user_action ();
+        scroll_mark_onscreen (buffer.get_insert ());
+        return true;
+    }
 
+    private bool on_backspace () {
+        if (has_selection ()) {return false;}
+        int column;
+        var line = list_buffer.cursor_line (out column);
+        var item = Md.parse (list_buffer.line_text (line));
+        if (item.kind == Md.Kind.NONE || column != item.prefix_length ()) {return false;}
+
+        // Right after the marker: remove the marker, keep the text
+        Gtk.TextIter start;
+        buffer.get_iter_at_line (out start, line);
+        var offset = start.get_offset () + item.indent.char_count ();
+        buffer.begin_user_action ();
+        list_buffer.replace_range (offset, offset + item.marker.char_count (), "");
+        if (item.kind == Md.Kind.NUMBER) {
+            list_buffer.apply_edits (Md.renumber (list_buffer.lines (), line + 1));
+        }
+        buffer.end_user_action ();
+        return true;
+    }
+
+    private bool on_tab (bool outdent) {
+        Gtk.TextIter a, b;
+        buffer.get_selection_bounds (out a, out b);
+        var first = a.get_line ();
+        var last = b.get_line ();
+        if (last > first && b.starts_line ()) {last--;}
+
+        var any = false;
+        for (var l = first; l <= last; l++) {
+            if (Md.parse (list_buffer.line_text (l)).kind != Md.Kind.NONE) {any = true;}
+        }
+        if (!any) {return false;}
+
+        buffer.begin_user_action ();
+        for (var l = first; l <= last; l++) {
+            var text = list_buffer.line_text (l);
+            var item = Md.parse (text);
+            if (item.kind == Md.Kind.NONE) {continue;}
+            Gtk.TextIter start;
+            buffer.get_iter_at_line (out start, l);
+            var offset = start.get_offset ();
+            var step = Md.indent_step (item);
+            if (outdent) {
+                var remove = int.min (item.indent.length, step);
+                if (remove > 0) {list_buffer.replace_range (offset, offset + remove, "");}
+            } else {
+                list_buffer.replace_range (offset, offset, string.nfill (step, ' '));
+            }
+        }
+        for (var l = first; l <= last; l++) {
+            list_buffer.apply_edits (Md.renumber (list_buffer.lines (), l));
+        }
+        buffer.end_user_action ();
+        return true;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Actions: shortcuts and the formatting bar                           */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * The lines a line-wise action works on: the selected ones, or the cursor's
+     */
+    private void selected_lines (out int first, out int last) {
+        Gtk.TextIter a, b;
+        buffer.get_selection_bounds (out a, out b);
+        first = a.get_line ();
+        last = b.get_line ();
+        if (last > first && b.starts_line ()) {last--;}
+    }
+
+    /**
+     * Replaces lines first..last with new ones, as one undo step, cursor at the end
+     */
+    private void replace_lines (int first, int last, string[] lines) {
+        Gtk.TextIter a, b;
+        buffer.get_iter_at_line (out a, first);
+        buffer.get_iter_at_line (out b, last);
+        if (!b.ends_line ()) {b.forward_to_line_end ();}
+        var start = a.get_offset ();
+        buffer.begin_user_action ();
+        list_buffer.replace_range (start, b.get_offset (), string.joinv ("\n", lines));
+        buffer.end_user_action ();
+        buffer.get_iter_at_line (out b, last);
+        if (!b.ends_line ()) {b.forward_to_line_end ();}
+        buffer.place_cursor (b);
         grab_focus ();
     }
 
+    private string[] get_lines (int first, int last) {
+        string[] lines = {};
+        for (var l = first; l <= last; l++) {lines += list_buffer.line_text (l);}
+        return lines;
+    }
+
+    public void toggle_list () {
+        int first, last;
+        selected_lines (out first, out last);
+        replace_lines (first, last, Md.toggle_bullets (get_lines (first, last)));
+    }
+
+    public void toggle_numbers () {
+        int first, last;
+        selected_lines (out first, out last);
+        replace_lines (first, last, Md.toggle_numbers (get_lines (first, last)));
+    }
+
+    public void toggle_task () {
+        int first, last;
+        selected_lines (out first, out last);
+        string[] lines = {};
+        foreach (var l in get_lines (first, last)) {lines += Md.toggle_task (l);}
+        replace_lines (first, last, lines);
+    }
+
+    private void heading (int level) {
+        int first, last;
+        selected_lines (out first, out last);
+        string[] lines = {};
+        foreach (var l in get_lines (first, last)) {lines += Md.toggle_heading (l, level);}
+        replace_lines (first, last, lines);
+    }
+
+    private void action_h1 () {heading (1);}
+    private void action_h2 () {heading (2);}
+    private void action_h3 () {heading (3);}
 
     /**
-     * Handler whenever a key is pressed, to see if user needs something and get ahead
-     * Some local stuff is deduplicated in the Ifs, because i do not like the idea of getting computation done not needed 98% of the time
+     * The heading button: large, medium, small, normal, large...
      */
-    private bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
-
-
-        // If backspace on a prefix: Delete the prefix.
-        if (keyval == Gdk.Key.BackSpace) {
-
-            Gtk.TextIter start, end;
-            list_buffer.get_selection_bounds (out start, out end);
-            var line_number = start.get_line ();
-
-            if (list_buffer.has_prefix (line_number)) {
-
-                list_buffer.get_iter_at_line_offset (out start, line_number, 0);
-                var text_in_line = list_buffer.get_slice (start, end, false);
-                //debug ("Length detected: %i", text_in_line.length);
-
-                if (text_in_line == _listprefix.to_string ()) {
-                    print ("\nremoving prefix at line %i", line_number);
-                    list_buffer.begin_user_action ();
-                    list_buffer.remove_prefix (line_number);
-                    list_buffer.end_user_action ();
-
-                    // Stop - Do not propagate further
-                    return true;
-                }
-            }
-
-        // If Enter on a list item, add a list prefix on the new line
-        } else if (keyval == Gdk.Key.Return) {
-            Gtk.TextIter start, end;
-            buffer.get_selection_bounds (out start, out end);
-            var line_number = start.get_line ();
-
-            if (list_buffer.has_prefix (line_number)) {
-
-                buffer.begin_user_action ();
-                buffer.insert_at_cursor ("\n" + _listprefix.to_string (), -1);
-
-                // Ensure new line has tag applied since it was just inserted
-                buffer.get_iter_at_line_offset (out start, line_number + 1, 0);
-                end = start.copy ();
-                end.forward_to_line_end ();
-                buffer.apply_tag_by_name (TextBuffer.LIST_TAG_NAME, start, end);
-
-                buffer.end_user_action ();
-
-                return true;
-            }
+    private void action_heading () {
+        int first, last;
+        selected_lines (out first, out last);
+        var line = list_buffer.line_text (first);
+        var level = 0;
+        while (level < line.length && line[level] == '#') {level++;}
+        if (level >= 3) {
+            heading (level);   // pressing its own level again removes it
+        } else {
+            heading (level + 1);
         }
+    }
 
-        // Nothing, carry on
-        return false;
+    private void wrap (string mark) {
+        Gtk.TextIter a, b;
+        buffer.get_selection_bounds (out a, out b);
+        if (a.get_line () != b.get_line ()) {
+            // Across lines: just put the marks around the selection
+            buffer.begin_user_action ();
+            var end = b.get_offset ();
+            var start = a.get_offset ();
+            list_buffer.replace_range (end, end, mark);
+            list_buffer.replace_range (start, start, mark);
+            buffer.end_user_action ();
+            grab_focus ();
+            return;
+        }
+        var line = a.get_line ();
+        var text = list_buffer.line_text (line);
+        int new_start, new_end;
+        var result = Md.toggle_wrap (text, mark, a.get_line_offset (), b.get_line_offset (),
+                                     out new_start, out new_end);
+        buffer.begin_user_action ();
+        list_buffer.replace_line (line, result);
+        buffer.end_user_action ();
+        Gtk.TextIter s, e;
+        buffer.get_iter_at_line_offset (out s, line, new_start);
+        buffer.get_iter_at_line_offset (out e, line, new_end);
+        buffer.select_range (s, e);
+        grab_focus ();
+    }
+
+    private void action_bold () {wrap ("**");}
+    private void action_italic () {wrap ("*");}
+    private void action_strike () {wrap ("~~");}
+    private void action_code () {wrap ("`");}
+
+    private void action_link () {
+        get_clipboard ().read_text_async.begin (null, (obj, res) => {
+            string? clip = null;
+            try {
+                clip = get_clipboard ().read_text_async.end (res);
+            } catch (Error e) {}
+
+            Gtk.TextIter a, b;
+            buffer.get_selection_bounds (out a, out b);
+            var selected = buffer.get_slice (a, b, true);
+            int cursor;
+            var link = Md.make_link (selected, clip, out cursor);
+            var start = a.get_offset ();
+            buffer.begin_user_action ();
+            list_buffer.replace_range (start, b.get_offset (), link);
+            buffer.end_user_action ();
+            Gtk.TextIter c;
+            buffer.get_iter_at_offset (out c, start + cursor);
+            buffer.place_cursor (c);
+            grab_focus ();
+        });
+    }
+
+    private void action_date () {
+        var date = new DateTime.now_local ().format ("%Y-%m-%d");
+        buffer.begin_user_action ();
+        buffer.delete_selection (true, true);
+        buffer.insert_at_cursor (date, -1);
+        buffer.end_user_action ();
+        grab_focus ();
+    }
+
+    /**
+     * Removes the ticked checkboxes. One undo step, so Ctrl+Z brings them back.
+     */
+    private void action_clear_done () {
+        var cleared = Md.clear_done (buffer.text);
+        if (cleared == buffer.text) {return;}
+        Gtk.TextIter a, b;
+        buffer.get_bounds (out a, out b);
+        buffer.begin_user_action ();
+        buffer.delete (ref a, ref b);
+        buffer.get_start_iter (out a);
+        buffer.insert (ref a, cleared, -1);
+        buffer.end_user_action ();
+        grab_focus ();
     }
 
     ~TextView () {

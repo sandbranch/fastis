@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-	<enum id="@APP_ID@.list-prefix">
-		<value value='0' nick="disabled"/>
-		<value value='1' nick="bullet"/>
-		<value value='2' nick="dash"/>
-		<value value='3' nick="wave"/>
-		<value value='4' nick="dot"/>
-	</enum>
-
 	<schema path="@APP_PATH@/" id="@APP_ID@">
 		<key name="scribbly-mode-active" type="b">
 			<default>false</default>
@@ -19,15 +11,20 @@
 			<summary>Hide actionbar</summary>
 			<description>Whether to hide the actionbar and its buttons</description>
 		</key>
-		<key enum="@APP_ID@.list-prefix" name="list-prefix">
-      		<default>'bullet'</default>
-      		<summary>List item prefix</summary>
-      		<description>The string to use at the start of a list item</description>
-    	</key>
 		<key name="autostart" type="b">
 			<default>false</default>
 			<summary>Autostart the app</summary>
 			<description>Cannot read systems flag, so may desync if user does shit</description>
+		</key>
+		<key name="format-as-you-type" type="b">
+			<default>true</default>
+			<summary>Format as you type</summary>
+			<description>Turn "* " into a bullet and "[] " into a checkbox at the start of a line, continue lists on Enter</description>
+		</key>
+		<key name="formatting-bar" type="b">
+			<default>false</default>
+			<summary>Show the formatting bar</summary>
+			<description>Whether the fold-out row of formatting buttons is open</description>
 		</key>
 		<key name="nc-server" type="s">
 			<default>''</default>

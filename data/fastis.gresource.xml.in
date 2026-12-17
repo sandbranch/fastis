@@ -3,5 +3,7 @@
   <gresource prefix="@APP_PATH@/">
     <file compressed="true" alias="Application.css">Application.css</file>
     <file compressed="true" alias="Themes.css">Themes.css</file>
+    <!-- sandbranch: found by GtkApplication's <resource base>/icons search path -->
+    <file compressed="true" alias="icons/scalable/actions/fastis-heading-symbolic.svg">icons/actions/fastis-heading-symbolic.svg</file>
   </gresource>
 </gresources>

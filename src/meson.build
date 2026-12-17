@@ -31,7 +31,6 @@ sources = files (
     'Objects' / 'Zoom.vala',
     'Objects' / 'Themes.vala',
     'Objects' / 'NoteData.vala',
-    'Objects' / 'ListPrefix.vala',
 
     'Utils' / 'Random.vala',
     'Utils' / 'Plain.vala',
@@ -46,6 +45,8 @@ sources = files (
     'Services' / 'Positions.vala',
     'Services' / 'NextcloudSync.vala',
     'Utils' / 'Welcome.vala',
+    'Utils' / 'Markdown.vala',
+    'Widgets' / 'FormatBar.vala',
 
     'Widgets' / 'EditableLabel.vala',
     'Widgets' / 'HyperTextView.vala',
