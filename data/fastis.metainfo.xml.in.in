@@ -22,8 +22,8 @@
     <developer id="io.github.sandbranch">
         <name>sandbranch</name>
     </developer>
-    <url type="homepage">https://git.katalyst.now/sandbranch/jorts</url>
-    <url type="vcs-browser">https://git.katalyst.now/sandbranch/jorts</url>
+    <url type="homepage">https://git.katalyst.now/sandbranch/fastis</url>
+    <url type="vcs-browser">https://git.katalyst.now/sandbranch/fastis</url>
 
     <branding>
       <color type="primary" scheme_preference="light">#f9d65c</color>

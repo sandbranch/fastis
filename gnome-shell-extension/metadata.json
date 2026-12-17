@@ -3,5 +3,5 @@
   "name": "Fästis note positions",
   "description": "Puts Fästis sticky notes back where they were. On Wayland apps cannot place their own windows, so this remembers where each note was moved to (Fästis saves it with the note) and moves the note there when it opens again.",
   "shell-version": ["48", "49", "50"],
-  "url": "https://git.katalyst.now/sandbranch/jorts"
+  "url": "https://git.katalyst.now/sandbranch/fastis"
 }

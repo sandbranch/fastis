@@ -12,7 +12,7 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
 - libadwaita instead of Granite, so it follows the desktop's style, with CSS
   that keeps notes crisp when unfocused.
 - Start at login through a plain XDG autostart entry.
-- Linux only, packaged as a .deb (see `sandbranch/jorts-debs`).
+- Linux only, packaged as a .deb (see `sandbranch/fastis-debs`).
 
 Planned: notes as Markdown, a fold-out formatting row, and sync with
 Nextcloud Notes (one category of notes shown as stickies).
