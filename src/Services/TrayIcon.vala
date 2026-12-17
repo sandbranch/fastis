@@ -141,11 +141,24 @@ public class Jorts.TrayItem : Object {
 
     public string category { owned get {return "ApplicationStatus";} }
     public string id { owned get {return APP_ID;} }
-    public string title { owned get {return "Jorts";} }
+    public string title { owned get {return _("Sticky notes");} }
     public string status { owned get {return "Active";} }
     public int window_id { get {return 0;} }
-    public string icon_name { owned get {return APP_ID;} }
-    public string icon_theme_path { owned get {return "";} }
+    public string icon_name { owned get {return APP_ID + "-symbolic";} }
+    public string icon_theme_path { owned get {return own_icon_dir ();} }
+
+    /**
+     * <prefix>/share/icons next to our executable, so the panel finds the symbol even when
+     * Jorts runs from somewhere other than /usr (a preview, a local build)
+     */
+    private static string own_icon_dir () {
+        try {
+            var exe = FileUtils.read_link ("/proc/self/exe");
+            var dir = Path.build_filename (Path.get_dirname (Path.get_dirname (exe)), "share", "icons");
+            if (FileUtils.test (dir, FileTest.IS_DIR)) {return dir;}
+        } catch (FileError e) {}
+        return "";
+    }
     public string overlay_icon_name { owned get {return "";} }
     public string attention_icon_name { owned get {return "";} }
     public bool item_is_menu { get {return false;} }

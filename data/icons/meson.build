@@ -24,6 +24,13 @@ endforeach
 
 install_data(
     icon_variant / 'scalable.svg',
-    install_dir: datadir / 'icons' / 'scalable' / 'apps',
+    install_dir: datadir / 'icons' / 'hicolor' / 'scalable' / 'apps',     # sandbranch: inside hicolor, so themes find it
     rename: app_id + '.svg'
+    )
+
+# sandbranch: monochrome symbol for the tray icon
+install_data(
+    'jorts-symbolic.svg',
+    install_dir: datadir / 'icons' / 'hicolor' / 'symbolic' / 'apps',
+    rename: app_id + '-symbolic.svg'
     )

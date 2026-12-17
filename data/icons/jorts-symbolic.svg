@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- sandbranch: tray symbol, a sticky note with a folded corner and two lines of writing -->
+  <path fill="#2e3436" fill-rule="evenodd"
+        d="M3.5 1.5h9a2 2 0 0 1 2 2v6.6l-4.4 4.4H3.5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z
+           M3.5 3a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5H9.5v-2.5a1.5 1.5 0 0 1 1.5-1.5H13V3.5a.5.5 0 0 0-.5-.5z
+           M4.5 5h7v1.5h-7z M4.5 8h4.5v1.5H4.5z"/>
+</svg>
