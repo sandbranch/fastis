@@ -45,6 +45,7 @@ sources = files (
     'Services' / 'TrayIcon.vala',
     'Services' / 'Positions.vala',
     'Services' / 'NextcloudSync.vala',
+    'Utils' / 'Welcome.vala',
 
     'Widgets' / 'EditableLabel.vala',
     'Widgets' / 'HyperTextView.vala',

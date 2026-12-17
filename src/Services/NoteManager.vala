@@ -46,11 +46,11 @@ public class Jorts.NoteManager : Object {
         Json.Array loaded_data = storage.load ();
 
         if (loaded_data.get_length () == 0) {
-            var note_data = new NoteData ();
-            note_data.theme = DEFAULT_THEME;
-
-            debug ("No note in storage! Let's create a new one\n");
-            create_note (note_data);
+            // sandbranch: first start, a few notes that show what Fästis does
+            debug ("No note in storage! Showing the welcome notes\n");
+            foreach (var note_data in Jorts.Welcome.create ()) {
+                create_note (note_data);
+            }
 
         } else {
             foreach (var json_data in loaded_data.get_elements ()) {

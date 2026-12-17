@@ -259,6 +259,8 @@ public class Jorts.NextcloudSync : Object {
             var title = note.note_title;
 
             if (note.nc_id == 0) {
+                // Untouched welcome notes stay on this computer
+                if (Welcome.is_untouched (title, content)) {continue;}
                 yield create_remote (note, title, content);
                 continue;
             }
