@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 sandbranch
+//
+// Jorts note positions. On Wayland only the compositor can place windows, so:
+//  - when a Jorts note window is moved, report where it is to Jorts (SetPosition), which
+//    saves the position with the note in saved_state.json;
+//  - when a Jorts note window appears, ask Jorts where it belongs (GetPosition) and put
+//    it there.
+// Jorts answers on its own D-Bus object <app path>/Positions; windows are named by their
+// GtkApplicationWindow object path.
+
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+const APP_ID = 'page.codeberg.elly_code.jorts';
+const IFACE = 'page.codeberg.elly_code.jorts.Positions';
+const SAVE_DELAY_MS = 400;
+
+export default class JortsPositions extends Extension {
+    enable() {
+        this._tracked = new Map();   // MetaWindow -> {ids, saveId, restoring}
+        this._createdId = global.display.connect('window-created',
+            (_display, window) => this._watch(window));
+        for (const actor of global.get_window_actors())
+            this._watch(actor.meta_window, true);
+    }
+
+    disable() {
+        global.display.disconnect(this._createdId);
+        for (const window of [...this._tracked.keys()])
+            this._forget(window);
+        this._tracked = null;
+    }
+
+    // gtk_* properties can arrive a moment after the window is created
+    _watch(window, alreadyPlaced = false) {
+        if (window.get_gtk_application_id() === APP_ID) {
+            this._track(window, alreadyPlaced);
+            return;
+        }
+        if (window.get_gtk_application_id() !== null)
+            return;
+        const id = window.connect('notify::gtk-application-id', () => {
+            window.disconnect(id);
+            if (window.get_gtk_application_id() === APP_ID)
+                this._track(window, alreadyPlaced);
+        });
+    }
+
+    _track(window, alreadyPlaced) {
+        if (this._tracked.has(window))
+            return;
+        const state = {ids: [], saveId: 0, restoring: !alreadyPlaced};
+        this._tracked.set(window, state);
+
+        state.ids.push(window.connect('position-changed', () => this._queueSave(window)));
+        state.ids.push(window.connect('unmanaging', () => {
+            this._saveNow(window);
+            this._forget(window);
+        }));
+
+        if (alreadyPlaced)
+            return;
+
+        this._call(window, 'GetPosition', new GLib.Variant('(s)', [window.get_gtk_window_object_path()]),
+            '(bii)', reply => {
+                if (!this._tracked?.has(window))
+                    return;
+                if (!reply) {
+                    // Jorts did not answer: never overwrite its saved position with
+                    // wherever the shell happened to place the window
+                    state.restoring = false;
+                    state.noAnswer = true;
+                    return;
+                }
+                const [known, x, y] = reply.deepUnpack();
+                if (known) {
+                    window.move_frame(true, x, y);
+                    // Placement may still run when the window is first shown; apply again
+                    const shownId = window.connect('shown', () => {
+                        window.disconnect(shownId);
+                        window.move_frame(true, x, y);
+                        state.restoring = false;
+                    });
+                    state.ids.push(shownId);
+                    GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
+                        state.restoring = false;
+                        return GLib.SOURCE_REMOVE;
+                    });
+                } else {
+                    state.restoring = false;
+                    this._queueSave(window);
+                }
+            });
+    }
+
+    _forget(window) {
+        const state = this._tracked?.get(window);
+        if (!state)
+            return;
+        for (const id of state.ids) {
+            try {
+                window.disconnect(id);
+            } catch (e) {}
+        }
+        if (state.saveId)
+            GLib.source_remove(state.saveId);
+        this._tracked.delete(window);
+    }
+
+    _queueSave(window) {
+        const state = this._tracked?.get(window);
+        if (!state || state.restoring || state.noAnswer)
+            return;
+        if (state.saveId)
+            GLib.source_remove(state.saveId);
+        state.saveId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SAVE_DELAY_MS, () => {
+            state.saveId = 0;
+            this._saveNow(window);
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _saveNow(window) {
+        const state = this._tracked?.get(window);
+        if (!state || state.restoring || state.noAnswer)
+            return;
+        const rect = window.get_frame_rect();
+        this._call(window, 'SetPosition',
+            new GLib.Variant('(sii)', [window.get_gtk_window_object_path(), rect.x, rect.y]),
+            null, () => {});
+    }
+
+    _call(window, method, params, replyType, callback) {
+        const busName = window.get_gtk_unique_bus_name();
+        const appPath = window.get_gtk_application_object_path();
+        if (!busName || !appPath || !window.get_gtk_window_object_path()) {
+            callback(null);
+            return;
+        }
+        Gio.DBus.session.call(busName, `${appPath}/Positions`, IFACE, method, params,
+            replyType ? new GLib.VariantType(replyType) : null,
+            Gio.DBusCallFlags.NONE, 2000, null, (conn, res) => {
+                try {
+                    callback(conn.call_finish(res));
+                } catch (e) {
+                    // An older Jorts without positions, or it quit: nothing to do
+                    callback(null);
+                }
+            });
+    }
+}

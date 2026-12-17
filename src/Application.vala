@@ -117,6 +117,16 @@ public class Jorts.Application : Gtk.Application {
         );
 
         preferences = new Jorts.PreferenceWindow (this);
+        // sandbranch: note positions for the jorts-positions GNOME Shell extension. Exported
+        // before any note opens, because the extension asks as soon as a window appears.
+        if (get_dbus_connection () != null) {
+            try {
+                get_dbus_connection ().register_object (get_dbus_object_path () + Jorts.Positions.PATH_SUFFIX, new Jorts.Positions ());
+            } catch (IOError e) {
+                warning ("Cannot export note positions: %s", e.message);
+            }
+        }
+
         note_manager.init ();
 
         // sandbranch: tray icon (show/hide all, new note, recent notes)

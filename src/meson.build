@@ -41,6 +41,7 @@ sources = files (
     'Services' / 'ScribblyController.vala',
     'Services' / 'ColorController.vala',
     'Services' / 'TrayIcon.vala',
+    'Services' / 'Positions.vala',
 
     'Widgets' / 'EditableLabel.vala',
     'Widgets' / 'HyperTextView.vala',

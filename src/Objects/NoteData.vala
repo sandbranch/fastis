@@ -26,6 +26,8 @@ public class Jorts.NoteData {
     public int height;
     public bool hidden;         // sandbranch: closed (hidden) but kept, not deleted
     public int64 last_active;   // sandbranch: unix time the note was last focused or edited
+    public int x;               // sandbranch: last position on screen, -1 if unknown. Set and
+    public int y;               // applied by the jorts-positions GNOME Shell extension
 
     // The standard constructor only does random
     public NoteData () {
@@ -38,6 +40,8 @@ public class Jorts.NoteData {
         height = DEFAULT_HEIGHT;
         hidden = false;
         last_active = GLib.get_real_time () / 1000000;
+        x = -1;
+        y = -1;
     }    
 
     /**
@@ -59,6 +63,8 @@ public class Jorts.NoteData {
         height      = (int)node.get_int_member_with_default ("height", DEFAULT_HEIGHT);
         hidden      = node.get_boolean_member_with_default ("hidden", false);
         last_active = node.get_int_member_with_default ("last_active", 0);
+        x           = (int)node.get_int_member_with_default ("x", -1);
+        y           = (int)node.get_int_member_with_default ("y", -1);
     }
 
     /**
@@ -87,6 +93,10 @@ public class Jorts.NoteData {
         builder.add_boolean_value (hidden);
         builder.set_member_name ("last_active");
         builder.add_int_value (last_active);
+        builder.set_member_name ("x");
+        builder.add_int_value (x);
+        builder.set_member_name ("y");
+        builder.add_int_value (y);
         builder.end_object ();
 
         return builder.get_root ().get_object ();

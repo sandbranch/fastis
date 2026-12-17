@@ -125,6 +125,13 @@ subdir('data')
 subdir('src')
 subdir('tests')
 
+# sandbranch: GNOME Shell extension that remembers and restores note positions (Wayland)
+install_data(
+    'gnome-shell-extension' / 'metadata.json',
+    'gnome-shell-extension' / 'extension.js',
+    install_dir: datadir / 'gnome-shell' / 'extensions' / 'jorts-positions@sandbranch.github.io'
+    )
+
 if windows
     subdir('build-aux' / 'windows')
 endif
