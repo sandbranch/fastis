@@ -118,6 +118,22 @@
         editablelabel = new Jorts.EditableLabel ();
         headerbar.set_title_widget (editablelabel);
 
+        // sandbranch: close without deleting, top right where people look for it.
+        // The note stays in the tray menu.
+        var close_button = new Gtk.Button () {
+            action_name = StickyNoteWindow.ACTION_PREFIX + StickyNoteWindow.ACTION_HIDE,
+            icon_name = "window-close-symbolic",
+            valign = Gtk.Align.CENTER,
+            tooltip_markup = Jorts.markup_accel_tooltip (
+                {"<Control>w"},
+                _("Close sticky note (keeps it, reopen it from the tray)")
+            ),
+            has_frame = false
+        };
+        close_button.add_css_class (STYLE_THEMEDBUTTON);
+        close_button.add_css_class ("note-close");
+        headerbar.pack_end (close_button);
+
         textview = new Jorts.TextView ();
         scrolled = new Gtk.ScrolledWindow () {
             child = textview,

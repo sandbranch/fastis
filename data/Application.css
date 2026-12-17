@@ -225,3 +225,44 @@ window.themed actionbar .themedbutton:hover,
 window.themed actionbar .themedbutton:focus {
     background-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.12));
 }
+
+/* sandbranch: renaming a note. libadwaita gives the title's text field a white view
+ * background; keep it on the paper, with a soft rounded tint instead of a hard frame. */
+window.themed editablelabel {
+    border-radius: 8px;
+}
+
+window.themed editablelabel > stack > text {
+    background-color: transparent;
+    color: var(--accent-color-900);
+}
+
+window.themed editablelabel.editing {
+    border-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.35));
+    background-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.06));
+}
+
+window.themed editablelabel.editing text selection {
+    color: var(--accent-color-100);
+    background-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.75));
+}
+
+/* sandbranch: the close button, top right. Small and quiet until the pointer is near. */
+window.themed headerbar button.note-close {
+    min-width: 22px;
+    min-height: 22px;
+    padding: 2px;
+    border-radius: 50%;
+}
+
+window.themed headerbar button.note-close image {
+    color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.55));
+}
+
+window.themed headerbar button.note-close:hover {
+    background-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.12));
+}
+
+window.themed headerbar button.note-close:hover image {
+    color: var(--accent-color-900);
+}
