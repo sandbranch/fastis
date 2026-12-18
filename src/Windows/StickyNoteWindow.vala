@@ -129,6 +129,11 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         set {view.content = value;}
     }
 
+    /** sandbranch: a picture's link changed (uploaded to Nextcloud) */
+    public void replace_link (string old_link, string new_link) {
+        view.textview.replace_link (old_link, new_link);
+    }
+
     public Themes note_theme {
         get {return color_controller.theme;}
         set {color_controller.theme = value;}

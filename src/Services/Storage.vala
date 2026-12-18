@@ -42,6 +42,7 @@ public class Jorts.Storage : Object {
         }
 
         datadir = File.new_for_path (path_data);
+        Attachments.base_dir = Path.build_filename (path_data, NOTES_DIR);   // sandbranch
         ensure_datadir ();
 
         storage_file_path = GLib.Path.build_path (Path.DIR_SEPARATOR_S, path_data, filename);

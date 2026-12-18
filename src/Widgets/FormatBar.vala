@@ -28,6 +28,7 @@ public class Jorts.FormatBar : Adw.Bin {
         row.append (button ("checkbox-checked-symbolic", TextView.ACTION_TASK, TextView.ACCELS_TASK, _("Checkbox, or tick it")));
         row.append (button ("view-list-ordered-symbolic", TextView.ACTION_NUMBERS, TextView.ACCELS_NUMBERS, _("Numbered list")));
         row.append (button ("insert-link-symbolic", TextView.ACTION_LINK, TextView.ACCELS_LINK, _("Link")));
+        row.append (button ("insert-image-symbolic", TextView.ACTION_IMAGE, null, _("Add a picture (or paste one, or drop it on the note)")));
         row.append (button ("edit-clear-all-symbolic", TextView.ACTION_CLEAR_DONE, null, _("Clear done: remove ticked checkboxes (Ctrl+Z brings them back)")));
         row.append (button ("x-office-calendar-symbolic", TextView.ACTION_DATE, TextView.ACCELS_DATE, _("Insert today's date")));
 

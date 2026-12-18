@@ -26,7 +26,7 @@ namespace Jorts.Welcome {
             Note () {
                 title = _("Writing"),
                 theme = Jorts.Themes.BLUEBERRY,
-                content = _("Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nCtrl+Shift+↑ and ↓ move lines. The arrow on the bottom bar opens more formatting.")
+                content = _("Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nCtrl+Shift+↑ and ↓ move lines. Paste or drop a picture to add it. The arrow in the bottom left corner opens more formatting.")
             },
             Note () {
                 title = _("Sync with Nextcloud"),
@@ -53,7 +53,8 @@ namespace Jorts.Welcome {
      */
     private const string[] EARLIER = {
         "Sticky notes for your desktop. Just write; it is saved as you type.\n\n- ✕ or Ctrl+W puts a note away. It is *not* deleted.\n- The tray icon shows or hides all notes and lists the recent ones.\n- Delete for good: the bin button, or Ctrl+Shift+W.\n- Ctrl+N new note, Ctrl+L title, Ctrl+P preferences.\n\nYou can delete these notes.",
-        "Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nThe arrow on the bottom bar opens more formatting."
+        "Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nThe arrow on the bottom bar opens more formatting.",
+        "Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nCtrl+Shift+↑ and ↓ move lines. The arrow on the bottom bar opens more formatting."
     };
 
     /**

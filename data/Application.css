@@ -275,3 +275,11 @@ window.themed headerbar button.note-lock:hover image {
 window.themed headerbar button.note-lock.locked image {
     color: var(--accent-color-900);
 }
+
+/* sandbranch: the formatting row's chevron shows open or closed by its direction */
+button.format-toggle:checked {
+    background-color: transparent;
+}
+button.format-toggle:checked:hover {
+    background-color: rgb(from currentColor r g b / 0.1);
+}

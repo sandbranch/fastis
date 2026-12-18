@@ -265,8 +265,15 @@ public class Jorts.NextcloudSync : Object {
                 // Untouched welcome notes stay on this computer
                 if (Welcome.is_untouched (title, content)) {continue;}
                 yield create_remote (note, title, content);
+                // Pictures need the note's id on the server: up they go now, and the
+                // links that point to them go up right after
+                if (yield upload_pictures (note)) {
+                    yield update_remote (note, note.note_title, note.note_content);
+                }
                 continue;
             }
+
+            if (yield upload_pictures (note)) {content = note.note_content;}
 
             Remote? r = remote != null ? remote[note.nc_id.to_string ()] : null;
             if (r != null) {matched.add (note.nc_id.to_string ());}
@@ -330,6 +337,8 @@ public class Jorts.NextcloudSync : Object {
             list_etag = etag ?? "";
         }
 
+        yield download_pictures ();
+
         own_save = true;
         manager.immediately_save ();
         own_save = false;
@@ -350,6 +359,83 @@ public class Jorts.NextcloudSync : Object {
         if (r.title != title) {note.note_title = r.title;}
         mark_synced (note, r.etag, r.title, content);
         list_etag = "";
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Pictures (Notes API 1.4 attachments)                                */
+    /* ------------------------------------------------------------------ */
+
+    // Pictures the server would not give or take: not asked again until Fästis restarts
+    private Gee.HashSet<string> failed_pictures = new Gee.HashSet<string> ();
+
+    /**
+     * Uploads the pictures added here to the note's attachment folder on Nextcloud and
+     * points their links there. True if a link changed.
+     */
+    private async bool upload_pictures (StickyNoteWindow note) {
+        if (note.nc_id == 0 || note.nc_readonly) {return false;}
+        var changed = false;
+        foreach (var link in Attachments.links_in (note.note_content)) {
+            if (!Attachments.is_local (link) || failed_pictures.contains (link)) {continue;}
+            var path = Attachments.file_of (link);
+            if (path == null || !FileUtils.test (path, FileTest.IS_REGULAR)) {continue;}
+            try {
+                uint8[] data;
+                FileUtils.get_data (path, out data);
+                bool uncertain;
+                var type = ContentType.get_mime_type (ContentType.guess (path, data, out uncertain)) ?? "application/octet-stream";
+                var multipart = new Soup.Multipart ("multipart/form-data");
+                multipart.append_form_file ("file", Path.get_basename (path), type, new Bytes (data));
+                var msg = request ("POST", server () + API + "/attachment/%lld".printf (note.nc_id), null);
+                Bytes body;
+                multipart.to_message (msg.request_headers, out body);
+                msg.set_request_body_from_bytes (null, body);
+                var bytes = yield send (msg);
+                if (msg.status_code != 200) {
+                    warning ("Picture %s not uploaded: the server answered %u", link, msg.status_code);
+                    if (msg.status_code >= 400 && msg.status_code < 500) {failed_pictures.add (link);}
+                    continue;
+                }
+                var filename = parse_object (bytes).get_string_member_with_default ("filename", "");
+                if (filename == "") {continue;}
+                var new_link = Attachments.to_link (filename);
+                Attachments.store (new_link, new Bytes (data));
+                note.replace_link (link, new_link);
+                changed = true;
+            } catch (Error e) {
+                warning ("Picture %s not uploaded: %s", link, e.message);
+            }
+        }
+        return changed;
+    }
+
+    /**
+     * Fetches the pictures of synced notes that are not on this computer yet
+     */
+    private async void download_pictures () {
+        var notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
+        notes.add_all (Application.note_manager.open_notes);
+        foreach (unowned var note in notes) {
+            if (note.nc_id == 0) {continue;}
+            foreach (var link in Attachments.links_in (note.note_content)) {
+                if (Attachments.is_local (link) || failed_pictures.contains (link)) {continue;}
+                var file = Attachments.file_of (link);
+                var path = Attachments.relative_path (link);
+                if (file == null || FileUtils.test (file, FileTest.EXISTS)) {continue;}
+                try {
+                    var msg = request ("GET", server () + API + "/attachment/%lld?path=%s".printf (
+                        note.nc_id, Uri.escape_string (path, null, true)), null);
+                    var bytes = yield send (msg);
+                    if (msg.status_code != 200) {
+                        failed_pictures.add (link);
+                        continue;
+                    }
+                    Attachments.store (link, bytes);
+                } catch (Error e) {
+                    warning ("Picture %s not downloaded: %s", link, e.message);
+                }
+            }
+        }
     }
 
     private async void update_remote (StickyNoteWindow note, string title, string content, bool retried = false) throws Error {

@@ -71,7 +71,7 @@
         list_button.add_css_class (STYLE_THEMEDBUTTON);
 
         format_button = new Gtk.ToggleButton () {
-            icon_name = "pan-down-symbolic",
+            icon_name = "fastis-chevron-down-symbolic",
             width_request = ICON_SIZE,
             height_request = ICON_SIZE,
             tooltip_text = _("More formatting"),
@@ -79,9 +79,10 @@
             focus_on_click = false
         };
         format_button.add_css_class (STYLE_THEMEDBUTTON);
+        format_button.add_css_class ("format-toggle");   // no shading when open: the chevron says it
         Application.settings.bind (KEY_FORMATBAR, format_button, "active", SettingsBindFlags.DEFAULT);
         format_button.bind_property ("active", format_button, "icon-name", BindingFlags.SYNC_CREATE,
-            (b, from, ref to) => {to = from.get_boolean () ? "pan-up-symbolic" : "pan-down-symbolic"; return true;});
+            (b, from, ref to) => {to = from.get_boolean () ? "fastis-chevron-up-symbolic" : "fastis-chevron-down-symbolic"; return true;});
 
         emojichooser_popover = new Gtk.EmojiChooser ();
         emoji_button = new Gtk.MenuButton () {

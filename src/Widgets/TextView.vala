@@ -48,6 +48,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public const string ACTION_CLEAR_DONE = "md_clear_done";
     public const string ACTION_MOVE_UP = "md_move_up";
     public const string ACTION_MOVE_DOWN = "md_move_down";
+    public const string ACTION_IMAGE = "md_image";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_TOGGLE_LIST, toggle_list},
@@ -66,6 +67,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
         { ACTION_CLEAR_DONE, action_clear_done},
         { ACTION_MOVE_UP, action_move_up},
         { ACTION_MOVE_DOWN, action_move_down},
+        { ACTION_IMAGE, action_image},
     };
 
     /**
@@ -112,6 +114,21 @@ public class Jorts.TextView : Jorts.HyperTextView {
         bool done;
     }
     private Box[] boxes = {};
+
+    // sandbranch: pictures, drawn above the line that holds only their link
+    private struct Picture {
+        int line;
+        int width;
+        int height;
+        Gdk.Texture texture;
+    }
+    private Picture[] pictures = {};
+    private Gtk.TextTag tag_image_link;              // the link, as a small dim caption
+    private Gtk.TextTag[] picture_tags = {};         // room above each picture's line
+    private int last_width = 0;
+    private ulong pictures_changed_id = 0;
+    const int PICTURE_MAX_HEIGHT = 320;
+    const int PICTURE_GAP = 4;
 
     public TextView () {
         Object (
@@ -200,6 +217,21 @@ public class Jorts.TextView : Jorts.HyperTextView {
         });
         Application.settings.changed[KEY_SCRIBBLY].connect (update_code_font);
         notify["monospace"].connect (queue_refresh_indentation);
+
+        // sandbranch: pictures: pasted, dropped, or downloaded by the sync
+        paste_clipboard.connect (on_paste);
+        var drop = new Gtk.DropTarget (typeof (Gdk.FileList), Gdk.DragAction.COPY);
+        drop.drop.connect (on_drop);
+        add_controller (drop);
+        pictures_changed_id = Attachments.events ().changed.connect (queue_restyle);
+    }
+
+    public override void dispose () {
+        if (pictures_changed_id != 0) {
+            Attachments.events ().disconnect (pictures_changed_id);
+            pictures_changed_id = 0;
+        }
+        base.dispose ();
     }
 
     /* ------------------------------------------------------------------ */
@@ -222,6 +254,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
         tag_box = buffer.create_tag ("md-box");
         tag_box_pad = buffer.create_tag ("md-box-pad");
         tag_link = buffer.create_tag ("md-link", "underline", Pango.Underline.SINGLE);
+        tag_image_link = buffer.create_tag ("md-image-link", "scale", 0.75);
         hang_tags = new Gee.HashMap<int, Gtk.TextTag> ();
         md_tags = {tag_mark, tag_bold, tag_italic, tag_strike, tag_code, tag_code_block, tag_h1,
                    tag_h2, tag_h3, tag_quote, tag_rule, tag_done, tag_box, tag_box_pad, tag_link};
@@ -251,6 +284,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
         tag_mark.foreground_rgba = with_alpha (0.4);
         tag_rule.foreground_rgba = with_alpha (0.35);
         tag_done.foreground_rgba = with_alpha (0.5);
+        tag_image_link.foreground_rgba = with_alpha (0.4);
         tag_quote.foreground_rgba = with_alpha (0.8);
         tag_code.background_rgba = with_alpha (0.08);
         tag_code_block.paragraph_background_rgba = with_alpha (0.06);
@@ -340,7 +374,59 @@ public class Jorts.TextView : Jorts.HyperTextView {
             buffer.apply_tag (tag, a, b);
         }
         boxes = found;
+        restyle_pictures ();
         queue_draw ();
+    }
+
+    /**
+     * sandbranch: a line holding only ![](link) gets room above it for the picture, as
+     * wide as the note allows and at most PICTURE_MAX_HEIGHT high. The link stays, small
+     * and dim, as its caption: deleting the line removes the picture.
+     */
+    private void restyle_pictures () {
+        foreach (var tag in picture_tags) {buffer.tag_table.remove (tag);}
+        picture_tags = {};
+        Gtk.TextIter start, end;
+        buffer.get_bounds (out start, out end);
+        buffer.remove_tag (tag_image_link, start, end);
+
+        Picture[] found = {};
+        var avail = get_width () - left_margin - right_margin - 2;
+        if (avail < 48) {avail = 240;}
+        var lines = list_buffer.lines ();
+        for (var i = 0; i < lines.length; i++) {
+            if (!lines[i].contains ("![")) {continue;}
+            var link = Attachments.image_on_line (lines[i]);
+            if (link == null) {continue;}
+            Gtk.TextIter a, b;
+            buffer.get_iter_at_line (out a, i);
+            b = a;
+            if (!b.ends_line ()) {b.forward_to_line_end ();}
+            buffer.apply_tag (tag_image_link, a, b);
+
+            var texture = Attachments.texture (link);
+            if (texture == null) {continue;}
+            int w = int.min (texture.width, avail);
+            int h = (int) ((double) w * texture.height / int.max (1, texture.width));
+            if (h > PICTURE_MAX_HEIGHT) {
+                h = PICTURE_MAX_HEIGHT;
+                w = (int) ((double) h * texture.width / int.max (1, texture.height));
+            }
+            var tag = buffer.create_tag (null, "pixels-above-lines", h + 2 * PICTURE_GAP);
+            buffer.apply_tag (tag, a, b);
+            picture_tags += tag;
+            found += Picture () {line = i, width = w, height = h, texture = texture};
+        }
+        pictures = found;
+    }
+
+    public override void size_allocate (int width, int height, int baseline) {
+        base.size_allocate (width, height, baseline);
+        // Pictures fit the note's width: a narrower note makes them smaller
+        if (width != last_width) {
+            last_width = width;
+            if (pictures.length > 0 || buffer.text.contains ("![")) {queue_restyle ();}
+        }
     }
 
     private int text_width (string s) {
@@ -373,6 +459,10 @@ public class Jorts.TextView : Jorts.HyperTextView {
      */
     public override void snapshot_layer (Gtk.TextViewLayer layer, Gtk.Snapshot snapshot) {
         base.snapshot_layer (layer, snapshot);
+        if (layer == Gtk.TextViewLayer.BELOW_TEXT) {
+            draw_pictures (snapshot);
+            return;
+        }
         if (layer != Gtk.TextViewLayer.ABOVE_TEXT || boxes.length == 0) {return;}
         var color = with_alpha (0.75);
         var fill = with_alpha (0.85);
@@ -413,6 +503,165 @@ public class Jorts.TextView : Jorts.HyperTextView {
                 snapshot.append_border (rounded, {w, w, w, w}, {color, color, color, color});
             }
         }
+    }
+
+    private void draw_pictures (Gtk.Snapshot snapshot) {
+        foreach (var picture in pictures) {
+            if (picture.line >= buffer.get_line_count ()) {continue;}
+            Gtk.TextIter it;
+            buffer.get_iter_at_line (out it, picture.line);
+            int y, height;
+            get_line_yrange (it, out y, out height);
+            Gdk.Rectangle at;
+            get_iter_location (it, out at);
+            Graphene.Rect rect = {};
+            rect.init (at.x, y + PICTURE_GAP, picture.width, picture.height);
+            Gsk.RoundedRect rounded = {};
+            rounded.init_from_rect (rect, 6);
+            snapshot.push_rounded_clip (rounded);
+            snapshot.append_texture (picture.texture, rect);
+            snapshot.pop ();
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* sandbranch: adding pictures                                         */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Puts a picture's link on a line of its own at the cursor, as one undo step
+     */
+    public void insert_picture (string link) {
+        Gtk.TextIter at;
+        buffer.get_iter_at_mark (out at, buffer.get_insert ());
+        var text = "![](%s)".printf (link);
+        if (!at.starts_line ()) {text = "\n" + text;}
+        if (!at.ends_line () || at.is_end ()) {text += "\n";}
+        buffer.begin_user_action ();
+        buffer.delete_selection (true, true);
+        buffer.insert_at_cursor (text, -1);
+        buffer.end_user_action ();
+        scroll_mark_onscreen (buffer.get_insert ());
+    }
+
+    /**
+     * Ctrl+V with a picture on the clipboard (a screenshot, an image copied in a
+     * browser) or picture files copied in the file manager. Text wins when there is
+     * text too, as when cells are copied from a spreadsheet.
+     */
+    private void on_paste () {
+        if (!editable) {return;}
+        var clipboard = get_clipboard ();
+        var formats = clipboard.get_formats ();
+        if (formats.contain_mime_type ("text/plain") || formats.contain_mime_type ("text/plain;charset=utf-8")) {
+            if (!formats.contain_gtype (typeof (Gdk.FileList))) {return;}
+        }
+        if (formats.contain_gtype (typeof (Gdk.FileList))) {
+            Signal.stop_emission_by_name (this, "paste-clipboard");
+            clipboard.read_value_async.begin (typeof (Gdk.FileList), Priority.DEFAULT, null, (obj, res) => {
+                try {
+                    var value = clipboard.read_value_async.end (res);
+                    var list = (Gdk.FileList) value.get_boxed ();
+                    if (!add_files (files_of (list))) {
+                        // Not pictures: paste the file names as text, as before
+                        clipboard.read_text_async.begin (null, (o, r) => {
+                            try {
+                                var t = clipboard.read_text_async.end (r);
+                                if (t != null) {buffer.insert_at_cursor (t, -1);}
+                            } catch (Error e) {}
+                        });
+                    }
+                } catch (Error e) {
+                    warning ("Cannot paste: %s", e.message);
+                }
+            });
+            return;
+        }
+        if (formats.contain_gtype (typeof (Gdk.Texture))) {
+            Signal.stop_emission_by_name (this, "paste-clipboard");
+            clipboard.read_texture_async.begin (null, (obj, res) => {
+                try {
+                    var texture = clipboard.read_texture_async.end (res);
+                    if (texture != null) {insert_picture (Attachments.save_texture (texture));}
+                } catch (Error e) {
+                    warning ("Cannot paste the picture: %s", e.message);
+                }
+            });
+        }
+    }
+
+    /**
+     * Changes a picture's link where it stands, without touching the cursor or the rest
+     * of the text (the sync does this once a picture is on Nextcloud)
+     */
+    public void replace_link (string old_link, string new_link) {
+        Gtk.TextIter start, a, b;
+        buffer.get_start_iter (out start);
+        var needle = "](" + old_link;
+        while (start.forward_search (needle, Gtk.TextSearchFlags.TEXT_ONLY, out a, out b, null)) {
+            a.forward_chars (2);
+            buffer.delete (ref a, ref b);
+            buffer.insert (ref a, new_link, -1);
+            start = a;
+        }
+    }
+
+    private bool on_drop (Gtk.DropTarget target, Value value, double x, double y) {
+        if (!editable) {return false;}
+        int bx, by;
+        window_to_buffer_coords (Gtk.TextWindowType.WIDGET, (int) x, (int) y, out bx, out by);
+        Gtk.TextIter it;
+        get_iter_at_location (out it, bx, by);
+        buffer.place_cursor (it);
+        return add_files (files_of ((Gdk.FileList) value.get_boxed ()));
+    }
+
+    /**
+     * Copies the pictures among the files into the note; false if there were none
+     */
+    private static File[] files_of (Gdk.FileList list) {
+        File[] files = {};
+        foreach (unowned var file in list.get_files ()) {files += file;}
+        return files;
+    }
+
+    private bool add_files (File[] files) {
+        var added = false;
+        foreach (var file in files) {
+            if (!Attachments.is_image (file)) {continue;}
+            try {
+                insert_picture (Attachments.save_file (file));
+                added = true;
+            } catch (Error e) {
+                warning ("Cannot add %s: %s", file.get_path () ?? "?", e.message);
+            }
+        }
+        return added;
+    }
+
+    private void action_image () {
+        var filter = new Gtk.FileFilter () {name = _("Pictures")};
+        filter.add_mime_type ("image/*");
+        var filters = new ListStore (typeof (Gtk.FileFilter));
+        filters.append (filter);
+        var dialog = new Gtk.FileDialog () {
+            title = _("Add a picture"),
+            filters = filters,
+            default_filter = filter
+        };
+        dialog.open_multiple.begin (get_root () as Gtk.Window, null, (obj, res) => {
+            try {
+                var model = dialog.open_multiple.end (res);
+                File[] files = {};
+                for (uint i = 0; i < model.get_n_items (); i++) {
+                    files += (File) model.get_item (i);
+                }
+                add_files (files);
+                grab_focus ();
+            } catch (Error e) {
+                // Cancelled
+            }
+        });
     }
 
     private void on_pressed (Gtk.GestureClick gesture, int n_press, double x, double y) {

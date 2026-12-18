@@ -27,6 +27,12 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
   checkbox; Enter continues a list. More in a fold-out bar (the arrow in the
   bottom left corner). See `docs/formatting-review.md`. Ctrl+Shift+Up and Down move
   lines; a list item takes its sub-items along.
+- Pictures: paste one (a screenshot, an image copied in a browser, picture
+  files copied in the file manager), drop it on a note, or use the picture
+  button in the fold-out bar. It shows under its own `![](...)` line, as wide
+  as the note. Synced pictures go to the note's attachment folder on
+  Nextcloud (Notes 4.12.3 or later), the same place the Notes web app and
+  Nextcloud Text keep theirs; pictures added there come down here.
 
 - In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the
   note), pin it on top and on every workspace (needs the GNOME Shell

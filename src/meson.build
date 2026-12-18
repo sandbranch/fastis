@@ -47,6 +47,7 @@ sources = files (
     'Services' / 'Positions.vala',
     'Services' / 'NextcloudSync.vala',
     'Services' / 'SearchProvider.vala',
+    'Services' / 'Attachments.vala',
     'Services' / 'GlobalShortcut.vala',
     'Utils' / 'Welcome.vala',
     'Utils' / 'Markdown.vala',
