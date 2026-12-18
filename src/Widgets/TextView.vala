@@ -49,6 +49,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public const string ACTION_MOVE_UP = "md_move_up";
     public const string ACTION_MOVE_DOWN = "md_move_down";
     public const string ACTION_IMAGE = "md_image";
+    public const string ACTION_INSERT = "insert_text";   // sandbranch: text at the cursor
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_TOGGLE_LIST, toggle_list},
@@ -68,6 +69,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
         { ACTION_MOVE_UP, action_move_up},
         { ACTION_MOVE_DOWN, action_move_down},
         { ACTION_IMAGE, action_image},
+        { ACTION_INSERT, action_insert, "s"},
     };
 
     /**
@@ -121,11 +123,23 @@ public class Jorts.TextView : Jorts.HyperTextView {
         int width;
         int height;
         Gdk.Texture texture;
+        float x;      // where it was last drawn, in buffer coordinates
+        float y;
+        bool alone;   // its link is hidden: the picture fills the line's own height too
     }
+    // Resizing by the corners
+    private int hover_picture = -1;
+    private int drag_picture = -1;
+    private int drag_start_width;
+    private bool drag_from_left;
+    const int HANDLE = 9;
     private Picture[] pictures = {};
     private Gtk.TextTag tag_image_link;              // the link, as a small dim caption
+    private Gtk.TextTag tag_image_hidden;            // the link, out of sight
+    private int cursor_line = -1;
     private Gtk.TextTag[] picture_tags = {};         // room above each picture's line
     private int last_width = 0;
+    private int last_height = 0;
     private ulong pictures_changed_id = 0;
     const int PICTURE_MAX_HEIGHT = 320;
     const int PICTURE_GAP = 4;
@@ -224,6 +238,33 @@ public class Jorts.TextView : Jorts.HyperTextView {
         drop.drop.connect (on_drop);
         add_controller (drop);
         pictures_changed_id = Attachments.events ().changed.connect (queue_restyle);
+        var motion = new Gtk.EventControllerMotion ();
+        motion.motion.connect (on_motion);
+        motion.leave.connect (() => {
+            if (hover_picture >= 0) {hover_picture = -1; queue_draw ();}
+            set_cursor_from_name (null);
+        });
+        add_controller (motion);
+        // Dragging a picture's corner resizes it; anywhere else the drag selects text
+        var resize = new Gtk.GestureDrag () {
+            button = Gdk.BUTTON_PRIMARY,
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+        resize.drag_begin.connect (on_drag_begin);
+        resize.drag_update.connect (on_drag_update);
+        resize.drag_end.connect (on_drag_end);
+        add_controller (resize);
+        buffer.notify["cursor-position"].connect (() => {
+            if (pictures.length == 0) {return;}
+            Gtk.TextIter it;
+            buffer.get_iter_at_mark (out it, buffer.get_insert ());
+            var line = it.get_line ();
+            if (line == cursor_line) {return;}
+            foreach (var p in pictures) {
+                if (p.line == line || p.line == cursor_line) {queue_restyle (); break;}
+            }
+            cursor_line = line;
+        });
     }
 
     public override void dispose () {
@@ -255,6 +296,9 @@ public class Jorts.TextView : Jorts.HyperTextView {
         tag_box_pad = buffer.create_tag ("md-box-pad");
         tag_link = buffer.create_tag ("md-link", "underline", Pango.Underline.SINGLE);
         tag_image_link = buffer.create_tag ("md-image-link", "scale", 0.75);
+        // Not quite transparent: a fully transparent colour is ignored
+        tag_image_hidden = buffer.create_tag ("md-image-hidden", "size-points", 0.5, "pixels-below-lines", 0, "pixels-inside-wrap", 0,
+                                              "foreground-rgba", Gdk.RGBA () {red = 0, green = 0, blue = 0, alpha = 0.002f});
         hang_tags = new Gee.HashMap<int, Gtk.TextTag> ();
         md_tags = {tag_mark, tag_bold, tag_italic, tag_strike, tag_code, tag_code_block, tag_h1,
                    tag_h2, tag_h3, tag_quote, tag_rule, tag_done, tag_box, tag_box_pad, tag_link};
@@ -389,10 +433,17 @@ public class Jorts.TextView : Jorts.HyperTextView {
         Gtk.TextIter start, end;
         buffer.get_bounds (out start, out end);
         buffer.remove_tag (tag_image_link, start, end);
+        buffer.remove_tag (tag_image_hidden, start, end);
+        Gtk.TextIter cursor;
+        buffer.get_iter_at_mark (out cursor, buffer.get_insert ());
+        cursor_line = cursor.get_line ();
 
         Picture[] found = {};
+        // Always smaller than the note: as wide as its text, as high as what shows
         var avail = get_width () - left_margin - right_margin - 2;
         if (avail < 48) {avail = 240;}
+        var max_height = get_height () - top_margin - bottom_margin - 40;
+        if (max_height < 48) {max_height = PICTURE_MAX_HEIGHT;}
         var lines = list_buffer.lines ();
         for (var i = 0; i < lines.length; i++) {
             if (!lines[i].contains ("![")) {continue;}
@@ -402,20 +453,39 @@ public class Jorts.TextView : Jorts.HyperTextView {
             buffer.get_iter_at_line (out a, i);
             b = a;
             if (!b.ends_line ()) {b.forward_to_line_end ();}
-            buffer.apply_tag (tag_image_link, a, b);
-
             var texture = Attachments.texture (link);
+            // A picture that is here shows alone; its link appears, as a small caption,
+            // only while the cursor is on its line (click the picture to get there)
+            if (texture != null && i != cursor_line) {
+                // The line break too, or it keeps a full line's height
+                var nl = b;
+                nl.forward_char ();
+                buffer.apply_tag (tag_image_hidden, a, nl);
+            } else {
+                buffer.apply_tag (tag_image_link, a, b);
+            }
             if (texture == null) {continue;}
-            int w = int.min (texture.width, avail);
+            var wanted = Attachments.width_on_line (lines[i]);
+            int w = int.min (wanted > 0 ? wanted : texture.width, avail);
             int h = (int) ((double) w * texture.height / int.max (1, texture.width));
-            if (h > PICTURE_MAX_HEIGHT) {
-                h = PICTURE_MAX_HEIGHT;
+            // Unsized pictures stay modest; a size set by dragging is kept, within the note
+            int cap = wanted > 0 ? max_height : int.min (max_height, PICTURE_MAX_HEIGHT);
+            if (h > cap) {
+                h = cap;
                 w = (int) ((double) h * texture.width / int.max (1, texture.height));
             }
-            var tag = buffer.create_tag (null, "pixels-above-lines", h + 2 * PICTURE_GAP);
+            if (drag_picture >= 0 && drag_picture < pictures.length && pictures[drag_picture].line == i) {
+                // Being resized: keep the size the drag gives
+                w = pictures[drag_picture].width;
+                h = pictures[drag_picture].height;
+            }
+            // GTK keeps a full line's height even for the hidden link: the picture uses it
+            var alone = i != cursor_line;
+            var room = h + 2 * PICTURE_GAP - (alone ? text_height () : 0);
+            var tag = buffer.create_tag (null, "pixels-above-lines", int.max (0, room));
             buffer.apply_tag (tag, a, b);
             picture_tags += tag;
-            found += Picture () {line = i, width = w, height = h, texture = texture};
+            found += Picture () {line = i, width = w, height = h, texture = texture, alone = alone};
         }
         pictures = found;
     }
@@ -423,10 +493,17 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public override void size_allocate (int width, int height, int baseline) {
         base.size_allocate (width, height, baseline);
         // Pictures fit the note's width: a narrower note makes them smaller
-        if (width != last_width) {
+        if (width != last_width || height != last_height) {
             last_width = width;
+            last_height = height;
             if (pictures.length > 0 || buffer.text.contains ("![")) {queue_restyle ();}
         }
+    }
+
+    private int text_height () {
+        int width, height;
+        create_pango_layout ("Xy").get_pixel_size (out width, out height);
+        return height;
     }
 
     private int text_width (string s) {
@@ -506,7 +583,8 @@ public class Jorts.TextView : Jorts.HyperTextView {
     }
 
     private void draw_pictures (Gtk.Snapshot snapshot) {
-        foreach (var picture in pictures) {
+        for (var n = 0; n < pictures.length; n++) {
+            var picture = pictures[n];
             if (picture.line >= buffer.get_line_count ()) {continue;}
             Gtk.TextIter it;
             buffer.get_iter_at_line (out it, picture.line);
@@ -515,13 +593,124 @@ public class Jorts.TextView : Jorts.HyperTextView {
             Gdk.Rectangle at;
             get_iter_location (it, out at);
             Graphene.Rect rect = {};
-            rect.init (at.x, y + PICTURE_GAP, picture.width, picture.height);
+            var top = picture.alone ? y + height - picture.height - PICTURE_GAP : y + PICTURE_GAP;
+            rect.init (at.x, top, picture.width, picture.height);
             Gsk.RoundedRect rounded = {};
             rounded.init_from_rect (rect, 6);
             snapshot.push_rounded_clip (rounded);
             snapshot.append_texture (picture.texture, rect);
             snapshot.pop ();
+            pictures[n].x = at.x;     // into the array: a struct taken out is a copy
+            pictures[n].y = top;
+
+            // Four corner handles while the pointer is on it, it is being resized, or the
+            // cursor is on its line
+            if (editable && (n == hover_picture || n == drag_picture || picture.line == cursor_line)) {
+                var ring = with_alpha (0.85);
+                Gdk.RGBA fill = {1, 1, 1, 0.95f};
+                float[] xs = {rect.get_x (), rect.get_x () + rect.get_width ()};
+                float[] ys = {rect.get_y (), rect.get_y () + rect.get_height ()};
+                var outline = Gsk.RoundedRect ();
+                outline.init_from_rect (rect, 6);
+                snapshot.append_border (outline, {1, 1, 1, 1}, {ring, ring, ring, ring});
+                foreach (var hx in xs) {
+                    foreach (var hy in ys) {
+                        Graphene.Rect h = {};
+                        h.init (hx - HANDLE / 2f, hy - HANDLE / 2f, HANDLE, HANDLE);
+                        var r = Gsk.RoundedRect ();
+                        r.init_from_rect (h, HANDLE / 2f);
+                        snapshot.push_rounded_clip (r);
+                        snapshot.append_color (fill, h);
+                        snapshot.pop ();
+                        snapshot.append_border (r, {1.5f, 1.5f, 1.5f, 1.5f}, {ring, ring, ring, ring});
+                    }
+                }
+            }
         }
+    }
+
+    /**
+     * The picture under a point (widget coordinates), and which corner if any:
+     * 0 none, 1 top left, 2 top right, 3 bottom left, 4 bottom right
+     */
+    private int picture_at (double wx, double wy, out int corner) {
+        corner = 0;
+        int bx, by;
+        window_to_buffer_coords (Gtk.TextWindowType.WIDGET, (int) wx, (int) wy, out bx, out by);
+        for (var n = 0; n < pictures.length; n++) {
+            var p = pictures[n];
+            float l = p.x, t = p.y, r = p.x + p.width, b = p.y + p.height;
+            var near = HANDLE;
+            bool at_l = (bx - l).abs () <= near, at_r = (bx - r).abs () <= near;
+            bool at_t = (by - t).abs () <= near, at_b = (by - b).abs () <= near;
+            if ((at_l || at_r) && (at_t || at_b)) {
+                corner = (at_t ? 0 : 2) + (at_l ? 1 : 2);
+                return n;
+            }
+            if (bx >= l && bx <= r && by >= t && by <= b) {return n;}
+        }
+        return -1;
+    }
+
+    private void on_motion (double x, double y) {
+        if (drag_picture >= 0) {return;}
+        int corner = 0;
+        var n = editable ? picture_at (x, y, out corner) : -1;
+        if (n < 0) {corner = 0;}
+        if (n != hover_picture) {
+            hover_picture = n;
+            queue_draw ();
+        }
+        set_cursor_from_name (corner == 1 || corner == 4 ? "nwse-resize"
+                              : corner == 2 || corner == 3 ? "nesw-resize" : null);
+    }
+
+    private void on_drag_begin (Gtk.GestureDrag gesture, double x, double y) {
+        int corner = 0;
+        var n = editable ? picture_at (x, y, out corner) : -1;
+        if (n < 0 || corner == 0) {
+            gesture.set_state (Gtk.EventSequenceState.DENIED);
+            return;
+        }
+        gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+        drag_picture = n;
+        drag_start_width = pictures[n].width;
+        drag_from_left = corner == 1 || corner == 3;
+    }
+
+    private void on_drag_update (Gtk.GestureDrag gesture, double dx, double dy) {
+        if (drag_picture < 0 || drag_picture >= pictures.length) {return;}
+        var p = pictures[drag_picture];
+        var avail = get_width () - left_margin - right_margin - 2;
+        var max_height = get_height () - top_margin - bottom_margin - 40;
+        int w = drag_start_width + (int) (drag_from_left ? -dx : dx);
+        w = w.clamp (32, int.max (32, avail));
+        int h = (int) ((double) w * p.texture.height / int.max (1, p.texture.width));
+        if (max_height > 48 && h > max_height) {
+            h = max_height;
+            w = (int) ((double) h * p.texture.width / int.max (1, p.texture.height));
+        }
+        pictures[drag_picture].width = w;
+        pictures[drag_picture].height = h;
+        queue_restyle ();
+    }
+
+    private void on_drag_end (Gtk.GestureDrag gesture, double dx, double dy) {
+        if (drag_picture < 0 || drag_picture >= pictures.length) {
+            drag_picture = -1;
+            return;
+        }
+        var p = pictures[drag_picture];
+        drag_picture = -1;
+        // The width goes into the line itself, so it is saved and synced: ![|300](link)
+        var line = list_buffer.line_text (p.line);
+        var sized = Attachments.with_width (line, p.width);
+        if (sized != line) {
+            buffer.begin_user_action ();
+            list_buffer.replace_line (p.line, sized);
+            buffer.end_user_action ();
+        }
+        queue_restyle ();
     }
 
     /* ------------------------------------------------------------------ */
@@ -552,7 +741,10 @@ public class Jorts.TextView : Jorts.HyperTextView {
     private void on_paste () {
         if (!editable) {return;}
         var clipboard = get_clipboard ();
-        var formats = clipboard.get_formats ();
+        // From another app the clipboard lists MIME types only: add the types they can
+        // become, or copied files (which also come as a picture of their icons) would
+        // not be seen as files
+        var formats = clipboard.get_formats ().union_deserialize_gtypes ();
         if (formats.contain_mime_type ("text/plain") || formats.contain_mime_type ("text/plain;charset=utf-8")) {
             if (!formats.contain_gtype (typeof (Gdk.FileList))) {return;}
         }
@@ -1016,6 +1208,15 @@ public class Jorts.TextView : Jorts.HyperTextView {
             buffer.place_cursor (c);
             grab_focus ();
         });
+    }
+
+    private void action_insert (SimpleAction action, Variant? param) {
+        if (param == null || !editable) {return;}
+        buffer.begin_user_action ();
+        buffer.delete_selection (true, true);
+        buffer.insert_at_cursor (param.get_string (), -1);
+        buffer.end_user_action ();
+        scroll_mark_onscreen (buffer.get_insert ());
     }
 
     private void action_date () {

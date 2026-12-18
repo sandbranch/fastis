@@ -31,7 +31,10 @@ public class Jorts.Popover : Gtk.Popover {
     public Popover () {
         Object (
             position: Gtk.PositionType.TOP,
-            halign: Gtk.Align.END
+            halign: Gtk.Align.END,
+            // sandbranch: the menu button is in the window's corner, so the menu is
+            // pushed sideways and its pointer would land on its rounded corner
+            has_arrow: false
         );
     }
 

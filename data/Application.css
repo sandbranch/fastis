@@ -276,10 +276,32 @@ window.themed headerbar button.note-lock.locked image {
     color: var(--accent-color-900);
 }
 
-/* sandbranch: the formatting row's chevron shows open or closed by its direction */
-button.format-toggle:checked {
-    background-color: transparent;
+/* sandbranch: the formatting row's chevron shows open or closed by its direction,
+ * so no shading for :checked (it still shades on hover, like the other buttons) */
+actionbar .themedbutton.format-toggle:checked:not(:hover) {
+    background: none;
+    box-shadow: none;
 }
-button.format-toggle:checked:hover {
-    background-color: rgb(from currentColor r g b / 0.1);
+
+/* sandbranch: the character card's button shows "Ω" as text, sized like the icons */
+button.charbutton label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* sandbranch: the formatting row: eleven buttons that fit a narrow note */
+.formatbar button {
+    min-width: 0;
+    min-height: 0;
+    padding: 4px;
+}
+
+/* sandbranch: the character card's group tabs */
+.charcard .linked button {
+    padding: 4px 0;
+    font-size: 15px;
+}
+.charcard flowboxchild button {
+    min-width: 30px;
+    font-size: 15px;
 }

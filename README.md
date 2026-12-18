@@ -33,6 +33,12 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
   as the note. Synced pictures go to the note's attachment folder on
   Nextcloud (Notes 4.12.3 or later), the same place the Notes web app and
   Nextcloud Text keep theirs; pictures added there come down here.
+  Hover over a picture, or click it, for four corner handles: drag one to
+  resize it. The width is kept in the line as `![|300](...)` (Obsidian's
+  convention, ignored by other apps); a picture is never larger than its note.
+  Its link shows, small, only while the cursor is on its line.
+- A character card (Ω in the fold-out bar): arrows, maths signs, Greek
+  letters, marks, quotes, currencies and kaomoji, recently used first.
 
 - In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the
   note), pin it on top and on every workspace (needs the GNOME Shell

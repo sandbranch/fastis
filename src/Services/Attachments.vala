@@ -44,14 +44,45 @@ namespace Jorts.Attachments {
     public string? image_on_line (string line) {
         try {
             if (re_line == null) {
-                re_line = new Regex ("""^\s*!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)\s*$""");
+                re_line = new Regex ("""^(\s*!\[)([^\]]*)(\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)\s*)$""");
             }
             MatchInfo m;
-            if (re_line.match (line, 0, out m)) {return m.fetch (1);}
+            if (re_line.match (line, 0, out m)) {return m.fetch (4);}
         } catch (RegexError e) {
             warning ("%s", e.message);
         }
         return null;
+    }
+
+    /**
+     * The width asked for in a picture line, as in Obsidian: ![description|300](link).
+     * 0 when none.
+     */
+    public int width_on_line (string line) {
+        if (image_on_line (line) == null) {return 0;}
+        MatchInfo m;
+        re_line.match (line, 0, out m);
+        var alt = m.fetch (2);
+        var bar = alt.last_index_of ("|");
+        if (bar < 0) {return 0;}
+        var digits = alt.substring (bar + 1).strip ();
+        int64 width;
+        if (!int64.try_parse (digits, out width) || width <= 0 || width > 10000) {return 0;}
+        return (int) width;
+    }
+
+    /**
+     * The picture line with its width set (0: the width taken out again)
+     */
+    public string with_width (string line, int width) {
+        if (image_on_line (line) == null) {return line;}
+        MatchInfo m;
+        re_line.match (line, 0, out m);
+        var alt = m.fetch (2);
+        var bar = alt.last_index_of ("|");
+        if (bar >= 0 && width_on_line (line) > 0) {alt = alt.substring (0, bar);}
+        if (width > 0) {alt = "%s|%d".printf (alt, width);}
+        return m.fetch (1) + alt + m.fetch (3);
     }
 
     /**

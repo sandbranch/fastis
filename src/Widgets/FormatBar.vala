@@ -10,7 +10,7 @@
  */
 public class Jorts.FormatBar : Adw.Bin {
 
-    const int ICON_SIZE = 32;
+    const int ICON_SIZE = 28;   // eleven buttons fit a narrow note
 
     public Gtk.Revealer revealer;
 
@@ -29,6 +29,20 @@ public class Jorts.FormatBar : Adw.Bin {
         row.append (button ("view-list-ordered-symbolic", TextView.ACTION_NUMBERS, TextView.ACCELS_NUMBERS, _("Numbered list")));
         row.append (button ("insert-link-symbolic", TextView.ACTION_LINK, TextView.ACCELS_LINK, _("Link")));
         row.append (button ("insert-image-symbolic", TextView.ACTION_IMAGE, null, _("Add a picture (or paste one, or drop it on the note)")));
+        // Characters that are hard to type
+        var chars = new Gtk.MenuButton () {
+            child = new Gtk.Label ("Ω"),     // a label child: no menu arrow beside it
+            popover = new CharacterPopover (),
+            direction = Gtk.ArrowType.UP,
+            width_request = ICON_SIZE,
+            height_request = ICON_SIZE,
+            has_frame = false,
+            focus_on_click = false,
+            tooltip_text = _("Characters: arrows, maths, Greek, marks, quotes, currencies, kaomoji")
+        };
+        chars.add_css_class (STYLE_THEMEDBUTTON);
+        chars.add_css_class ("charbutton");
+        row.append (chars);
         row.append (button ("edit-clear-all-symbolic", TextView.ACTION_CLEAR_DONE, null, _("Clear done: remove ticked checkboxes (Ctrl+Z brings them back)")));
         row.append (button ("x-office-calendar-symbolic", TextView.ACTION_DATE, TextView.ACCELS_DATE, _("Insert today's date")));
 

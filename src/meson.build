@@ -66,6 +66,7 @@ sources = files (
     'Widgets' / 'PopoverWidgets' / 'ZoomBox.vala',
     'Widgets' / 'PopoverWidgets' / 'NoteActionsBox.vala',
     'Widgets' / 'PopoverWidgets' / 'ReminderBox.vala',
+    'Widgets' / 'PopoverWidgets' / 'CharacterPopover.vala',
     'Widgets' / 'PreferencesWidgets' / 'SettingsBox.vala',
     'Widgets' / 'Popover.vala',
 

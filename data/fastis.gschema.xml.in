@@ -26,6 +26,11 @@
 			<summary>Show the formatting bar</summary>
 			<description>Whether the fold-out row of formatting buttons is open</description>
 		</key>
+		<key name="recent-characters" type="as">
+			<default>[]</default>
+			<summary>Recently used characters</summary>
+			<description>The characters most recently inserted from the character card, newest first</description>
+		</key>
 		<key name="spell-check" type="b">
 			<default>false</default>
 			<summary>Check spelling</summary>
