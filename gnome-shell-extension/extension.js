@@ -2,10 +2,10 @@
 // SPDX-FileCopyrightText: 2026 sandbranch
 //
 // Fästis note positions. On Wayland only the compositor can place windows, so:
-//  - when a Jorts note window is moved, report where it is to Fästis (SetPosition), which
-//    saves the position with the note in saved_state.json;
-//  - when a Jorts note window appears, ask Fästis where it belongs (GetPosition) and put
-//    it there.
+//  - when a note window is moved, report where it is to Fästis (SetPosition), which
+//    saves the position with the note;
+//  - when a note window appears, ask Fästis where it belongs (GetPosition) and put
+//    it there;
 //  - keep a pinned note above other windows and on every workspace: asked for when the
 //    window appears (GetPinned), and changed when Fästis says so (signal PinnedChanged).
 // Fästis answers on its own D-Bus object <app path>/Positions; windows are named by their
@@ -18,12 +18,16 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 const APP_ID = 'io.github.sandbranch.Fastis';
 const IFACE = 'io.github.sandbranch.Fastis.Positions';
 const SAVE_DELAY_MS = 400;
+// How long after a note is placed its own moves are taken as the shell's placement
+const SETTLE_MS = 1000;
 
-export default class JortsPositions extends Extension {
+export default class FastisPositions extends Extension {
     enable() {
-        this._tracked = new Map();   // MetaWindow -> {ids, saveId, restoring}
-        this._createdId = global.display.connect('window-created',
-            (_display, window) => this._watch(window));
+        this._cancellable = new Gio.Cancellable();
+        this._tracked = new Map();   // MetaWindow -> state, see _track
+        this._waiting = new Set();   // windows whose application id has not arrived yet
+        global.display.connectObject('window-created',
+            (_display, window) => this._watch(window), this);
         for (const actor of global.get_window_actors())
             this._watch(actor.meta_window, true);
         this._pinnedId = Gio.DBus.session.signal_subscribe(null, IFACE, 'PinnedChanged',
@@ -39,8 +43,13 @@ export default class JortsPositions extends Extension {
     }
 
     disable() {
-        global.display.disconnect(this._createdId);
+        this._cancellable.cancel();
+        this._cancellable = null;
+        global.display.disconnectObject(this);
         Gio.DBus.session.signal_unsubscribe(this._pinnedId);
+        for (const window of this._waiting)
+            window.disconnectObject(this);
+        this._waiting = null;
         for (const window of [...this._tracked.keys()])
             this._forget(window);
         this._tracked = null;
@@ -54,28 +63,40 @@ export default class JortsPositions extends Extension {
         }
         if (window.get_gtk_application_id() !== null)
             return;
-        const id = window.connect('notify::gtk-application-id', () => {
-            window.disconnect(id);
-            if (window.get_gtk_application_id() === APP_ID)
-                this._track(window, alreadyPlaced);
-        });
+        this._waiting.add(window);
+        window.connectObject(
+            'notify::gtk-application-id', () => {
+                this._stopWaiting(window);
+                if (window.get_gtk_application_id() === APP_ID)
+                    this._track(window, alreadyPlaced);
+            },
+            'unmanaging', () => this._stopWaiting(window),
+            this);
+    }
+
+    _stopWaiting(window) {
+        window.disconnectObject(this);
+        this._waiting.delete(window);
     }
 
     _track(window, alreadyPlaced) {
         if (this._tracked.has(window))
             return;
-        const state = {ids: [], saveId: 0, restoring: !alreadyPlaced};
+        // restore: owner of the one-off 'shown' handler; settleId: the SETTLE_MS timer
+        const state = {saveId: 0, settleId: 0, restore: {}, restoring: !alreadyPlaced, noAnswer: false};
         this._tracked.set(window, state);
 
-        state.ids.push(window.connect('position-changed', () => this._queueSave(window)));
-        state.ids.push(window.connect('unmanaging', () => {
-            this._saveNow(window);
-            this._forget(window);
-        }));
+        window.connectObject(
+            'position-changed', () => this._queueSave(window),
+            'unmanaging', () => {
+                this._saveNow(window);
+                this._forget(window);
+            },
+            state);
 
         this._call(window, 'GetPinned', new GLib.Variant('(s)', [window.get_gtk_window_object_path()]),
             '(b)', reply => {
-                if (reply && this._tracked?.has(window))
+                if (reply)
                     this._pin(window, reply.deepUnpack()[0]);
             });
 
@@ -84,8 +105,6 @@ export default class JortsPositions extends Extension {
 
         this._call(window, 'GetPosition', new GLib.Variant('(s)', [window.get_gtk_window_object_path()]),
             '(bii)', reply => {
-                if (!this._tracked?.has(window))
-                    return;
                 if (!reply) {
                     // Fästis did not answer: never overwrite its saved position with
                     // wherever the shell happened to place the window
@@ -94,23 +113,23 @@ export default class JortsPositions extends Extension {
                     return;
                 }
                 const [known, x, y] = reply.deepUnpack();
-                if (known) {
-                    window.move_frame(true, x, y);
-                    // Placement may still run when the window is first shown; apply again
-                    const shownId = window.connect('shown', () => {
-                        window.disconnect(shownId);
-                        window.move_frame(true, x, y);
-                        state.restoring = false;
-                    });
-                    state.ids.push(shownId);
-                    GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
-                        state.restoring = false;
-                        return GLib.SOURCE_REMOVE;
-                    });
-                } else {
+                if (!known) {
                     state.restoring = false;
                     this._queueSave(window);
+                    return;
                 }
+                window.move_frame(true, x, y);
+                // Placement may still run when the window is first shown; apply again
+                window.connectObject('shown', () => {
+                    window.disconnectObject(state.restore);
+                    window.move_frame(true, x, y);
+                    state.restoring = false;
+                }, state.restore);
+                state.settleId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, SETTLE_MS, () => {
+                    state.settleId = 0;
+                    state.restoring = false;
+                    return GLib.SOURCE_REMOVE;
+                });
             });
     }
 
@@ -125,21 +144,20 @@ export default class JortsPositions extends Extension {
     }
 
     _forget(window) {
-        const state = this._tracked?.get(window);
+        const state = this._tracked.get(window);
         if (!state)
             return;
-        for (const id of state.ids) {
-            try {
-                window.disconnect(id);
-            } catch (e) {}
-        }
+        window.disconnectObject(state);
+        window.disconnectObject(state.restore);
         if (state.saveId)
             GLib.source_remove(state.saveId);
+        if (state.settleId)
+            GLib.source_remove(state.settleId);
         this._tracked.delete(window);
     }
 
     _queueSave(window) {
-        const state = this._tracked?.get(window);
+        const state = this._tracked.get(window);
         if (!state || state.restoring || state.noAnswer)
             return;
         if (state.saveId)
@@ -152,7 +170,7 @@ export default class JortsPositions extends Extension {
     }
 
     _saveNow(window) {
-        const state = this._tracked?.get(window);
+        const state = this._tracked.get(window);
         if (!state || state.restoring || state.noAnswer)
             return;
         const rect = window.get_frame_rect();
@@ -161,6 +179,8 @@ export default class JortsPositions extends Extension {
             null, () => {});
     }
 
+    // callback gets the reply, or null if Fästis did not answer. It is not called at all
+    // once the extension is disabled or the window is gone.
     _call(window, method, params, replyType, callback) {
         const busName = window.get_gtk_unique_bus_name();
         const appPath = window.get_gtk_application_object_path();
@@ -170,13 +190,17 @@ export default class JortsPositions extends Extension {
         }
         Gio.DBus.session.call(busName, `${appPath}/Positions`, IFACE, method, params,
             replyType ? new GLib.VariantType(replyType) : null,
-            Gio.DBusCallFlags.NONE, 2000, null, (conn, res) => {
+            Gio.DBusCallFlags.NONE, 2000, this._cancellable, (conn, res) => {
+                let reply = null;
                 try {
-                    callback(conn.call_finish(res));
+                    reply = conn.call_finish(res);
                 } catch (e) {
-                    // An older Fästis without positions, or it quit: nothing to do
-                    callback(null);
+                    if (e.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
+                        return;
+                    // Otherwise an older Fästis without positions, or it quit
                 }
+                if (this._tracked.has(window))
+                    callback(reply);
             });
     }
 }
