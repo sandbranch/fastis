@@ -27,6 +27,9 @@ public class Jorts.NoteManager : Object {
 
     private unowned Jorts.Application application;
 
+    // sandbranch: true while init loads notes without showing them (see init)
+    private bool quiet = false;
+
     construct {
         open_notes = new Gee.ArrayList<unowned StickyNoteWindow> ();
         storage = new Jorts.Storage (STORAGE_FILENAME);
@@ -39,9 +42,14 @@ public class Jorts.NoteManager : Object {
      * Keep an active list of Windows.
      * We do not do this at construct time so we stay flexible whenever we want to init
      * NoteManager is also created too early by the app for new windows
+     *
+     * sandbranch: with quiet, the notes are loaded but none is shown. GNOME Shell starts
+     * Fästis this way (D-Bus activation) to search the notes; show_held_back shows the
+     * ones that would have opened, once Fästis is started for real.
      */
-    public void init () {
+    public void init (bool quiet = false) {
         debug ("Opening all sticky notes now!");
+        this.quiet = quiet;
         Json.Array loaded_data = storage.load ();
 
         if (loaded_data.get_length () == 0) {
@@ -62,6 +70,7 @@ public class Jorts.NoteManager : Object {
         }
 
         saving_lock = false;
+        this.quiet = false;
 
         // sandbranch: reminders, checked every half minute (survives suspend and clock
         // changes); one missed while Fästis was not running comes up at start
@@ -125,7 +134,9 @@ public class Jorts.NoteManager : Object {
         note.notify["title"].connect (() => notes_changed ());
 
         // sandbranch: a note closed (hidden) last session stays hidden until asked for
-        if (data == null || !data.hidden) {
+        if (quiet) {
+            note.held_back = true;
+        } else if (data == null || !data.hidden) {
             note.show ();
             note.present ();
         }
@@ -147,6 +158,18 @@ public class Jorts.NoteManager : Object {
     public void show_note (StickyNoteWindow note) {
         note.present ();
         note.touch ();
+    }
+
+    /**
+     * sandbranch: after a quiet start, show the notes that a normal start would have shown
+     */
+    public void show_held_back () {
+        foreach (unowned var note in open_notes) {
+            if (note.held_back && !note.packaged ().hidden) {
+                note.show ();
+                note.present ();
+            }
+        }
     }
 
     public void show_all () {

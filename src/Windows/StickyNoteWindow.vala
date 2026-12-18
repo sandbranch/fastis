@@ -149,6 +149,13 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         set {view.monospace = value;}
     }
 
+    /**
+     * sandbranch: not shown yet because Fästis started quietly (GNOME Shell started it for
+     * a search). Until it is shown, it is saved with the hidden flag it was loaded with.
+     */
+    public bool held_back = false;
+    private bool loaded_hidden = false;
+
     public StickyNoteWindow (NoteData notedata) {
         Object (
             note_title: notedata.title,
@@ -171,6 +178,8 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         note_pinned = notedata.pinned;
         note_remind_at = notedata.remind_at;
         nc_readonly = notedata.nc_readonly;
+        loaded_hidden = notedata.hidden;
+        notify["visible"].connect (() => {if (visible) {held_back = false;}});
     }
 
     construct {
@@ -308,7 +317,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
             zoom = note_zoom,
             width = this_width,
             height = this_height,
-            hidden = !visible,
+            hidden = held_back ? loaded_hidden : !visible,
             last_active = this.last_active,
             x = pos_x,
             y = pos_y,

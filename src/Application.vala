@@ -137,7 +137,9 @@ public class Jorts.Application : Gtk.Application {
             }
         }
 
-        note_manager.init ();
+        // sandbranch: started by GNOME Shell for a search (D-Bus activation runs
+        // fastis --gapplication-service): load the notes, but show none until asked
+        note_manager.init (ApplicationFlags.IS_SERVICE in flags);
 
         // sandbranch: Nextcloud Notes sync (does nothing until an account is set)
         sync = new Jorts.NextcloudSync ();
@@ -163,6 +165,9 @@ public class Jorts.Application : Gtk.Application {
 
     protected override void activate () {
         debug ("Jorts, activate!");
+
+        // sandbranch: Fästis is started for real after GNOME Shell started it quietly
+        if (!started) {note_manager.show_held_back ();}
         if (new_note) {note_manager.create_note (); new_note = false;}
 
         // sandbranch: --toggle. On the first start the notes simply open as saved.

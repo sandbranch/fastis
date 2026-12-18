@@ -48,6 +48,19 @@ install_data(
     )
 
 
+# Lets GNOME Shell start Fästis for a search when it is not running. Started that way,
+# Fästis loads the notes without showing them (Application.startup).
+configure_file(
+    input: app_name + '.service.in',
+    output: app_id + '.service',
+    configuration: {
+        'APP_ID': app_id,
+        'BINDIR': get_option('prefix') / get_option('bindir'),
+    },
+    install_dir: datadir / 'dbus-1' / 'services'
+    )
+
+
 #========================
 # ICONS
 subdir('icons')
