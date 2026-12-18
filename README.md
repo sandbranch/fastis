@@ -1,63 +1,115 @@
 # Fästis
 
-Colourful sticky notes for the desktop, for David's own use. Based on Jorts
-(see Credits), with our own changes on branch `sandbranch`:
+Sticky notes for the GNOME desktop, kept in step with Nextcloud Notes if you
+want them to be.
 
-- Close a note without deleting it (the ✕ top right, Ctrl+W, Alt+F4).
-  Delete is the bin or Ctrl+Shift+W.
-- A tray icon: show or hide all notes, new note, new note from the clipboard,
-  the 6 most recent notes, Recently deleted (choose one to bring it back),
-  sync status, preferences, quit.
-- Notes come back where you left them, through a small GNOME Shell extension
-  (`gnome-shell-extension/`, installed as `fastis-positions@sandbranch.github.io`).
-  On Wayland apps cannot place their own windows.
-- libadwaita instead of Granite, so it follows the desktop's style, with CSS
-  that keeps notes crisp when unfocused.
-- Start at login through a plain XDG autostart entry.
-- Linux only, packaged as a .deb (see `sandbranch/fastis-debs`).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://sandbranch.github.io/fastis/assets/desktop-dark.webp">
+  <img src="https://sandbranch.github.io/fastis/assets/desktop-light.webp" alt="Five sticky notes on a GNOME desktop: a Saturday checklist with two items ticked off, a sketch of a hallway shelf with its measurements, a soup recipe, a locked note with the guest Wi-Fi password, and a pink note for a dentist appointment.">
+</picture>
 
-- Notes are Markdown: one `.md` file per note.
-- Two-way sync with Nextcloud Notes (Preferences): the notes in one category
-  (default `Stickies`) are the sticky notes. Colour, size and position stay on
-  each computer. If a note was changed on both sides, both versions are kept.
+Fästis began as a copy of [Jorts](https://codeberg.org/elly-code/jorts) with
+three things I kept missing: closing a note without throwing it away, one
+icon that brings every note back, and the notes living on my own Nextcloud,
+where my phone can read them. It grew from there.
 
-- Markdown, lightly formatted as you write: bold looks bold, checkboxes are
-  real boxes you click, Markdown characters are dimmed. Ctrl+B, I, K, E,
-  Ctrl+1 to 3, Ctrl+Shift+7, 8, 9 and X; `* ` starts a list and `[] ` a
-  checkbox; Enter continues a list. More in a fold-out bar (the arrow in the
-  bottom left corner). See `docs/formatting-review.md`. Ctrl+Shift+Up and Down move
-  lines; a list item takes its sub-items along.
-- Pictures: paste one (a screenshot, an image copied in a browser, picture
-  files copied in the file manager), drop it on a note, or use the picture
-  button in the fold-out bar. It shows under its own `![](...)` line, as wide
-  as the note. Synced pictures go to the note's attachment folder on
-  Nextcloud (Notes 4.12.3 or later), the same place the Notes web app and
-  Nextcloud Text keep theirs; pictures added there come down here.
-  Hover over a picture, or click it, for four corner handles: drag one to
-  resize it. The width is kept in the line as `![|300](...)` (Obsidian's
-  convention, ignored by other apps); a picture is never larger than its note.
-  Its link shows, small, only while the cursor is on its line. Clicking a
-  picture opens a small bar: left, centre or right (kept as `|center` or
-  `|right` after the width), original size, and remove (one step; Ctrl+Z
-  brings it back).
-- A character card (Ω in the fold-out bar): arrows, maths signs, Greek
-  letters, marks, quotes, currencies, superscript and subscript, recently
-  used first.
-- Superscript and subscript as Unicode characters (x², H₂O, Fe³⁺), which show
-  everywhere and sync as plain text: Ctrl+Shift+P or Ctrl+Shift+B turns the
-  character before the cursor; pressed again, it comes back. Kaomoji are a
-  section of their own in the emoji picker.
+Website: <https://sandbranch.github.io/fastis/>
 
-- In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the
-  note), pin it on top and on every workspace (needs the GNOME Shell
-  extension), duplicate it, and set a reminder (a notification, and the note
-  comes up). Notes shared read-only on Nextcloud are locked.
-- GNOME's Activities search finds notes (a search provider).
-- A desktop-wide key to show or hide all notes: Preferences, through the
-  GlobalShortcuts portal, or `fastis --toggle` on a custom keyboard shortcut.
-- Spell checking (Preferences; off by default) with the installed hunspell
-  dictionaries; the language is in the right-click menu.
-- Ideas taken from other note apps: `docs/ideas-from-other-apps.md`.
+## Install
+
+On Ubuntu 26.04, paste this into a terminal:
+
+```sh
+curl -fsSL https://sandbranch.github.io/fastis/install.sh | sh
+```
+
+The script downloads the newest `.deb` from the
+[releases](https://github.com/sandbranch/fastis/releases/latest), installs
+it with `sudo apt install` (so it asks for your password), and turns on the
+small GNOME Shell extension that puts notes back where you left them. Log
+out and back in once, and you're done. It is short; you can
+[read it first](https://sandbranch.github.io/fastis/install.sh).
+
+By hand: download the `.deb` from the latest release, then
+
+```sh
+sudo apt install ./fastis_*_amd64.deb
+```
+
+log out and back in, and run
+`gnome-extensions enable fastis-positions@sandbranch.github.io`.
+
+To remove it: `sudo apt remove fastis`. Your notes stay where they are (see
+below).
+
+Other distributions: build from source. There is no Flatpak, because a
+Flatpak can't install the GNOME Shell extension that places the notes.
+
+## What it does
+
+### Notes that stay put
+
+- Closing a note (the ✕, or Ctrl+W) only hides it. The tray icon brings it
+  back, or all of them at once. Deleting is a separate act (the bin, or
+  Ctrl+Shift+W), and even a deleted note waits under Recently deleted in the
+  tray menu.
+- Notes open where you left them. On Wayland an app can't place its own
+  windows, so Fästis brings a tiny GNOME Shell extension that does it.
+- A pinned note stays above other windows and on every workspace.
+- Ctrl+J locks a note so a stray keystroke can't change it. A padlock shows
+  while it's locked.
+
+### Writing
+
+Notes are Markdown, but you don't need to know Markdown. Ctrl+B, Ctrl+I and
+the rest work as you'd expect; `- ` starts a list and `[] ` a checkbox you
+can tick with the mouse; Enter carries a list on. The marks stay in the text,
+faded, so the note is plain text anywhere else.
+
+The arrow in the bottom left corner folds out a second row of buttons:
+headings, numbered lists, links, pictures, clearing ticked items, today's
+date, and a card of characters (arrows, ±, Greek letters, €, and x² or H₂O
+for the chemists). Ctrl+Shift+P and Ctrl+Shift+B raise or lower the
+character before the cursor.
+
+Paste a screenshot, or a picture copied from a browser, straight into a
+note. Drag a corner to resize it; it never grows wider than the note. Click
+it to centre it, move it right, or remove it.
+
+### Getting at your notes
+
+- GNOME's Activities search finds notes by what's in them.
+- One shortcut shows or hides every note. Set it in Preferences, or bind
+  `fastis --toggle` yourself.
+- A reminder, from a note's menu, sends a notification at the time you pick
+  and brings the note forward.
+- Spell checking with your installed hunspell dictionaries, if you turn it on.
+- Ctrl+H scribbles out the text of every note you aren't typing in, for when
+  someone is reading over your shoulder.
+
+### Nextcloud
+
+Connect in Preferences with an app password. Only the notes in one category
+(Stickies, unless you pick another) become sticky notes, so a big Notes
+collection doesn't flood your desktop. Text and pictures sync both ways;
+colour, size and position stay on each computer. If a note changed in both
+places, you get both versions instead of losing one. Notes shared with you
+read-only arrive locked.
+
+The sync has an end-to-end test that runs Fästis against a throwaway
+Nextcloud 35 with the Notes app, shared notes and pictures included.
+
+## Worth knowing first
+
+- It's made for GNOME. Positions and pinning need the bundled extension, and
+  the tray icon needs AppIndicator support: Ubuntu has it built in; on other
+  GNOME systems install the AppIndicator extension.
+- The `.deb` is built and tested on Ubuntu 26.04 only.
+- Colours don't sync. Nextcloud Notes has nowhere to keep them.
+- It's a sticky-notes app that syncs, not a whole Nextcloud Notes client:
+  notes in other categories stay on the server.
+
+## Where your notes live
 
 App ID `io.github.sandbranch.Fastis`. Files, in
 `~/.local/share/io.github.sandbranch.Fastis/`:
@@ -79,17 +131,15 @@ Fästis has none yet, and converted to Markdown; Jorts' file is kept as
 meson setup build --prefix=/usr
 ninja -C build
 meson test -C build
+sudo ninja -C build install
 ```
 
-Needs valac, GTK 4, libadwaita 1, libgee 0.8, json-glib, libsoup 3 and
-libsecret.
-
-`fastis-debs/test-sync` tests the sync end to end against a throwaway
-Nextcloud in docker.
+Needs valac, meson, GTK 4, libadwaita 1, GtkSourceView 5, libspelling,
+libgee 0.8, json-glib, libsoup 3 and libsecret.
 
 ## Branches
 
-- `main`: upstream Jorts as mirrored (`sandbranch/jorts-upstream`).
+- `main`: upstream Jorts, as it is on Codeberg.
 - `sandbranch`: Fästis, our commits on top of upstream.
 
 ## Credits
@@ -103,6 +153,9 @@ Nextcloud in docker.
   `data/icons/MIT-sticky-icon.txt`.
 - Redacted Script font (scribbly mode): SIL Open Font License 1.1, see
   `data/fonts/OFL.txt`.
+- The screenshots show the "Blobs" wallpaper from
+  [GNOME Backgrounds](https://gitlab.gnome.org/GNOME/gnome-backgrounds),
+  CC BY-SA 3.0, so the screenshots are CC BY-SA 3.0 too.
 
 ## Licence
 

@@ -7,23 +7,32 @@
     <translation type="gettext">@APP_ID@</translation>
 
     <name>Fästis</name>
-    <summary>Colourful sticky notes for the desktop</summary>
+    <summary>Sticky notes that can sync with Nextcloud Notes</summary>
     <description>
-        <p>Sticky notes in many colours, to keep short notes on your screen.</p>
+        <p>Small notes on your desktop, in eleven colours, written in Markdown and kept in step with one category of Nextcloud Notes if you want.</p>
         <ul>
-            <li>Close a note without deleting it, and bring it back from the tray icon</li>
-            <li>Show or hide all notes at once, and reopen recent ones from the tray</li>
-            <li>Notes come back where you left them (with the Fästis positions GNOME Shell extension)</li>
-            <li>Follows the desktop's light or dark style</li>
+            <li>Closing a note only hides it; the tray icon brings it, or all notes, back</li>
+            <li>Notes open where you left them, through the Fästis positions GNOME Shell extension</li>
+            <li>Checklists you tick with the mouse, pictures you paste in, and a card of special characters</li>
+            <li>Lock a note, pin it on top, or set a reminder</li>
+            <li>GNOME's Activities search finds notes by what's in them</li>
         </ul>
         <p>Based on Jorts by Lains, Stella and Charlie and the Jorts contributors.</p>
     </description>
 
+    <screenshots>
+        <screenshot type="default">
+            <image>https://sandbranch.github.io/fastis/assets/desktop-light.webp</image>
+            <caption>Notes on the desktop: a checklist, a sketch, a recipe and a locked note</caption>
+        </screenshot>
+    </screenshots>
+
     <developer id="io.github.sandbranch">
         <name>sandbranch</name>
     </developer>
-    <url type="homepage">https://git.katalyst.now/sandbranch/fastis</url>
-    <url type="vcs-browser">https://git.katalyst.now/sandbranch/fastis</url>
+    <url type="homepage">https://sandbranch.github.io/fastis/</url>
+    <url type="vcs-browser">https://github.com/sandbranch/fastis</url>
+    <url type="bugtracker">https://github.com/sandbranch/fastis/issues</url>
 
     <branding>
       <color type="primary" scheme_preference="light">#f9d65c</color>
