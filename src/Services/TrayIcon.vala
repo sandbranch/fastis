@@ -177,9 +177,14 @@ public class Jorts.TrayIcon : Object {
                     manager.restore_deleted (entry.deleted_id);
                     break;
                 }
-                // The note may have been deleted since the menu was built
+                // The note may have been deleted since the menu was built. A ticked
+                // (showing) note is hidden, the way its tick suggests.
                 if (entry.note != null && manager.open_notes.contains (entry.note)) {
-                    manager.show_note (entry.note);
+                    if (entry.note.visible) {
+                        manager.hide_note (entry.note);
+                    } else {
+                        manager.show_note (entry.note);
+                    }
                 }
                 break;
         }
