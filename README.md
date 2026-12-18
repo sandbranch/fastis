@@ -58,6 +58,10 @@ Flatpak can't install the GNOME Shell extension that places the notes.
 - A pinned note stays above other windows and on every workspace.
 - Ctrl+J locks a note so a stray keystroke can't change it. A padlock shows
   while it's locked.
+- Groups keep a busy desktop in order. Put a note in a group from its menu;
+  in the tray each group is a submenu that shows or hides the whole group.
+  The tray lists your most recent notes first, and every note is under All
+  notes.
 
 ### Writing
 
@@ -92,7 +96,8 @@ it to centre it, move it right, or remove it.
 Connect in Preferences with an app password. Only the notes in one category
 (Stickies, unless you pick another) become sticky notes, so a big Notes
 collection doesn't flood your desktop. Text and pictures sync both ways;
-colour, size and position stay on each computer. If a note changed in both
+colour, size and position stay on each computer. A group is a subcategory
+(group Work is Stickies/Work), so groups sync too. If a note changed in both
 places, you get both versions instead of losing one. Notes shared with you
 read-only arrive locked.
 
