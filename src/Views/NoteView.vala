@@ -136,10 +136,11 @@
         close_button.add_css_class ("note-close");
         headerbar.pack_end (close_button);
 
-        // sandbranch: a closed padlock while the note is locked; clicking it unlocks
+        // sandbranch: a closed padlock, top left, only while the note is locked; clicking
+        // it unlocks
         lock_badge = new Gtk.Button () {
             action_name = StickyNoteWindow.ACTION_PREFIX + StickyNoteWindow.ACTION_LOCK,
-            icon_name = "changes-prevent-symbolic",
+            icon_name = "fastis-locked-symbolic",
             valign = Gtk.Align.CENTER,
             has_frame = false,
             visible = false
@@ -218,9 +219,11 @@
         editablelabel.locked = locked;
         emoji_button.sensitive = !locked;
         lock_badge.visible = locked;
+        lock_badge.add_css_class ("locked");
         lock_badge.tooltip_markup = readonly
             ? _("Shared with you on Nextcloud as read-only")
-            : Jorts.markup_accel_tooltip (StickyNoteWindow.ACCELS_LOCK, _("Locked: click to unlock"));
+            : Jorts.markup_accel_tooltip (StickyNoteWindow.ACCELS_LOCK,
+                                          _("Locked: click to unlock"));
     }
 
     /**

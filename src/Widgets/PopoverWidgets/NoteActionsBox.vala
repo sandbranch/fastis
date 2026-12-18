@@ -5,7 +5,7 @@
 
 /**
  * sandbranch: a row of things to do with this note, at the top of its menu: lock it
- * against edits (the padlock hangs open while it can be edited, and closes when locked),
+ * against edits (a padlock button, pressed in while locked),
  * pin it on top and on every workspace, duplicate it, set a reminder
  */
 public class Jorts.NoteActionsBox : Jorts.Box {
@@ -27,10 +27,9 @@ public class Jorts.NoteActionsBox : Jorts.Box {
     construct {
         var lock_button = new Gtk.ToggleButton () {
             action_name = StickyNoteWindow.ACTION_PREFIX + StickyNoteWindow.ACTION_LOCK,
-            icon_name = "changes-allow-symbolic"
+            icon_name = "fastis-locked-symbolic"
         };
         lock_button.notify["active"].connect (() => {
-            lock_button.icon_name = lock_button.active ? "changes-prevent-symbolic" : "changes-allow-symbolic";
             lock_button.tooltip_markup = Jorts.markup_accel_tooltip (
                 StickyNoteWindow.ACCELS_LOCK,
                 lock_button.active ? _("Locked: click to unlock") : _("Lock this note against changes")

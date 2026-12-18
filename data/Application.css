@@ -248,21 +248,30 @@ window.themed editablelabel.editing text selection {
 }
 
 /* sandbranch: the close button, top right. Small and quiet until the pointer is near. */
-window.themed headerbar button.note-close {
+window.themed headerbar button.note-close,
+window.themed headerbar button.note-lock {
     min-width: 22px;
     min-height: 22px;
     padding: 2px;
     border-radius: 50%;
 }
 
-window.themed headerbar button.note-close image {
+window.themed headerbar button.note-close image,
+window.themed headerbar button.note-lock image {
     color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.55));
 }
 
-window.themed headerbar button.note-close:hover {
+window.themed headerbar button.note-close:hover,
+window.themed headerbar button.note-lock:hover {
     background-color: rgb(from var(--accent-color-900) r g b / calc(alpha * 0.12));
 }
 
-window.themed headerbar button.note-close:hover image {
+window.themed headerbar button.note-close:hover image,
+window.themed headerbar button.note-lock:hover image {
+    color: var(--accent-color-900);
+}
+
+/* sandbranch: a locked note's padlock shows at full strength */
+window.themed headerbar button.note-lock.locked image {
     color: var(--accent-color-900);
 }

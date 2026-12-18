@@ -5,5 +5,6 @@
     <file compressed="true" alias="Themes.css">Themes.css</file>
     <!-- sandbranch: found by GtkApplication's <resource base>/icons search path -->
     <file compressed="true" alias="icons/scalable/actions/fastis-heading-symbolic.svg">icons/actions/fastis-heading-symbolic.svg</file>
+    <file compressed="true" alias="icons/scalable/actions/fastis-locked-symbolic.svg">icons/actions/fastis-locked-symbolic.svg</file>
   </gresource>
 </gresources>

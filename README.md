@@ -24,8 +24,8 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
 - Markdown, lightly formatted as you write: bold looks bold, checkboxes are
   real boxes you click, Markdown characters are dimmed. Ctrl+B, I, K, E,
   Ctrl+1 to 3, Ctrl+Shift+7, 8, 9 and X; `* ` starts a list and `[] ` a
-  checkbox; Enter continues a list. More in a fold-out bar (the arrow on the
-  bottom bar). See `docs/formatting-review.md`. Ctrl+Shift+Up and Down move
+  checkbox; Enter continues a list. More in a fold-out bar (the arrow in the
+  bottom left corner). See `docs/formatting-review.md`. Ctrl+Shift+Up and Down move
   lines; a list item takes its sub-items along.
 
 - In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the
@@ -78,6 +78,9 @@ Nextcloud in docker.
   Stella and Charlie (teamcons), the ellie_Commons community and the Jorts
   contributors, GPL-3.0-or-later. The note colour palette and most of the
   note window come from Jorts.
+- App icon: from [Sticky Notes](https://github.com/vixalien/sticky), copyright
+  2023 Angelo Verlain and Chris Davis, MIT licence, see
+  `data/icons/MIT-sticky-icon.txt`.
 - Redacted Script font (scribbly mode): SIL Open Font License 1.1, see
   `data/fonts/OFL.txt`.
 

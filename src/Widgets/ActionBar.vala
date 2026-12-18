@@ -117,12 +117,14 @@
             hexpand = true
         };
         actionbar.revealed = false;
+        // sandbranch: the arrow for the formatting row in the left corner (the row spans the
+        // whole width); the note menu stays in the right corner
+        actionbar.pack_start (format_button);
         actionbar.pack_start (new_item);
         actionbar.pack_start (delete_item);
         actionbar.pack_end (menu_button);
         actionbar.pack_end (emoji_button);
         actionbar.pack_end (list_button);
-        actionbar.pack_end (format_button);
 
         handle = new Gtk.WindowHandle () {
             child = actionbar
