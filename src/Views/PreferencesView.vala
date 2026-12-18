@@ -81,6 +81,14 @@
             _("\"* \" starts a list, \"[] \" a checkbox; Enter continues lists"),
             autoformat_toggle));
 
+        // sandbranch: how many recent notes the tray menu lists
+        var recent_spin = new Gtk.SpinButton.with_range (3, 30, 1);
+        Application.settings.bind (KEY_TRAY_RECENT, recent_spin, "value", GLib.SettingsBindFlags.DEFAULT);
+        settingsbox.append (new Jorts.SettingsBox (
+            _("Recent notes in the tray"),
+            _("Newest first; every note is under All notes"),
+            recent_spin));
+
         // sandbranch: spell checking
         var spell_toggle = new Gtk.Switch ();
         Application.settings.bind (KEY_SPELLCHECK, spell_toggle, "active", GLib.SettingsBindFlags.DEFAULT);

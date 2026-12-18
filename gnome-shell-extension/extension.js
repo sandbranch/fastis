@@ -55,21 +55,30 @@ export default class FastisPositions extends Extension {
         this._tracked = null;
     }
 
-    // gtk_* properties can arrive a moment after the window is created
+    // gtk_* properties can arrive a moment after the window is created, and not
+    // together: the application id can come before the window's object path, which
+    // every call to Fästis names. A note is tracked once it has both.
     _watch(window, alreadyPlaced = false) {
-        if (window.get_gtk_application_id() === APP_ID) {
+        const appId = window.get_gtk_application_id();
+        if (appId !== null && appId !== APP_ID)
+            return;
+        if (appId === APP_ID && window.get_gtk_window_object_path() !== null) {
             this._track(window, alreadyPlaced);
             return;
         }
-        if (window.get_gtk_application_id() !== null)
-            return;
         this._waiting.add(window);
-        window.connectObject(
-            'notify::gtk-application-id', () => {
+        const check = () => {
+            const id = window.get_gtk_application_id();
+            if (id !== null && id !== APP_ID) {
                 this._stopWaiting(window);
-                if (window.get_gtk_application_id() === APP_ID)
-                    this._track(window, alreadyPlaced);
-            },
+            } else if (id === APP_ID && window.get_gtk_window_object_path() !== null) {
+                this._stopWaiting(window);
+                this._track(window, alreadyPlaced);
+            }
+        };
+        window.connectObject(
+            'notify::gtk-application-id', check,
+            'notify::gtk-window-object-path', check,
             'unmanaging', () => this._stopWaiting(window),
             this);
     }

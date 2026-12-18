@@ -20,8 +20,13 @@
  *                                uploaded again)
  *   deleted here                 deleted on the server (remembered while offline)
  *
- * Colour, size, position and hidden stay on this computer. Only the category's notes are
- * ever read or written.
+ * A note's group is a subcategory: group "Work" is category "Stickies/Work". Each round
+ * reads the list of all notes without their text, keeps the category and its
+ * subcategories, and fetches the text only of notes whose etag changed (the etag covers
+ * every attribute, category included). So only the stickies' text is ever read, and
+ * only the category's notes are written.
+ *
+ * Colour, size, position and hidden stay on this computer.
  *
  * The app password lives in the keyring (libsecret). FASTIS_NC_PASSWORD overrides it, for
  * tests without a keyring.
@@ -110,6 +115,37 @@ public class Jorts.NextcloudSync : Object {
         return c == "" ? "Stickies" : c;
     }
 
+    /**
+     * The Nextcloud category of a note in `group` ("" for none)
+     */
+    public static string category_of_group (string group) {
+        var g = normal_group (group);
+        return g == "" ? category () : category () + "/" + g;
+    }
+
+    /**
+     * The group of a note in Nextcloud category `cat`, or null if it is no sticky
+     */
+    public static string? group_of_category (string cat) {
+        var base_cat = category ();
+        if (cat == base_cat) {return "";}
+        if (cat.has_prefix (base_cat + "/")) {return normal_group (cat.substring (base_cat.length + 1));}
+        return null;
+    }
+
+    /**
+     * A group name the way the server stores it: parts between slashes trimmed, empty
+     * parts dropped
+     */
+    public static string normal_group (string group) {
+        string[] parts = {};
+        foreach (var part in group.split ("/")) {
+            var p = part.strip ();
+            if (p != "") {parts += p;}
+        }
+        return string.joinv ("/", parts);
+    }
+
     public static string? password () {
         var env = Environment.get_variable ("FASTIS_NC_PASSWORD");
         if (env != null && env != "") {return env;}
@@ -187,10 +223,12 @@ public class Jorts.NextcloudSync : Object {
         public string etag;
         public string title;
         public string content;
+        public string category;
         public bool readonly;
 
         public Remote.from_json (Json.Object o) {
             readonly = o.get_boolean_member_with_default ("readonly", false);
+            category = o.get_string_member_with_default ("category", "");
             id = o.get_int_member ("id");
             etag = o.get_string_member_with_default ("etag", "");
             title = o.get_string_member_with_default ("title", "");
@@ -237,18 +275,35 @@ public class Jorts.NextcloudSync : Object {
         }
         save_state ();
 
-        // The category's notes; 304 means nothing changed on the server
-        var list = request ("GET", notes_url ("?category=" + Uri.escape_string (category (), null, true)), null);
+        // All notes, without their text; 304 means nothing changed on the server. The
+        // server's category filter matches one category exactly, so it would miss the
+        // groups (subcategories).
+        var list = request ("GET", notes_url ("?exclude=content"), null);
         if (list_etag != "") {list.request_headers.append ("If-None-Match", list_etag);}
         var list_bytes = yield send (list);
         check (list, _("Reading notes"));
 
         Gee.HashMap<string, Remote>? remote = null;     // by Nextcloud id, as text
         if (list.status_code != 304) {
+            var known = new Gee.HashMap<string, string> ();     // etags of our notes
+            foreach (unowned var note in manager.open_notes) {
+                if (note.nc_id > 0) {known[note.nc_id.to_string ()] = note.nc_etag;}
+            }
             remote = new Gee.HashMap<string, Remote> ();
             foreach (var element in parse_array (list_bytes).get_elements ()) {
                 var r = new Remote.from_json (element.get_object ());
-                remote[r.id.to_string ()] = r;
+                if (group_of_category (r.category) == null) {continue;}
+                var key = r.id.to_string ();
+                // Changed or new: the whole note, from its own page (which also tells
+                // read-only shares right)
+                if (!known.has_key (key) || known[key] != r.etag) {
+                    var single = yield fetch (r.id);
+                    if (single == null || group_of_category (single.category) == null) {continue;}
+                    r = single;
+                } else {
+                    r.content = null;   // unchanged: never compared
+                }
+                remote[key] = r;
             }
         }
 
@@ -260,6 +315,7 @@ public class Jorts.NextcloudSync : Object {
             if (!manager.open_notes.contains (note)) {continue;}
             var content = note.note_content;
             var title = note.note_title;
+            var group = normal_group (note.note_group);
 
             if (note.nc_id == 0) {
                 // Untouched welcome notes stay on this computer
@@ -277,7 +333,8 @@ public class Jorts.NextcloudSync : Object {
 
             Remote? r = remote != null ? remote[note.nc_id.to_string ()] : null;
             if (r != null) {matched.add (note.nc_id.to_string ());}
-            bool local_changed = content != note.nc_base || title != note.nc_title_base;
+            bool local_changed = content != note.nc_base || title != note.nc_title_base
+                                 || group != note.nc_group_base;
 
             if (remote != null && r == null) {
                 // Gone from the server
@@ -305,8 +362,8 @@ public class Jorts.NextcloudSync : Object {
             } else if (local_changed && !remote_changed) {
                 yield update_remote (note, title, content);
             } else if (local_changed && remote_changed) {
-                if (r.content == content && r.title == title) {
-                    mark_synced (note, r.etag, title, content);
+                if (r.content == content && r.title == title && group_of_category (r.category) == group) {
+                    mark_synced (note, r.etag, title, content, group);
                 } else {
                     yield keep_both (note, r, title, content);
                 }
@@ -329,8 +386,9 @@ public class Jorts.NextcloudSync : Object {
                 data.nc_etag = r.etag;
                 data.nc_base = r.content;
                 data.nc_title_base = r.title;
-                var single = yield fetch (r.id);
-                data.nc_readonly = single != null ? single.readonly : r.readonly;
+                data.group = group_of_category (r.category) ?? "";
+                data.nc_group_base = data.group;
+                data.nc_readonly = r.readonly;     // r is the note's own page
                 manager.create_note (data);
             }
             var etag = list.response_headers.get_one ("ETag");
@@ -349,7 +407,7 @@ public class Jorts.NextcloudSync : Object {
         var body = new Json.Object ();
         body.set_string_member ("title", title);
         body.set_string_member ("content", content);
-        body.set_string_member ("category", category ());
+        body.set_string_member ("category", category_of_group (note.note_group));
         var msg = request ("POST", notes_url (""), body);
         var bytes = yield send (msg);
         check (msg, _("Creating a note"));
@@ -357,7 +415,7 @@ public class Jorts.NextcloudSync : Object {
         note.nc_id = r.id;
         // The server may adjust the title, for example to keep file names unique
         if (r.title != title) {note.note_title = r.title;}
-        mark_synced (note, r.etag, r.title, content);
+        mark_synced (note, r.etag, r.title, content, group_of_category (r.category) ?? "");
         list_etag = "";
     }
 
@@ -442,6 +500,7 @@ public class Jorts.NextcloudSync : Object {
         var body = new Json.Object ();
         body.set_string_member ("title", title);
         body.set_string_member ("content", content);
+        body.set_string_member ("category", category_of_group (note.note_group));
         var msg = request ("PUT", notes_url ("/%lld".printf (note.nc_id)), body);
         msg.request_headers.append ("If-Match", "\"%s\"".printf (note.nc_etag));
         var bytes = yield send (msg);
@@ -451,7 +510,8 @@ public class Jorts.NextcloudSync : Object {
             // text is still what we last synced, only the etag differed (a shared note's
             // etag in the list is not the one the server checks): try again with this one.
             var r = new Remote.from_json (parse_object (bytes));
-            if (!retried && r.content == note.nc_base && r.title == note.nc_title_base) {
+            if (!retried && r.content == note.nc_base && r.title == note.nc_title_base
+                && group_of_category (r.category) == note.nc_group_base) {
                 note.nc_etag = r.etag;
                 yield update_remote (note, title, content, true);
                 return;
@@ -481,7 +541,7 @@ public class Jorts.NextcloudSync : Object {
         check (msg, _("Saving a note"));
         var r = new Remote.from_json (parse_object (bytes));
         if (r.title != title) {note.note_title = r.title;}
-        mark_synced (note, r.etag, r.title, content);
+        mark_synced (note, r.etag, r.title, content, group_of_category (r.category) ?? "");
         list_etag = "";
     }
 
@@ -494,6 +554,7 @@ public class Jorts.NextcloudSync : Object {
         copy.title = _("%s (conflict)").printf (r.title);
         copy.content = r.content;
         copy.theme = note.note_theme;
+        copy.group = group_of_category (r.category) ?? "";
         Application.note_manager.create_note (copy);
 
         note.nc_etag = r.etag;
@@ -513,13 +574,19 @@ public class Jorts.NextcloudSync : Object {
     private void apply_remote (StickyNoteWindow note, Remote r) {
         if (note.note_title != r.title) {note.note_title = r.title;}
         if (note.note_content != r.content) {note.note_content = r.content;}
-        mark_synced (note, r.etag, r.title, r.content);
+        var group = group_of_category (r.category) ?? "";
+        if (note.note_group != group) {
+            note.note_group = group;
+            Application.note_manager.notes_changed ();
+        }
+        mark_synced (note, r.etag, r.title, r.content, group);
     }
 
-    private void mark_synced (StickyNoteWindow note, string etag, string title, string content) {
+    private void mark_synced (StickyNoteWindow note, string etag, string title, string content, string group) {
         note.nc_etag = etag;
         note.nc_base = content;
         note.nc_title_base = title;
+        note.nc_group_base = group;
     }
 
     /* ------------------------------------------------------------------ */

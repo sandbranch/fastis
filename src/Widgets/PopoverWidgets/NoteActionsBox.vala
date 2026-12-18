@@ -6,7 +6,7 @@
 /**
  * sandbranch: a row of things to do with this note, at the top of its menu: lock it
  * against edits (a padlock button, pressed in while locked),
- * pin it on top and on every workspace, duplicate it, set a reminder
+ * pin it on top and on every workspace, duplicate it, set a reminder, put it in a group
  */
 public class Jorts.NoteActionsBox : Jorts.Box {
 
@@ -14,6 +14,11 @@ public class Jorts.NoteActionsBox : Jorts.Box {
      * Folds out the reminder choices (Jorts.ReminderBox) below this row
      */
     public Gtk.ToggleButton remind_button;
+
+    /**
+     * Folds out the group choices (Jorts.GroupBox) below this row
+     */
+    public Gtk.ToggleButton group_button;
 
     public NoteActionsBox () {
         Object (
@@ -66,5 +71,15 @@ public class Jorts.NoteActionsBox : Jorts.Box {
             tooltip_text = _("Remind me")
         };
         append (remind_button);
+
+        group_button = new Gtk.ToggleButton () {
+            icon_name = "folder-symbolic",
+            tooltip_text = _("Group")
+        };
+        append (group_button);
+
+        // One fold-out at a time
+        remind_button.toggled.connect (() => {if (remind_button.active) {group_button.active = false;}});
+        group_button.toggled.connect (() => {if (group_button.active) {remind_button.active = false;}});
     }
 }

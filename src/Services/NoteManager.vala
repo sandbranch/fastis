@@ -187,6 +187,47 @@ public class Jorts.NoteManager : Object {
     }
 
     /**
+     * sandbranch: the groups notes are in, sorted, without "" (no group)
+     */
+    public Gee.List<string> groups () {
+        var set = new Gee.TreeSet<string> ((a, b) => a.collate (b));
+        foreach (unowned var note in open_notes) {
+            if (note.note_group != "") {set.add (note.note_group);}
+        }
+        var list = new Gee.ArrayList<string> ();
+        list.add_all (set);
+        return list;
+    }
+
+    /**
+     * sandbranch: show or hide the notes of one group
+     */
+    public void show_group (string group) {
+        foreach (unowned var note in open_notes) {
+            if (note.note_group == group) {note.present ();}
+        }
+        immediately_save ();
+    }
+
+    public void hide_group (string group) {
+        foreach (unowned var note in open_notes) {
+            if (note.note_group == group) {note.set_visible (false);}
+        }
+        immediately_save ();
+    }
+
+    /**
+     * sandbranch: put a note in a group ("" for none)
+     */
+    public void set_group (StickyNoteWindow note, string group) {
+        var g = NextcloudSync.normal_group (group);
+        if (note.note_group == g) {return;}
+        note.note_group = g;
+        note.has_changed ();
+        notes_changed ();
+    }
+
+    /**
      * sandbranch: hide every note if any is showing, otherwise show them all (the tray
      * icon's click and fastis --toggle)
      */

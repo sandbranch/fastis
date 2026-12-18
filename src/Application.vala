@@ -45,6 +45,7 @@ public class Jorts.Application : Gtk.Application {
     public const string ACTION_SHOW_ALL = "action-show-all";    // sandbranch
     public const string ACTION_HIDE_ALL = "action-hide-all";    // sandbranch
     public const string ACTION_SHOW_NOTE = "action-show-note";  // sandbranch: by note id
+    public const string ACTION_SET_GROUP = "action-set-group";  // sandbranch: (note id, group)
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_QUIT, on_quit },
@@ -56,7 +57,8 @@ public class Jorts.Application : Gtk.Application {
         { ACTION_RESTORE_LAST, action_restore_last },
         { ACTION_SHOW_ALL, action_show_all },
         { ACTION_HIDE_ALL, action_hide_all },
-        { ACTION_SHOW_NOTE, action_show_note, "s" }
+        { ACTION_SHOW_NOTE, action_show_note, "s" },
+        { ACTION_SET_GROUP, action_set_group, "(ss)" }
     };
 
     public Application () {
@@ -226,6 +228,21 @@ public class Jorts.Application : Gtk.Application {
         foreach (unowned var note in note_manager.open_notes) {
             if (note.note_id == id.get_string ()) {
                 note_manager.show_note (note);
+                return;
+            }
+        }
+    }
+
+    /**
+     * sandbranch: put a note in a group, "" for none. On D-Bus too (org.gtk.Actions), for
+     * scripts and tests.
+     */
+    private void action_set_group (SimpleAction action, Variant? param) {
+        string id, group;
+        param.get ("(ss)", out id, out group);
+        foreach (unowned var note in note_manager.open_notes) {
+            if (note.note_id == id) {
+                note_manager.set_group (note, group);
                 return;
             }
         }

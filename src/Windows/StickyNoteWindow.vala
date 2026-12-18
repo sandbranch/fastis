@@ -73,6 +73,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     public string nc_etag = "";
     public string nc_base = "";
     public string nc_title_base = "";
+    public string nc_group_base = "";
+    // sandbranch: the note's group, "" for none. Shown in the tray as a submenu; on
+    // Nextcloud a subcategory of the stickies' category.
+    public string note_group = "";
     public int pos_x = -1;
     public int pos_y = -1;
 
@@ -172,6 +176,8 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         nc_etag = notedata.nc_etag;
         nc_base = notedata.nc_base;
         nc_title_base = notedata.nc_title_base;
+        nc_group_base = notedata.nc_group_base;
+        note_group = notedata.group;
         pos_x = notedata.x;
         pos_y = notedata.y;
         _locked = notedata.locked;
@@ -310,6 +316,8 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
             nc_etag = this.nc_etag,
             nc_base = this.nc_base,
             nc_title_base = this.nc_title_base,
+            nc_group_base = this.nc_group_base,
+            group = note_group,
             title = note_title,
             content = note_content,
             theme = note_theme,
@@ -328,6 +336,33 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         };
 
         return data;
+    }
+
+    /**
+     * sandbranch: how menus name the note. A note still titled "New note" (or untitled)
+     * goes by the start of its first line of text, without list or heading marks.
+     */
+    public string menu_label () {
+        return label_for (note_title, note_content);
+    }
+
+    public static string label_for (string note_title, string note_content) {
+        var title = note_title.strip ();
+        if (title != "" && title != Jorts.Utils.random_title ()) {return title;}
+        foreach (var raw in note_content.split ("\n")) {
+            var line = raw.strip ();
+            try {
+                line = new Regex ("^(#+\\s*|[-*+]\\s+(\\[[ xX]\\]\\s+)?|\\d+[.)]\\s+|>\\s*)").replace (line, -1, 0, "");
+                line = new Regex ("[*_`~]").replace (line, -1, 0, "");
+            } catch (RegexError e) {}
+            line = line.strip ();
+            if (line == "" || line.has_prefix ("![")) {continue;}
+            if (line.char_count () > 40) {
+                line = line.substring (0, line.index_of_nth_char (39)).strip () + "…";
+            }
+            return line;
+        }
+        return title != "" ? title : _("Empty note");
     }
 
     public void has_changed () {
@@ -380,6 +415,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         copy.nc_etag = "";
         copy.nc_base = "";
         copy.nc_title_base = "";
+        copy.nc_group_base = "";
         copy.nc_readonly = false;
         copy.locked = false;
         copy.pinned = false;

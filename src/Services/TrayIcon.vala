@@ -11,16 +11,18 @@
  * MATE and Budgie read. (libayatana-appindicator-glib exports its menu as org.gtk.Menus
  * instead, which the GNOME extension does not show.)
  *
- * Menu: show all, hide all, new note, the most recent notes (a check mark on the ones that
- * are open; choosing one brings it up), Recently deleted (a submenu; choosing one brings
- * it back), sync status, preferences, quit. A left click (Activate) toggles all notes.
+ * Menu: show all, hide all, new note, the most recent notes without a group, newest first
+ * (a check mark on the ones that are showing; choosing one shows or hides it), a submenu per
+ * group (show or hide the group, then its notes), All notes (a submenu, which GNOME Shell
+ * scrolls when the menu fills the screen; the menu itself never scrolls), Recently deleted
+ * (choosing one brings it back), sync status, preferences, quit. A left click (Activate)
+ * toggles all notes.
  */
 public class Jorts.TrayIcon : Object {
 
     const string ITEM_PATH = "/StatusNotifierItem";
     const string MENU_PATH = "/MenuBar";
     const string WATCHER = "org.kde.StatusNotifierWatcher";
-    const int RECENT_MAX = 6;
     const int DELETED_MAX = 8;
 
     private Jorts.TrayItem item;
@@ -50,6 +52,7 @@ public class Jorts.TrayIcon : Object {
         Bus.watch_name_on_connection (connection, WATCHER, BusNameWatcherFlags.NONE, register_with_watcher);
 
         Application.note_manager.notes_changed.connect (queue_rebuild);
+        Application.settings.changed[KEY_TRAY_RECENT].connect (queue_rebuild);
         if (Application.sync != null) {
             Application.sync.status_changed.connect (queue_rebuild);
         }
@@ -92,18 +95,49 @@ public class Jorts.TrayIcon : Object {
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_NEW, _("New note"), true));
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_NEW_CLIPBOARD, _("New note from clipboard"), true));
 
-        var recent = manager.recent (RECENT_MAX);
-        if (recent.size > 0) {
+        // Ids for the entries made here, which change with every rebuild
+        int next_id = TrayMenu.ID_DYNAMIC;
+        var all = manager.recent (int.MAX);
+
+        // The most recent notes without a group
+        var loose = new Gee.ArrayList<unowned StickyNoteWindow> ();
+        foreach (unowned var note in all) {
+            if (note.note_group == "") {loose.add (note);}
+        }
+        int limit = Application.settings.get_int (KEY_TRAY_RECENT);
+        var groups = manager.groups ();
+        if (loose.size > 0 || groups.size > 0) {
             entries.add (new TrayMenu.Entry.separator (TrayMenu.ID_SEP1));
-            int id = TrayMenu.ID_NOTES;
-            foreach (unowned var note in recent) {
-                var label = note.note_title.strip ();
-                if (label == "") {label = _("Untitled note");}
-                // dbusmenu labels use _ as the mnemonic marker
-                label = label.replace ("_", "__");
-                var entry = new TrayMenu.Entry.for_note (id++, label, note.visible, note);
-                entries.add (entry);
+        }
+        for (int i = 0; i < loose.size && i < limit; i++) {
+            entries.add (note_entry (next_id++, loose[i]));
+        }
+
+        // A submenu per group: show or hide it all, then its notes, newest first
+        foreach (var group in groups) {
+            var sub = new TrayMenu.Entry.action (next_id++, group.replace ("_", "__"), true);
+            sub.children = new Gee.ArrayList<TrayMenu.Entry> ();
+            var show = new TrayMenu.Entry.action (next_id++, _("Show all in group"), true);
+            show.group = group; show.group_show = true;
+            var hide = new TrayMenu.Entry.action (next_id++, _("Hide all in group"), true);
+            hide.group = group; hide.group_show = false;
+            sub.children.add (show);
+            sub.children.add (hide);
+            sub.children.add (new TrayMenu.Entry.separator (next_id++));
+            foreach (unowned var note in all) {
+                if (note.note_group == group) {sub.children.add (note_entry (next_id++, note));}
             }
+            entries.add (sub);
+        }
+
+        // Every note, newest first, as soon as some note is not listed at the top
+        if (all.size > int.min (loose.size, limit)) {
+            var sub = new TrayMenu.Entry.action (next_id++, _("All notes"), true);
+            sub.children = new Gee.ArrayList<TrayMenu.Entry> ();
+            foreach (unowned var note in all) {
+                sub.children.add (note_entry (next_id++, note));
+            }
+            entries.add (sub);
         }
 
         // Deleted notes, to bring back
@@ -111,10 +145,9 @@ public class Jorts.TrayIcon : Object {
         if (deleted.size > 0) {
             var sub = new TrayMenu.Entry.action (TrayMenu.ID_DELETED, _("Recently deleted"), true);
             sub.children = new Gee.ArrayList<TrayMenu.Entry> ();
-            int id = TrayMenu.ID_DELETED_NOTES;
+            int id = next_id;
             foreach (var d in deleted) {
-                var title = d.data.title.strip ();
-                if (title == "") {title = _("Untitled note");}
+                var title = StickyNoteWindow.label_for (d.data.title, d.data.content);
                 var label = "%s   %s".printf (title, when (d.deleted_at)).replace ("_", "__");
                 var entry = new TrayMenu.Entry.action (id++, label, true);
                 entry.deleted_id = d.data.id;
@@ -137,6 +170,11 @@ public class Jorts.TrayIcon : Object {
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_QUIT, _("Quit"), true));
 
         menu.set_entries (entries);
+    }
+
+    private static TrayMenu.Entry note_entry (int id, StickyNoteWindow note) {
+        // dbusmenu labels use _ as the mnemonic marker
+        return new TrayMenu.Entry.for_note (id, note.menu_label ().replace ("_", "__"), note.visible, note);
     }
 
     /**
@@ -175,6 +213,14 @@ public class Jorts.TrayIcon : Object {
             default:
                 if (entry.deleted_id != null) {
                     manager.restore_deleted (entry.deleted_id);
+                    break;
+                }
+                if (entry.group != null) {
+                    if (entry.group_show) {
+                        manager.show_group (entry.group);
+                    } else {
+                        manager.hide_group (entry.group);
+                    }
                     break;
                 }
                 // The note may have been deleted since the menu was built. A ticked
@@ -266,8 +312,7 @@ public class Jorts.TrayMenu : Object {
     public const int ID_DELETED = 11;
     public const int ID_SEP4 = 12;
     public const int ID_NEW_CLIPBOARD = 13;
-    public const int ID_NOTES = 100;
-    public const int ID_DELETED_NOTES = 200;
+    public const int ID_DYNAMIC = 100;    // notes, groups, deleted notes: numbered per rebuild
 
     public class Entry : Object {
         public int id;
@@ -278,6 +323,8 @@ public class Jorts.TrayMenu : Object {
         public bool checked = false;
         public unowned StickyNoteWindow? note = null;
         public string? deleted_id = null;              // a note in Recently deleted
+        public string? group = null;                   // show or hide this group
+        public bool group_show = false;
         public Gee.ArrayList<Entry>? children = null;  // a submenu
 
         public Entry.action (int id, string label, bool enabled) {

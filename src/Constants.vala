@@ -57,6 +57,7 @@ namespace Jorts {
     const string KEY_SPELLCHECK         = "spell-check";          // sandbranch
     const string KEY_RECENT_CHARS       = "recent-characters";    // sandbranch
     const string KEY_AUTOSTART          = "autostart";
+    const string KEY_TRAY_RECENT        = "tray-recent";    // sandbranch
 
     // Used by random_emote () for the emote selection menu
     const string[] EMOTES = {

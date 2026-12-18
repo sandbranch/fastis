@@ -66,7 +66,7 @@ public class Jorts.Popover : Gtk.Popover {
         monospace_box = new Jorts.MonospaceBox ();
         font_size_box = new Jorts.ZoomBox ();
 
-        // sandbranch: lock, pin, duplicate, remind; the reminder choices fold out below
+        // sandbranch: lock, pin, duplicate, remind, group; reminder and group choices fold out below
         var note_actions = new Jorts.NoteActionsBox ();
         view.append (note_actions);
         var reminder = new Gtk.Revealer () {
@@ -74,8 +74,21 @@ public class Jorts.Popover : Gtk.Popover {
             transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN
         };
         note_actions.remind_button.bind_property ("active", reminder, "reveal-child", BindingFlags.SYNC_CREATE);
-        closed.connect (() => {note_actions.remind_button.active = false;});
         view.append (reminder);
+        var group_box = new Jorts.GroupBox ();
+        var grouping = new Gtk.Revealer () {
+            child = group_box,
+            transition_type = Gtk.RevealerTransitionType.SLIDE_DOWN
+        };
+        note_actions.group_button.bind_property ("active", grouping, "reveal-child", BindingFlags.SYNC_CREATE);
+        note_actions.group_button.toggled.connect (() => {
+            if (note_actions.group_button.active) {group_box.focus_name ();}
+        });
+        closed.connect (() => {
+            note_actions.remind_button.active = false;
+            note_actions.group_button.active = false;
+        });
+        view.append (grouping);
         view.append (color_box);
         view.append (monospace_box);
         view.append (font_size_box);

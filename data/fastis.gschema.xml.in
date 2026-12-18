@@ -51,5 +51,11 @@
 			<summary>Nextcloud Notes category</summary>
 			<description>The notes in this category (a folder under Notes) are the sticky notes.</description>
 		</key>
+		<key name="tray-recent" type="i">
+			<range min="3" max="30"/>
+			<default>8</default>
+			<summary>Recent notes in the tray menu</summary>
+			<description>How many of the most recent notes without a group the tray menu lists, newest first. All notes are in its All notes submenu.</description>
+		</key>
 	</schema>
 </schemalist>

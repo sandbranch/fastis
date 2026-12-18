@@ -37,6 +37,8 @@ public class Jorts.NoteData {
     public bool nc_readonly;    // sandbranch: shared on Nextcloud without edit rights
     public bool pinned;         // sandbranch: on top and on every workspace (the extension)
     public int64 remind_at;     // sandbranch: unix time of a reminder, 0 for none (this computer)
+    public string group;        // sandbranch: "" for none; on Nextcloud a subcategory
+    public string nc_group_base; // sandbranch: the group as last synced
     public int x;               // sandbranch: last position on screen, -1 if unknown. Set and
     public int y;               // applied by the fastis-positions GNOME Shell extension
 
@@ -58,6 +60,8 @@ public class Jorts.NoteData {
         nc_readonly = false;
         pinned = false;
         remind_at = 0;
+        group = "";
+        nc_group_base = "";
         nc_id = 0;
         nc_etag = "";
         nc_base = "";
@@ -94,6 +98,8 @@ public class Jorts.NoteData {
         nc_readonly = node.get_boolean_member_with_default ("nc_readonly", false);
         pinned      = node.get_boolean_member_with_default ("pinned", false);
         remind_at   = node.get_int_member_with_default ("remind_at", 0);
+        group       = node.get_string_member_with_default ("group", "");
+        nc_group_base = node.get_string_member_with_default ("nc_group_base", "");
     }
 
     /**
@@ -144,6 +150,10 @@ public class Jorts.NoteData {
         builder.add_boolean_value (pinned);
         builder.set_member_name ("remind_at");
         builder.add_int_value (remind_at);
+        builder.set_member_name ("group");
+        builder.add_string_value (group);
+        builder.set_member_name ("nc_group_base");
+        builder.add_string_value (nc_group_base);
         builder.end_object ();
 
         return builder.get_root ().get_object ();
