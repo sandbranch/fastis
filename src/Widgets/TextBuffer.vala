@@ -11,7 +11,15 @@
  * sandbranch: Jorts' list-prefix handling lived here; lists are Markdown now and
  * handled by Jorts.TextView with the rules in Utils/Markdown.vala.
  */
-public class Jorts.TextBuffer : Gtk.TextBuffer {
+public class Jorts.TextBuffer : GtkSource.Buffer {
+
+    construct {
+        // sandbranch: a GtkSource buffer only so libspelling can check it. No colour scheme
+        // (the note's theme colours the text) and no bracket matching (checkboxes).
+        style_scheme = null;
+        highlight_syntax = false;
+        highlight_matching_brackets = false;
+    }
 
     /**
      * The text of one line, without its line break

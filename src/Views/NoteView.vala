@@ -17,6 +17,8 @@
     public Gtk.MenuButton menu_button;
 
     public Gtk.ScrolledWindow scrolled;
+    private Gtk.Button lock_badge;   // sandbranch
+    private Gtk.Button remind_badge; // sandbranch
 
     /**
      * The content of the EditableLabel (the "Sticky Note title")
@@ -134,6 +136,30 @@
         close_button.add_css_class ("note-close");
         headerbar.pack_end (close_button);
 
+        // sandbranch: a closed padlock while the note is locked; clicking it unlocks
+        lock_badge = new Gtk.Button () {
+            action_name = StickyNoteWindow.ACTION_PREFIX + StickyNoteWindow.ACTION_LOCK,
+            icon_name = "changes-prevent-symbolic",
+            valign = Gtk.Align.CENTER,
+            has_frame = false,
+            visible = false
+        };
+        lock_badge.add_css_class (STYLE_THEMEDBUTTON);
+        lock_badge.add_css_class ("note-lock");
+        headerbar.pack_start (lock_badge);
+
+        // sandbranch: an alarm clock while a reminder is set; clicking it opens the menu
+        remind_badge = new Gtk.Button () {
+            action_name = ACTION_PREFIX + ACTION_SHOW_MENU,
+            icon_name = "alarm-symbolic",
+            valign = Gtk.Align.CENTER,
+            has_frame = false,
+            visible = false
+        };
+        remind_badge.add_css_class (STYLE_THEMEDBUTTON);
+        remind_badge.add_css_class ("note-lock");
+        headerbar.pack_start (remind_badge);
+
         textview = new Jorts.TextView ();
         scrolled = new Gtk.ScrolledWindow () {
             child = textview,
@@ -181,6 +207,34 @@
         debug ("Emote picked!");
         textview.buffer.insert_at_cursor (emoji, -1);
         set_focus_child (textview);
+    }
+
+    /**
+     * sandbranch: a locked note shows a padlock and cannot be edited. readonly: shared on
+     * Nextcloud without edit rights, so it cannot be unlocked here either.
+     */
+    public void set_locked (bool locked, bool readonly) {
+        textview.set_locked (locked);
+        editablelabel.locked = locked;
+        emoji_button.sensitive = !locked;
+        lock_badge.visible = locked;
+        lock_badge.tooltip_markup = readonly
+            ? _("Shared with you on Nextcloud as read-only")
+            : Jorts.markup_accel_tooltip (StickyNoteWindow.ACCELS_LOCK, _("Locked: click to unlock"));
+    }
+
+    /**
+     * sandbranch: shows when this note will remind you, if it will
+     */
+    public void set_reminder (int64 at) {
+        remind_badge.visible = at > 0;
+        if (at > 0) {
+            var when = new DateTime.from_unix_local (at);
+            var today = new DateTime.now_local ();
+            var format = when.get_year () == today.get_year () && when.get_day_of_year () == today.get_day_of_year ()
+                ? "%H:%M" : "%e %b %H:%M";
+            remind_badge.tooltip_text = _("Reminder at %s").printf (when.format (format).strip ());
+        }
     }
 
     private void action_focus_title () {editablelabel.editing = true;}

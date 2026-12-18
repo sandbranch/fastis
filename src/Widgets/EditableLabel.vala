@@ -33,7 +33,23 @@ public class Jorts.EditableLabel : Adw.Bin {
      */
     public bool editing {
         get {return editablelabel.editing;}
-        set {editablelabel.editing = value;}
+        set {
+            if (value && locked) {return;}
+            editablelabel.editing = value;
+        }
+    }
+
+    /**
+     * sandbranch: a locked note's title cannot be edited
+     */
+    private bool _locked = false;
+    public bool locked {
+        get {return _locked;}
+        set {
+            _locked = value;
+            if (value && editablelabel.editing) {editablelabel.stop_editing (true);}
+            editablelabel.editable = !value;
+        }
     }
 
     /**

@@ -21,7 +21,7 @@
  * This class enables navigatable URLs in Gtk.TextView
  * @since 6.1.3
  */
-public class Jorts.HyperTextView : Gtk.TextView {
+public class Jorts.HyperTextView : GtkSource.View {   // sandbranch: GtkSource for libspelling
 
     private const int FORCE_FULL_BUFFER_RESCAN_CHANGE_START_OFFSET = -1;
 

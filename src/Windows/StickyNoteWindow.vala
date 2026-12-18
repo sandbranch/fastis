@@ -40,11 +40,22 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     public const string ACTION_PREFIX = "win.";
     public const string ACTION_DELETE = "action-delete";
     public const string ACTION_HIDE = "action-hide";
+    public const string ACTION_LOCK = "action-lock";    // sandbranch
+    public const string ACTION_DUPLICATE = "action-duplicate";    // sandbranch
+    public const string ACTION_PIN = "action-pin";    // sandbranch
+    public const string ACTION_REMIND = "action-remind";    // sandbranch: unix time, 0 clears
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_DELETE, action_delete },
-        { ACTION_HIDE, action_hide }
+        { ACTION_HIDE, action_hide },
+        { ACTION_LOCK, null, null, "false", change_lock },
+        { ACTION_DUPLICATE, action_duplicate },
+        { ACTION_PIN, null, null, "false", change_pin },
+        { ACTION_REMIND, action_remind, "x" }
     };
+
+    public static string[] ACCELS_LOCK = {"<Control>j"};
+    private bool actions_ready = false;
 
     /**
      * sandbranch: unix time this note was last focused or edited, for the tray's recent list
@@ -64,6 +75,49 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
     public string nc_title_base = "";
     public int pos_x = -1;
     public int pos_y = -1;
+
+    /**
+     * sandbranch: a locked note cannot be edited or deleted until it is unlocked. A note
+     * shared on Nextcloud without edit rights is always locked.
+     */
+    private bool _locked = false;
+    public bool note_locked {
+        get {return _locked;}
+        set {_locked = value; apply_lock ();}
+    }
+
+    /**
+     * sandbranch: pinned notes stay above other windows and on every workspace. Only GNOME
+     * Shell can do that, so the fastis-positions extension does it when told.
+     */
+    private bool _pinned = false;
+    public bool note_pinned {
+        get {return _pinned;}
+        set {
+            _pinned = value;
+            if (actions_ready) {
+                ((SimpleAction) lookup_action (ACTION_PIN)).set_state (new Variant.boolean (value));
+            }
+        }
+    }
+
+    /**
+     * sandbranch: when to bring this note up with a notification (unix time), 0 for never
+     */
+    private int64 _remind_at = 0;
+    public int64 note_remind_at {
+        get {return _remind_at;}
+        set {
+            _remind_at = value;
+            if (view != null) {view.set_reminder (value);}
+        }
+    }
+
+    private bool _nc_readonly = false;
+    public bool nc_readonly {
+        get {return _nc_readonly;}
+        set {_nc_readonly = value; apply_lock ();}
+    }
 
     public string note_title {
         owned get {return view.title.dup ();}
@@ -108,6 +162,10 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         nc_title_base = notedata.nc_title_base;
         pos_x = notedata.x;
         pos_y = notedata.y;
+        _locked = notedata.locked;
+        note_pinned = notedata.pinned;
+        note_remind_at = notedata.remind_at;
+        nc_readonly = notedata.nc_readonly;
     }
 
     construct {
@@ -116,14 +174,16 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
         /* ---- WINDOW STUFF ---- */
 
-        var actions = new SimpleActionGroup ();
-        actions.add_action_entries (ACTION_ENTRIES, this);
-        insert_action_group ("win", actions);
+        // sandbranch: in the window's own action map (not a separate group), so GTK also
+        // offers them on D-Bus (org.gtk.Actions at the window's object path), for tests
+        add_action_entries (ACTION_ENTRIES, this);
+        actions_ready = true;
 
         unowned var app = ((Gtk.Application)GLib.Application.get_default ());
         // sandbranch: Ctrl+W closes (hides) the note, deleting moves to Ctrl+Shift+W
         app.set_accels_for_action (ACTION_PREFIX + ACTION_HIDE, {"<Control>W"});
         app.set_accels_for_action (ACTION_PREFIX + ACTION_DELETE, {"<Control><Shift>W"});
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_LOCK, ACCELS_LOCK);
 
         add_css_class (STYLE_ANIMATED);
         add_css_class (STYLE_THEMED);
@@ -168,6 +228,7 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
 
         set_child (zoomed_window);
         set_focus (zoomed_window);
+        apply_lock ();
 
 
         /***************************************************/
@@ -245,7 +306,11 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
             hidden = !visible,
             last_active = this.last_active,
             x = pos_x,
-            y = pos_y
+            y = pos_y,
+            locked = _locked,
+            pinned = _pinned,
+            remind_at = _remind_at,
+            nc_readonly = _nc_readonly
         };
 
         return data;
@@ -256,6 +321,60 @@ public class Jorts.StickyNoteWindow : Gtk.ApplicationWindow {
         unowned var app = ((Gtk.Application)GLib.Application.get_default ());
         app.activate_action (Application.ACTION_SAVE, null);
         changed ();
+    }
+
+    private void change_lock (SimpleAction action, Variant? state) {
+        if (_nc_readonly) {return;}
+        note_locked = state.get_boolean ();
+        has_changed ();
+    }
+
+    private void action_remind (SimpleAction action, Variant? when) {
+        note_remind_at = when.get_int64 ();
+        has_changed ();
+        Application.note_manager.check_reminders ();
+    }
+
+    private void change_pin (SimpleAction action, Variant? state) {
+        note_pinned = state.get_boolean ();
+        Application.positions.pinned_changed (Positions.path_of (this), note_pinned);
+        has_changed ();
+    }
+
+    /**
+     * Shows the lock everywhere: text and title read-only, delete off, the padlock
+     */
+    private void apply_lock () {
+        if (!actions_ready || view == null) {return;}
+        var locked = _locked || _nc_readonly;
+        var lock_action = (SimpleAction) lookup_action (ACTION_LOCK);
+        lock_action.set_state (new Variant.boolean (locked));
+        lock_action.set_enabled (!_nc_readonly);
+        ((SimpleAction) lookup_action (ACTION_DELETE)).set_enabled (!locked);
+        view.set_locked (locked, _nc_readonly);
+    }
+
+    /**
+     * sandbranch: a copy of this note, a little offset, unlocked, not yet on Nextcloud
+     */
+    private void action_duplicate () {
+        var copy = packaged ();
+        copy.id = Uuid.string_random ();
+        //TRANSLATORS: the title of a duplicated note; %s is the original's title
+        copy.title = _("%s (copy)").printf (copy.title);
+        copy.nc_id = 0;
+        copy.nc_etag = "";
+        copy.nc_base = "";
+        copy.nc_title_base = "";
+        copy.nc_readonly = false;
+        copy.locked = false;
+        copy.pinned = false;
+        copy.remind_at = 0;
+        copy.hidden = false;
+        if (copy.x >= 0) {copy.x += 30;}
+        if (copy.y >= 0) {copy.y += 30;}
+        Application.note_manager.create_note (copy);
+        Application.note_manager.save_all ();
     }
 
     private void action_hide () {

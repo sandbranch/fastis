@@ -20,6 +20,8 @@ dependencies = [
         dependency('json-glib-1.0'),
         dependency('libsoup-3.0'),                      # sandbranch: Nextcloud Notes sync
         dependency('libsecret-1'),                      # sandbranch: app password in the keyring
+        dependency('gtksourceview-5'),                  # sandbranch: the text view, for spell checking
+        dependency('libspelling-1'),                    # sandbranch: spell checking
         meson.get_compiler('vala').find_library('posix'),     # sandbranch: getpid for the tray icon's bus name
     ]
 
@@ -44,6 +46,8 @@ sources = files (
     'Services' / 'TrayIcon.vala',
     'Services' / 'Positions.vala',
     'Services' / 'NextcloudSync.vala',
+    'Services' / 'SearchProvider.vala',
+    'Services' / 'GlobalShortcut.vala',
     'Utils' / 'Welcome.vala',
     'Utils' / 'Markdown.vala',
     'Widgets' / 'FormatBar.vala',
@@ -59,6 +63,8 @@ sources = files (
     'Widgets' / 'PopoverWidgets' / 'ColorBox.vala',
     'Widgets' / 'PopoverWidgets' / 'MonospaceBox.vala',
     'Widgets' / 'PopoverWidgets' / 'ZoomBox.vala',
+    'Widgets' / 'PopoverWidgets' / 'NoteActionsBox.vala',
+    'Widgets' / 'PopoverWidgets' / 'ReminderBox.vala',
     'Widgets' / 'PreferencesWidgets' / 'SettingsBox.vala',
     'Widgets' / 'Popover.vala',
 
@@ -90,3 +96,6 @@ executable(
     dependencies: dependencies,
     install : true
 )
+
+# sandbranch: a short name for the command line, e.g. "fastis --toggle" for a shortcut
+install_symlink('fastis', pointing_to: app_id, install_dir: get_option('bindir'))

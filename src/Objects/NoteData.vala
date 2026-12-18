@@ -33,6 +33,10 @@ public class Jorts.NoteData {
     public string nc_etag;
     public string nc_base;
     public string nc_title_base;
+    public bool locked;         // sandbranch: read-only until unlocked (this computer only)
+    public bool nc_readonly;    // sandbranch: shared on Nextcloud without edit rights
+    public bool pinned;         // sandbranch: on top and on every workspace (the extension)
+    public int64 remind_at;     // sandbranch: unix time of a reminder, 0 for none (this computer)
     public int x;               // sandbranch: last position on screen, -1 if unknown. Set and
     public int y;               // applied by the fastis-positions GNOME Shell extension
 
@@ -50,6 +54,10 @@ public class Jorts.NoteData {
         last_active = GLib.get_real_time () / 1000000;
         x = -1;
         y = -1;
+        locked = false;
+        nc_readonly = false;
+        pinned = false;
+        remind_at = 0;
         nc_id = 0;
         nc_etag = "";
         nc_base = "";
@@ -82,6 +90,10 @@ public class Jorts.NoteData {
         nc_etag     = node.get_string_member_with_default ("nc_etag", "");
         nc_base     = node.get_string_member_with_default ("nc_base", "");
         nc_title_base = node.get_string_member_with_default ("nc_title_base", "");
+        locked      = node.get_boolean_member_with_default ("locked", false);
+        nc_readonly = node.get_boolean_member_with_default ("nc_readonly", false);
+        pinned      = node.get_boolean_member_with_default ("pinned", false);
+        remind_at   = node.get_int_member_with_default ("remind_at", 0);
     }
 
     /**
@@ -124,6 +136,14 @@ public class Jorts.NoteData {
         builder.add_string_value (nc_base);
         builder.set_member_name ("nc_title_base");
         builder.add_string_value (nc_title_base);
+        builder.set_member_name ("locked");
+        builder.add_boolean_value (locked);
+        builder.set_member_name ("nc_readonly");
+        builder.add_boolean_value (nc_readonly);
+        builder.set_member_name ("pinned");
+        builder.add_boolean_value (pinned);
+        builder.set_member_name ("remind_at");
+        builder.add_int_value (remind_at);
         builder.end_object ();
 
         return builder.get_root ().get_object ();

@@ -25,11 +25,14 @@ public class Jorts.Application : Gtk.Application {
     private static Jorts.PreferenceWindow preferences;
     private Jorts.TrayIcon? tray_icon = null;    // sandbranch
     public static Jorts.NextcloudSync? sync = null;   // sandbranch
+    public static Jorts.Positions positions;           // sandbranch
+    public static Jorts.GlobalShortcut shortcut;       // sandbranch
     private bool started = false;                // sandbranch: the first activate opens notes as saved
 
     // Used for commandline option handling
     public static bool new_note = false;
     public static bool show_pref = false;
+    public static bool toggle = false;   // sandbranch
 
     public const string ACTION_PREFIX = "app.";
     public const string ACTION_QUIT = "action-quit";
@@ -41,6 +44,7 @@ public class Jorts.Application : Gtk.Application {
     public const string ACTION_RESTORE_LAST = "action-restore-last";
     public const string ACTION_SHOW_ALL = "action-show-all";    // sandbranch
     public const string ACTION_HIDE_ALL = "action-hide-all";    // sandbranch
+    public const string ACTION_SHOW_NOTE = "action-show-note";  // sandbranch: by note id
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_QUIT, on_quit },
@@ -51,7 +55,8 @@ public class Jorts.Application : Gtk.Application {
         { ACTION_SAVE, action_save_all },
         { ACTION_RESTORE_LAST, action_restore_last },
         { ACTION_SHOW_ALL, action_show_all },
-        { ACTION_HIDE_ALL, action_hide_all }
+        { ACTION_HIDE_ALL, action_hide_all },
+        { ACTION_SHOW_NOTE, action_show_note, "s" }
     };
 
     public Application () {
@@ -91,8 +96,6 @@ public class Jorts.Application : Gtk.Application {
         set_accels_for_action (ACTION_PREFIX + ACTION_RESTORE_LAST, {"<Control>R"});
 
         note_manager = new Jorts.NoteManager ();
-        var action_restore = lookup_action (Application.ACTION_RESTORE_LAST);
-        ((SimpleAction)action_restore).set_enabled (false);
 
         // sandbranch: no forced elementary GTK and icon themes. libadwaita follows the
         // desktop's style and its light/dark preference; the notes keep their own colours.
@@ -117,12 +120,18 @@ public class Jorts.Application : Gtk.Application {
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );
 
+        // sandbranch: a desktop-wide key to show or hide all notes, if one is bound
+        shortcut = new Jorts.GlobalShortcut ();
+        shortcut.activated.connect (() => note_manager.toggle_all ());
+        shortcut.start.begin ();
+
         preferences = new Jorts.PreferenceWindow (this);
         // sandbranch: note positions for the fastis-positions GNOME Shell extension. Exported
         // before any note opens, because the extension asks as soon as a window appears.
+        positions = new Jorts.Positions ();
         if (get_dbus_connection () != null) {
             try {
-                get_dbus_connection ().register_object (get_dbus_object_path () + Jorts.Positions.PATH_SUFFIX, new Jorts.Positions ());
+                get_dbus_connection ().register_object (get_dbus_object_path () + Jorts.Positions.PATH_SUFFIX, positions);
             } catch (IOError e) {
                 warning ("Cannot export note positions: %s", e.message);
             }
@@ -142,9 +151,25 @@ public class Jorts.Application : Gtk.Application {
 #endif
     }
 
+    /**
+     * sandbranch: the Activities search provider, exported when the app takes its name on
+     * D-Bus, so GNOME Shell finds it right away
+     */
+    public override bool dbus_register (DBusConnection connection, string object_path) throws Error {
+        base.dbus_register (connection, object_path);
+        connection.register_object (object_path + Jorts.SearchProvider.PATH_SUFFIX, new Jorts.SearchProvider ());
+        return true;
+    }
+
     protected override void activate () {
         debug ("Jorts, activate!");
         if (new_note) {note_manager.create_note (); new_note = false;}
+
+        // sandbranch: --toggle. On the first start the notes simply open as saved.
+        else if (toggle) {
+            if (started) {note_manager.toggle_all ();}
+            toggle = false;
+        }
 
         // sandbranch: launching Jorts again while every note is hidden brings them all back
         else if (started && note_manager.visible_count () == 0) {note_manager.show_all ();}
@@ -192,6 +217,15 @@ public class Jorts.Application : Gtk.Application {
         note_manager.hide_all ();
     }
 
+    private void action_show_note (SimpleAction action, Variant? id) {
+        foreach (unowned var note in note_manager.open_notes) {
+            if (note.note_id == id.get_string ()) {
+                note_manager.show_note (note);
+                return;
+            }
+        }
+    }
+
     private void action_restore_last () {
         note_manager.restore_last_deleted ();
     }
@@ -217,7 +251,9 @@ public class Jorts.Application : Gtk.Application {
 
         OptionEntry[] cmd_option_entries = {
             {"new-note", 'n', OptionFlags.NONE, OptionArg.NONE, ref new_note, _("Create a new note"), null},
-            {"preferences", 'p', OptionFlags.NONE, OptionArg.NONE, ref show_pref, _("Show preferences"), null}
+            {"preferences", 'p', OptionFlags.NONE, OptionArg.NONE, ref show_pref, _("Show preferences"), null},
+            // sandbranch: for a keyboard shortcut (GNOME Settings, Keyboard, Custom Shortcuts)
+            {"toggle", 't', OptionFlags.NONE, OptionArg.NONE, ref toggle, _("Show all notes, or hide them if any is showing"), null}
         };
 
         // We have to make an extra copy of the array, since .parse assumes

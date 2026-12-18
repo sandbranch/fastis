@@ -34,6 +34,21 @@ install_data(
 
 
 #========================
+# SEARCH PROVIDER (sandbranch): typing in GNOME's Activities finds notes
+
+search_provider_file = configure_file(
+    input: app_name + '.search-provider.ini.in',
+    output: app_id + '.search-provider.ini',
+    configuration: config_data,
+)
+
+install_data(
+    search_provider_file,
+    install_dir: datadir / 'gnome-shell' / 'search-providers'
+    )
+
+
+#========================
 # ICONS
 subdir('icons')
 

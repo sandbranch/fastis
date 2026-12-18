@@ -187,8 +187,10 @@ public class Jorts.NextcloudSync : Object {
         public string etag;
         public string title;
         public string content;
+        public bool readonly;
 
         public Remote.from_json (Json.Object o) {
+            readonly = o.get_boolean_member_with_default ("readonly", false);
             id = o.get_int_member ("id");
             etag = o.get_string_member_with_default ("etag", "");
             title = o.get_string_member_with_default ("title", "");
@@ -226,7 +228,8 @@ public class Jorts.NextcloudSync : Object {
         foreach (var id in pending_deletes.to_array ()) {
             var msg = request ("DELETE", notes_url ("/" + id), null);
             yield send (msg);
-            if (msg.status_code == 200 || msg.status_code == 404) {
+            // 403: shared read-only, not ours to delete; it was only taken off this computer
+            if (msg.status_code == 200 || msg.status_code == 404 || msg.status_code == 403) {
                 pending_deletes.remove (id);
             } else {
                 throw new IOError.FAILED (_("Deleting a note on the server failed (%u)"), msg.status_code);
@@ -280,6 +283,7 @@ public class Jorts.NextcloudSync : Object {
                 continue;
             }
 
+            if (r != null && note.nc_readonly != r.readonly) {note.nc_readonly = r.readonly;}
             bool remote_changed = r != null && r.etag != note.nc_etag;
 
             if (remote_changed && !local_changed) {
@@ -311,6 +315,7 @@ public class Jorts.NextcloudSync : Object {
                 data.nc_etag = r.etag;
                 data.nc_base = r.content;
                 data.nc_title_base = r.title;
+                data.nc_readonly = r.readonly;
                 manager.create_note (data);
             }
             var etag = list.response_headers.get_one ("ETag");

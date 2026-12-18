@@ -5,7 +5,9 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
 
 - Close a note without deleting it (the ✕ top right, Ctrl+W, Alt+F4).
   Delete is the bin or Ctrl+Shift+W.
-- A tray icon: show or hide all notes, new note, the 6 most recent notes, quit.
+- A tray icon: show or hide all notes, new note, new note from the clipboard,
+  the 6 most recent notes, Recently deleted (choose one to bring it back),
+  sync status, preferences, quit.
 - Notes come back where you left them, through a small GNOME Shell extension
   (`gnome-shell-extension/`, installed as `fastis-positions@sandbranch.github.io`).
   On Wayland apps cannot place their own windows.
@@ -23,13 +25,27 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
   real boxes you click, Markdown characters are dimmed. Ctrl+B, I, K, E,
   Ctrl+1 to 3, Ctrl+Shift+7, 8, 9 and X; `* ` starts a list and `[] ` a
   checkbox; Enter continues a list. More in a fold-out bar (the arrow on the
-  bottom bar). See `docs/formatting-review.md`.
+  bottom bar). See `docs/formatting-review.md`. Ctrl+Shift+Up and Down move
+  lines; a list item takes its sub-items along.
+
+- In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the
+  note), pin it on top and on every workspace (needs the GNOME Shell
+  extension), duplicate it, and set a reminder (a notification, and the note
+  comes up). Notes shared read-only on Nextcloud are locked.
+- GNOME's Activities search finds notes (a search provider).
+- A desktop-wide key to show or hide all notes: Preferences, through the
+  GlobalShortcuts portal, or `fastis --toggle` on a custom keyboard shortcut.
+- Spell checking (Preferences; off by default) with the installed hunspell
+  dictionaries; the language is in the right-click menu.
+- Ideas taken from other note apps: `docs/ideas-from-other-apps.md`.
 
 App ID `io.github.sandbranch.Fastis`. Files, in
 `~/.local/share/io.github.sandbranch.Fastis/`:
 
-- `notes/<id>.md`: the text of each note. Deleted notes move to `notes/deleted/`.
-- `state.json`: title, colour, size, position and sync state of each note.
+- `notes/<id>.md`: the text of each note. Deleted notes move to
+  `notes/deleted/`, with their title, colour and so on in `<id>.json` beside them.
+- `state.json`: title, colour, size, position, lock, pin, reminder and sync
+  state of each note.
 - `sync.json`: deletions not yet sent to Nextcloud (while offline).
 
 The Nextcloud app password is kept in the keyring. On first start, notes from

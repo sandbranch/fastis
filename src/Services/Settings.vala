@@ -14,6 +14,7 @@ public class Jorts.Settings : GLib.Settings {
     public bool hide_bar {get; set;}
     public bool format_as_you_type {get; set;}   // sandbranch
     public bool formatting_bar {get; set;}       // sandbranch
+    public bool spell_check {get; set;}          // sandbranch
     public bool autostart {get; set;}
 
     private const string[] KEYS_TO_INIT = {
@@ -21,6 +22,7 @@ public class Jorts.Settings : GLib.Settings {
         KEY_HIDEBAR,
         KEY_AUTOFORMAT,
         KEY_FORMATBAR,
+        KEY_SPELLCHECK,
         KEY_AUTOSTART
     };
 

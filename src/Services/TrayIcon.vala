@@ -12,7 +12,8 @@
  * instead, which the GNOME extension does not show.)
  *
  * Menu: show all, hide all, new note, the most recent notes (a check mark on the ones that
- * are open; choosing one brings it up), quit. A left click (Activate) toggles all notes.
+ * are open; choosing one brings it up), Recently deleted (a submenu; choosing one brings
+ * it back), sync status, preferences, quit. A left click (Activate) toggles all notes.
  */
 public class Jorts.TrayIcon : Object {
 
@@ -20,6 +21,7 @@ public class Jorts.TrayIcon : Object {
     const string MENU_PATH = "/MenuBar";
     const string WATCHER = "org.kde.StatusNotifierWatcher";
     const int RECENT_MAX = 6;
+    const int DELETED_MAX = 8;
 
     private Jorts.TrayItem item;
     private Jorts.TrayMenu menu;
@@ -68,11 +70,7 @@ public class Jorts.TrayIcon : Object {
     }
 
     private void toggle_all () {
-        if (Application.note_manager.visible_count () > 0) {
-            Application.note_manager.hide_all ();
-        } else {
-            Application.note_manager.show_all ();
-        }
+        Application.note_manager.toggle_all ();
     }
 
     private void queue_rebuild () {
@@ -92,6 +90,7 @@ public class Jorts.TrayIcon : Object {
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_SHOW_ALL, _("Show all notes"), any));
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_HIDE_ALL, _("Hide all notes"), manager.visible_count () > 0));
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_NEW, _("New note"), true));
+        entries.add (new TrayMenu.Entry.action (TrayMenu.ID_NEW_CLIPBOARD, _("New note from clipboard"), true));
 
         var recent = manager.recent (RECENT_MAX);
         if (recent.size > 0) {
@@ -107,6 +106,24 @@ public class Jorts.TrayIcon : Object {
             }
         }
 
+        // Deleted notes, to bring back
+        var deleted = manager.recently_deleted (DELETED_MAX);
+        if (deleted.size > 0) {
+            var sub = new TrayMenu.Entry.action (TrayMenu.ID_DELETED, _("Recently deleted"), true);
+            sub.children = new Gee.ArrayList<TrayMenu.Entry> ();
+            int id = TrayMenu.ID_DELETED_NOTES;
+            foreach (var d in deleted) {
+                var title = d.data.title.strip ();
+                if (title == "") {title = _("Untitled note");}
+                var label = "%s   %s".printf (title, when (d.deleted_at)).replace ("_", "__");
+                var entry = new TrayMenu.Entry.action (id++, label, true);
+                entry.deleted_id = d.data.id;
+                sub.children.add (entry);
+            }
+            entries.add (new TrayMenu.Entry.separator (TrayMenu.ID_SEP4));
+            entries.add (sub);
+        }
+
         entries.add (new TrayMenu.Entry.separator (TrayMenu.ID_SEP2));
 
         // Options: Nextcloud sync status and preferences
@@ -120,6 +137,19 @@ public class Jorts.TrayIcon : Object {
         entries.add (new TrayMenu.Entry.action (TrayMenu.ID_QUIT, _("Quit"), true));
 
         menu.set_entries (entries);
+    }
+
+    /**
+     * When a note was deleted: the time today, otherwise the date
+     */
+    private static string when (int64 time) {
+        if (time <= 0) {return "";}
+        var then = new DateTime.from_unix_local (time);
+        var now = new DateTime.now_local ();
+        if (then.get_year () == now.get_year () && then.get_day_of_year () == now.get_day_of_year ()) {
+            return then.format ("%H:%M");
+        }
+        return then.format ("%e %b").strip ();
     }
 
     private static string sync_status (NextcloudSync sync) {
@@ -138,10 +168,15 @@ public class Jorts.TrayIcon : Object {
             case TrayMenu.ID_SHOW_ALL: manager.show_all (); break;
             case TrayMenu.ID_HIDE_ALL: manager.hide_all (); break;
             case TrayMenu.ID_NEW: manager.new_note (); break;
+            case TrayMenu.ID_NEW_CLIPBOARD: manager.new_note_from_clipboard (); break;
             case TrayMenu.ID_QUIT: app.activate_action (Application.ACTION_QUIT, null); break;
             case TrayMenu.ID_SYNC_NOW: Application.sync.sync_now (); break;
             case TrayMenu.ID_PREFERENCES: app.activate_action (Application.ACTION_SHOW_PREFERENCES, null); break;
             default:
+                if (entry.deleted_id != null) {
+                    manager.restore_deleted (entry.deleted_id);
+                    break;
+                }
                 // The note may have been deleted since the menu was built
                 if (entry.note != null && manager.open_notes.contains (entry.note)) {
                     manager.show_note (entry.note);
@@ -208,7 +243,7 @@ public class Jorts.TrayItem : Object {
 
 
 /**
- * com.canonical.dbusmenu, a flat menu under root item 0
+ * com.canonical.dbusmenu: a menu under root item 0, with submenus
  */
 [DBus (name = "com.canonical.dbusmenu")]
 public class Jorts.TrayMenu : Object {
@@ -223,7 +258,11 @@ public class Jorts.TrayMenu : Object {
     public const int ID_SYNC_NOW = 8;
     public const int ID_PREFERENCES = 9;
     public const int ID_SEP3 = 10;
+    public const int ID_DELETED = 11;
+    public const int ID_SEP4 = 12;
+    public const int ID_NEW_CLIPBOARD = 13;
     public const int ID_NOTES = 100;
+    public const int ID_DELETED_NOTES = 200;
 
     public class Entry : Object {
         public int id;
@@ -233,6 +272,8 @@ public class Jorts.TrayMenu : Object {
         public bool is_note = false;
         public bool checked = false;
         public unowned StickyNoteWindow? note = null;
+        public string? deleted_id = null;              // a note in Recently deleted
+        public Gee.ArrayList<Entry>? children = null;  // a submenu
 
         public Entry.action (int id, string label, bool enabled) {
             this.id = id; this.label = label; this.enabled = enabled;
@@ -253,6 +294,9 @@ public class Jorts.TrayMenu : Object {
             } else {
                 b.add ("{sv}", "label", new Variant.string (label));
                 b.add ("{sv}", "enabled", new Variant.boolean (enabled));
+            }
+            if (children != null) {
+                b.add ("{sv}", "children-display", new Variant.string ("submenu"));
             }
             if (is_note) {
                 b.add ("{sv}", "toggle-type", new Variant.string ("checkmark"));
@@ -286,16 +330,28 @@ public class Jorts.TrayMenu : Object {
     private Variant root () {
         var b = new VariantBuilder (new VariantType ("a{sv}"));
         b.add ("{sv}", "children-display", new Variant.string ("submenu"));
+        return node (0, b.end (), child_nodes (entries));
+    }
+
+    private Variant[] child_nodes (Gee.ArrayList<Entry>? list) {
         Variant[] children = {};
-        foreach (var e in entries) {
-            children += new Variant.variant (node (e.id, e.props (), {}));
+        if (list == null) {return children;}
+        foreach (var e in list) {
+            children += new Variant.variant (node (e.id, e.props (), child_nodes (e.children)));
         }
-        return node (0, b.end (), children);
+        return children;
     }
 
     private Entry? find (int id) {
-        foreach (var e in entries) {
+        return find_in (entries, id);
+    }
+
+    private Entry? find_in (Gee.ArrayList<Entry>? list, int id) {
+        if (list == null) {return null;}
+        foreach (var e in list) {
             if (e.id == id) {return e;}
+            var inner = find_in (e.children, id);
+            if (inner != null) {return inner;}
         }
         return null;
     }
@@ -310,7 +366,7 @@ public class Jorts.TrayMenu : Object {
         }
         var e = find (parent_id);
         var props = e != null ? e.props () : new Variant.array (new VariantType ("{sv}"), {});
-        layout = node (parent_id, props, {});
+        layout = node (parent_id, props, e != null ? child_nodes (e.children) : new Variant[] {});
     }
 
     public void get_group_properties (int[] ids, string[] property_names,

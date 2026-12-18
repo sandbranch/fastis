@@ -10,6 +10,7 @@
     public Gtk.Button close_button;
 
     Gtk.Switch autostart_toggle;
+    Gtk.Button shortcut_button;   // sandbranch
     Jorts.Autostart autostart;
 
     public PreferencesView () {
@@ -79,6 +80,26 @@
             _("Format as you type"),
             _("\"* \" starts a list, \"[] \" a checkbox; Enter continues lists"),
             autoformat_toggle));
+
+        // sandbranch: spell checking
+        var spell_toggle = new Gtk.Switch ();
+        Application.settings.bind (KEY_SPELLCHECK, spell_toggle, "active", GLib.SettingsBindFlags.DEFAULT);
+        settingsbox.append (new Jorts.SettingsBox (
+            _("Check spelling"),
+            _("Right-click a word for suggestions and the language"),
+            spell_toggle));
+
+        // sandbranch: a desktop-wide key to show or hide all notes (GlobalShortcuts portal)
+        shortcut_button = new Gtk.Button ();
+        var shortcut_box = new Jorts.SettingsBox (
+            _("Show or hide all notes from anywhere"),
+            null,
+            shortcut_button);
+        shortcut_button.clicked.connect (() => Application.shortcut.choose.begin ());
+        Application.shortcut.notify["trigger"].connect (update_shortcut);
+        Application.shortcut.notify["available"].connect (update_shortcut);
+        update_shortcut ();
+        settingsbox.append (shortcut_box);
 
 
 
@@ -238,5 +259,15 @@
         });
 
         return box;
+    }
+
+    // sandbranch
+    private void update_shortcut () {
+        var sc = Application.shortcut;
+        shortcut_button.label = sc.trigger ?? _("Set shortcut…");
+        shortcut_button.sensitive = sc.available;
+        shortcut_button.tooltip_text = sc.available
+            ? _("Choose the key; your desktop asks for it")
+            : _("Your desktop does not offer this. Make a custom keyboard shortcut that runs: fastis --toggle");
     }
 }

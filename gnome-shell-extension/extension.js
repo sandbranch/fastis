@@ -6,6 +6,8 @@
 //    saves the position with the note in saved_state.json;
 //  - when a Jorts note window appears, ask Fästis where it belongs (GetPosition) and put
 //    it there.
+//  - keep a pinned note above other windows and on every workspace: asked for when the
+//    window appears (GetPinned), and changed when Fästis says so (signal PinnedChanged).
 // Fästis answers on its own D-Bus object <app path>/Positions; windows are named by their
 // GtkApplicationWindow object path.
 
@@ -24,10 +26,21 @@ export default class JortsPositions extends Extension {
             (_display, window) => this._watch(window));
         for (const actor of global.get_window_actors())
             this._watch(actor.meta_window, true);
+        this._pinnedId = Gio.DBus.session.signal_subscribe(null, IFACE, 'PinnedChanged',
+            null, null, Gio.DBusSignalFlags.NONE,
+            (_conn, sender, _path, _iface, _signal, params) => {
+                const [windowPath, pinned] = params.deepUnpack();
+                for (const window of this._tracked.keys()) {
+                    if (window.get_gtk_window_object_path() === windowPath &&
+                        window.get_gtk_unique_bus_name() === sender)
+                        this._pin(window, pinned);
+                }
+            });
     }
 
     disable() {
         global.display.disconnect(this._createdId);
+        Gio.DBus.session.signal_unsubscribe(this._pinnedId);
         for (const window of [...this._tracked.keys()])
             this._forget(window);
         this._tracked = null;
@@ -59,6 +72,12 @@ export default class JortsPositions extends Extension {
             this._saveNow(window);
             this._forget(window);
         }));
+
+        this._call(window, 'GetPinned', new GLib.Variant('(s)', [window.get_gtk_window_object_path()]),
+            '(b)', reply => {
+                if (reply && this._tracked?.has(window))
+                    this._pin(window, reply.deepUnpack()[0]);
+            });
 
         if (alreadyPlaced)
             return;
@@ -93,6 +112,16 @@ export default class JortsPositions extends Extension {
                     this._queueSave(window);
                 }
             });
+    }
+
+    _pin(window, pinned) {
+        if (pinned) {
+            window.make_above();
+            window.stick();
+        } else {
+            window.unmake_above();
+            window.unstick();
+        }
     }
 
     _forget(window) {

@@ -77,7 +77,9 @@ public class Jorts.Storage : Object {
      *                               note's content is, so syncing only moves these files)
      *   <datadir>/state.json        everything else per note: id, title, colour, zoom,
      *                               size, position, hidden, last used
-     *   <datadir>/notes/deleted/    deleted notes are moved here, never thrown away
+     *   <datadir>/notes/deleted/    deleted notes are moved here, never thrown away; with
+ *                               <id>.json beside the text: title, colour and so on, and
+ *                               when it was deleted (the tray's "Recently deleted")
      *
      * The old single saved_state.json (Jorts) is converted once and kept as
      * saved_state.json.jorts-backup.
@@ -205,6 +207,111 @@ public class Jorts.Storage : Object {
         return array;
     }
 
+    /* ---- sandbranch: recently deleted ---- */
+
+    private string deleted_path () {
+        return Path.build_filename (notes_path (), "deleted");
+    }
+
+    /**
+     * Keeps what a deleted note looked like, beside its text in notes/deleted/. The text
+     * itself is moved there by the next save.
+     */
+    public void trash (NoteData data) {
+        DirUtils.create_with_parents (deleted_path (), 0700);
+        var obj = data.to_json ();
+        obj.remove_member ("content");
+        obj.set_int_member ("deleted_at", GLib.get_real_time () / 1000000);
+        try {
+            var generator = new Json.Generator () {pretty = true};
+            var node = new Json.Node (Json.NodeType.OBJECT);
+            node.set_object (obj);
+            generator.set_root (node);
+            FileUtils.set_contents (Path.build_filename (deleted_path (), data.id + ".json"), generator.to_data (null));
+        } catch (Error e) {
+            warning ("Failed to keep deleted note %s: %s", data.id, e.message);
+        }
+    }
+
+    /**
+     * Deleted notes, newest first. Notes deleted before Fästis kept their details are
+     * named by their first line and dated by their file.
+     */
+    public Gee.List<DeletedNote> list_deleted (int max) {
+        var list = new Gee.ArrayList<DeletedNote> ();
+        try {
+            var dir = Dir.open (deleted_path ());
+            string? name;
+            while ((name = dir.read_name ()) != null) {
+                if (!name.has_suffix (".md")) {continue;}
+                var item = read_deleted (name.substring (0, name.length - 3));
+                // An empty note has nothing worth bringing back
+                if (item != null && item.data.content.strip () != "") {list.add (item);}
+            }
+        } catch (FileError e) {
+            return list;   // nothing deleted yet
+        }
+        list.sort ((a, b) => a.deleted_at == b.deleted_at ? 0 : (a.deleted_at > b.deleted_at ? -1 : 1));
+        if (max >= 0 && list.size > max) {
+            return list.slice (0, max);
+        }
+        return list;
+    }
+
+    private DeletedNote? read_deleted (string id) {
+        var md = Path.build_filename (deleted_path (), id + ".md");
+        var json = Path.build_filename (deleted_path (), id + ".json");
+        string content;
+        try {
+            FileUtils.get_contents (md, out content);
+        } catch (FileError e) {
+            return null;
+        }
+
+        var item = new DeletedNote ();
+        NoteData? data = null;
+        try {
+            var parser = new Json.Parser ();
+            parser.load_from_mapped_file (json);
+            var obj = parser.get_root ().get_object ();
+            data = new NoteData.from_json (obj);
+            item.deleted_at = obj.get_int_member_with_default ("deleted_at", 0);
+        } catch (Error e) {
+            data = new NoteData ();
+            data.title = first_line (content);
+            try {
+                var info = File.new_for_path (md).query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);
+                item.deleted_at = info.get_modification_date_time ().to_unix ();
+            } catch (Error e2) {}
+        }
+        data.id = id;
+        data.content = content;
+        item.data = data;
+        return item;
+    }
+
+    private static string first_line (string content) {
+        foreach (var l in content.split ("\n")) {
+            var t = l.strip ();
+            while (t.has_prefix ("#")) {t = t.substring (1).strip ();}
+            if (t != "") {
+                return t.char_count () > 40 ? t.substring (0, t.index_of_nth_char (40)) + "…" : t;
+            }
+        }
+        return _("Untitled note");
+    }
+
+    /**
+     * Takes a deleted note back out of notes/deleted/, to be opened again
+     */
+    public NoteData? take_deleted (string id) {
+        var item = read_deleted (id);
+        if (item == null) {return null;}
+        FileUtils.unlink (Path.build_filename (deleted_path (), id + ".md"));
+        FileUtils.unlink (Path.build_filename (deleted_path (), id + ".json"));
+        return item.data;
+    }
+
     private Json.Array convert_from_jorts () {
         var array = new Json.Array ();
         try {
@@ -255,4 +362,13 @@ public class Jorts.Storage : Object {
             }
         }
     }
+}
+
+
+/**
+ * sandbranch: a note in notes/deleted/, for the tray's "Recently deleted"
+ */
+public class Jorts.DeletedNote : Object {
+    public NoteData data;
+    public int64 deleted_at;
 }

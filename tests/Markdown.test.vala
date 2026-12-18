@@ -133,6 +133,32 @@ Jorts.Md.Span? first (Jorts.Md.Span[] spans, Jorts.Md.Style style) {
     return null;
 }
 
+void test_move () {
+    int lo, hi, start, end;
+    string[] t = {"- a", "- b", "  - b1", "- c"};
+    var r = Jorts.Md.move_lines (t, 3, 3, true, out lo, out hi, out start, out end);
+    assert (string.joinv ("|", r) == "- c|- b|  - b1");
+    assert (lo == 1 && hi == 3 && start == 1 && end == 1);
+    r = Jorts.Md.move_lines (t, 1, 1, false, out lo, out hi, out start, out end);
+    assert (string.joinv ("|", r) == "- c|- b|  - b1");
+    assert (lo == 1 && hi == 3 && start == 2 && end == 3);
+    r = Jorts.Md.move_lines (t, 0, 0, false, out lo, out hi, out start, out end);
+    assert (string.joinv ("|", r) == "- b|  - b1|- a");
+    assert (start == 2);
+    assert (Jorts.Md.move_lines (t, 0, 0, true, out lo, out hi, out start, out end) == null);
+    assert (Jorts.Md.move_lines (t, 3, 3, false, out lo, out hi, out start, out end) == null);
+    string[] p = {"one", "two", "three"};
+    r = Jorts.Md.move_lines (p, 0, 1, false, out lo, out hi, out start, out end);
+    assert (string.joinv ("|", r) == "three|one|two");
+    assert (start == 1 && end == 2);
+    string[] num = {"1. a", "2. b"};
+    r = Jorts.Md.move_lines (num, 0, 0, false, out lo, out hi, out start, out end);
+    assert (string.joinv ("|", r) == "1. b|1. a");   // renumbering then makes it 2.
+    string[] num5 = {"5. a", "6. b"};
+    r = Jorts.Md.move_lines (num5, 1, 1, true, out lo, out hi, out start, out end);
+    assert (string.joinv ("|", r) == "5. b|5. a");
+}
+
 void test_scan () {
     var spans = Jorts.Md.scan ("# Title\n- [x] done **now**\n`*not italic*` and *yes*\n```\n**code**\n```\n---");
     assert (count (spans, Jorts.Md.Style.H1) == 1);
@@ -172,5 +198,6 @@ public int main (string[] args) {
     Test.add_func ("/md/wrap", test_wrap);
     Test.add_func ("/md/link", test_link);
     Test.add_func ("/md/scan", test_scan);
+    Test.add_func ("/md/move", test_move);
     return Test.run ();
 }

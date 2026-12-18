@@ -10,7 +10,8 @@
  * The extension reports where each note window is moved to (SetPosition) and asks where
  * a note window belongs when it appears (GetPosition). Windows are named by their
  * GtkApplicationWindow object path, which the shell knows as gtk_window_object_path.
- * The position itself is stored with the note in saved_state.json.
+ * The position itself is stored with the note in state.json. The extension also keeps
+ * pinned notes on top and on every workspace (GetPinned, PinnedChanged).
  */
 [DBus (name = "io.github.sandbranch.Fastis.Positions")]
 public class Jorts.Positions : Object {
@@ -18,15 +19,41 @@ public class Jorts.Positions : Object {
     public const string PATH_SUFFIX = "/Positions";
 
     private StickyNoteWindow? find (string window_path) {
-        unowned var app = (Gtk.Application) GLib.Application.get_default ();
-        var base_path = app.get_dbus_object_path () + "/window/";
         foreach (unowned var note in Application.note_manager.open_notes) {
-            if (base_path + note.get_id ().to_string () == window_path) {
+            if (path_of (note) == window_path) {
                 return note;
             }
         }
         return null;
     }
+
+    /**
+     * A window's D-Bus object path, which the shell knows as gtk_window_object_path
+     */
+    public static string path_of (Gtk.ApplicationWindow window) {
+        unowned var app = (Gtk.Application) GLib.Application.get_default ();
+        return app.get_dbus_object_path () + "/window/" + window.get_id ().to_string ();
+    }
+
+    /**
+     * Whether the fastis-positions extension is running in GNOME Shell: positions and
+     * pinning need it
+     */
+    public static async bool extension_active () {
+        try {
+            var bus = yield Bus.get (BusType.SESSION);
+            var reply = yield bus.call ("org.gnome.Shell.Extensions", "/org/gnome/Shell/Extensions",
+                "org.gnome.Shell.Extensions", "GetExtensionInfo",
+                new Variant ("(s)", EXTENSION_UUID), new VariantType ("(a{sv})"),
+                DBusCallFlags.NONE, 1000, null);
+            var state = reply.get_child_value (0).lookup_value ("state", VariantType.DOUBLE);
+            return state != null && state.get_double () == 1.0;   // 1: active
+        } catch (Error e) {
+            return false;   // not GNOME Shell
+        }
+    }
+
+    public const string EXTENSION_UUID = "fastis-positions@sandbranch.github.io";
 
     /**
      * Where the note in this window was last seen. known is false for a new note or a
@@ -46,6 +73,20 @@ public class Jorts.Positions : Object {
         note.pos_y = y;
         Application.note_manager.save_all ();
     }
+
+    /**
+     * sandbranch: whether the note in this window is pinned: kept above other windows and
+     * on every workspace, which only the shell can do
+     */
+    public bool get_pinned (string window_path) throws DBusError, IOError {
+        var note = find (window_path);
+        return note != null && note.note_pinned;
+    }
+
+    /**
+     * A note was pinned or unpinned
+     */
+    public signal void pinned_changed (string window_path, bool pinned);
 
     /**
      * Lets the extension tell its own windows apart from other apps' cheaply

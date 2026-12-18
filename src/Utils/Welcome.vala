@@ -21,12 +21,12 @@ namespace Jorts.Welcome {
             Note () {
                 title = _("Welcome to Fästis"),
                 theme = Jorts.Themes.BANANA,
-                content = _("Sticky notes for your desktop. Just write; it is saved as you type.\n\n- ✕ or Ctrl+W puts a note away. It is *not* deleted.\n- The tray icon shows or hides all notes and lists the recent ones.\n- Delete for good: the bin button, or Ctrl+Shift+W.\n- Ctrl+N new note, Ctrl+L title, Ctrl+P preferences.\n\nYou can delete these notes.")
+                content = _("Sticky notes for your desktop. Just write; it is saved as you type.\n\n- ✕ or Ctrl+W puts a note away. It is *not* deleted.\n- The tray icon shows or hides all notes and lists the recent ones.\n- The menu (☰) can lock a note, pin it on top, copy it, or remind you.\n- Deleted notes wait in the tray under Recently deleted.\n- Ctrl+N new note, Ctrl+L title, Ctrl+P preferences.\n\nYou can delete these notes.")
             },
             Note () {
                 title = _("Writing"),
                 theme = Jorts.Themes.BLUEBERRY,
-                content = _("Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nThe arrow on the bottom bar opens more formatting.")
+                content = _("Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nCtrl+Shift+↑ and ↓ move lines. The arrow on the bottom bar opens more formatting.")
             },
             Note () {
                 title = _("Sync with Nextcloud"),
@@ -49,12 +49,22 @@ namespace Jorts.Welcome {
     }
 
     /**
+     * Welcome texts of earlier versions, still recognised as untouched
+     */
+    private const string[] EARLIER = {
+        "Sticky notes for your desktop. Just write; it is saved as you type.\n\n- ✕ or Ctrl+W puts a note away. It is *not* deleted.\n- The tray icon shows or hides all notes and lists the recent ones.\n- Delete for good: the bin button, or Ctrl+Shift+W.\n- Ctrl+N new note, Ctrl+L title, Ctrl+P preferences.\n\nYou can delete these notes.",
+        "Type `* ` for a list, `[] ` for a checkbox, `1. ` for numbers. Enter continues a list; Enter on an empty item ends it.\n\n- [x] Read this\n- [ ] Click a box to tick it\n\n**Ctrl+B** bold, *Ctrl+I* italic, Ctrl+K link, Ctrl+1 to 3 headings.\n\nThe arrow on the bottom bar opens more formatting."
+    };
+
+    /**
      * True for a welcome note nobody has changed
      */
     public bool is_untouched (string title, string content) {
         foreach (var n in notes ()) {
-            if (n.title == title && n.content == content) {
-                return true;
+            if (n.title != title) {continue;}
+            if (n.content == content) {return true;}
+            foreach (unowned string earlier in EARLIER) {
+                if (_(earlier) == content || earlier == content) {return true;}
             }
         }
         return false;

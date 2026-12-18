@@ -23,6 +23,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public Jorts.TextBuffer list_buffer;
 
     private Gtk.EventControllerKey keyboard;
+    private Spelling.TextBufferAdapter spelling;   // sandbranch
 
     public string text {
         owned get {return buffer.text.dup ();}
@@ -45,6 +46,8 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public const string ACTION_H3 = "md_h3";
     public const string ACTION_DATE = "md_date";
     public const string ACTION_CLEAR_DONE = "md_clear_done";
+    public const string ACTION_MOVE_UP = "md_move_up";
+    public const string ACTION_MOVE_DOWN = "md_move_down";
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_TOGGLE_LIST, toggle_list},
@@ -61,6 +64,8 @@ public class Jorts.TextView : Jorts.HyperTextView {
         { ACTION_H3, action_h3},
         { ACTION_DATE, action_date},
         { ACTION_CLEAR_DONE, action_clear_done},
+        { ACTION_MOVE_UP, action_move_up},
+        { ACTION_MOVE_DOWN, action_move_down},
     };
 
     /**
@@ -139,7 +144,11 @@ public class Jorts.TextView : Jorts.HyperTextView {
         app.set_accels_for_action (ACTION_PREFIX + ACTION_H3, {"<Control>3"});
         app.set_accels_for_action (ACTION_PREFIX + ACTION_DATE, ACCELS_DATE);
 
-        keyboard = new Gtk.EventControllerKey ();
+        // Capture phase: before GtkSourceView's own key handling, which would take Tab and
+        // the space that ends "* " for itself
+        keyboard = new Gtk.EventControllerKey () {
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
         keyboard.key_pressed.connect (on_key_pressed);
         add_controller (keyboard);
 
@@ -165,11 +174,18 @@ public class Jorts.TextView : Jorts.HyperTextView {
         var section = new GLib.Menu ();
         section.append_item (menuitem_pref);
         section.append_item (menuitem_quit);
-        extra.append_section (null, section);
-        extra_menu = extra;
 
         list_buffer = new Jorts.TextBuffer ();
         buffer = (Gtk.TextBuffer)list_buffer;
+
+        // sandbranch: spell checking (off unless turned on in Preferences). Suggestions and
+        // the language are in the right-click menu.
+        spelling = new Spelling.TextBufferAdapter (list_buffer, Spelling.Checker.get_default ());
+        insert_action_group ("spelling", spelling);
+        Application.settings.bind (KEY_SPELLCHECK, spelling, "enabled", SettingsBindFlags.GET);
+        extra.append_section (null, spelling.get_menu_model ());
+        extra.append_section (null, section);
+        extra_menu = extra;
 
         create_tags ();
         buffer.changed.connect (queue_restyle);
@@ -356,6 +372,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
      * Checkboxes: the "[ ]" text is invisible, a box is drawn over it
      */
     public override void snapshot_layer (Gtk.TextViewLayer layer, Gtk.Snapshot snapshot) {
+        base.snapshot_layer (layer, snapshot);
         if (layer != Gtk.TextViewLayer.ABOVE_TEXT || boxes.length == 0) {return;}
         var color = with_alpha (0.75);
         var fill = with_alpha (0.85);
@@ -399,7 +416,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
     }
 
     private void on_pressed (Gtk.GestureClick gesture, int n_press, double x, double y) {
-        if (boxes.length == 0) {return;}
+        if (boxes.length == 0 || !editable) {return;}
         int bx, by;
         window_to_buffer_coords (Gtk.TextWindowType.WIDGET, (int) x, (int) y, out bx, out by);
         Gtk.TextIter it;
@@ -443,6 +460,7 @@ public class Jorts.TextView : Jorts.HyperTextView {
     }
 
     private bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
+        if (!editable) {return false;}
         var ctrl = (state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK)) != 0;
         var shift = (state & Gdk.ModifierType.SHIFT_MASK) != 0;
 
@@ -458,6 +476,22 @@ public class Jorts.TextView : Jorts.HyperTextView {
                     case Gdk.Key.@9: toggle_task (); return true;
                     default: break;
                 }
+            }
+        }
+        // Ctrl+Shift+Up/Down moves lines; handled here because the text view itself uses
+        // the keys to select by paragraph
+        if ((state & Gdk.ModifierType.CONTROL_MASK) != 0 && shift) {
+            switch (keyval) {
+                case Gdk.Key.Up:
+                case Gdk.Key.KP_Up:
+                    action_move_up ();
+                    return true;
+                case Gdk.Key.Down:
+                case Gdk.Key.KP_Down:
+                    action_move_down ();
+                    return true;
+                default:
+                    break;
             }
         }
         if (ctrl || !auto ()) {return false;}
@@ -758,6 +792,64 @@ public class Jorts.TextView : Jorts.HyperTextView {
         buffer.insert (ref a, cleared, -1);
         buffer.end_user_action ();
         grab_focus ();
+    }
+
+    /**
+     * sandbranch: a locked note: no typing, no formatting, no ticking boxes
+     */
+    public void set_locked (bool locked) {
+        editable = !locked;
+        cursor_visible = !locked;
+        foreach (var name in actions.list_actions ()) {
+            ((SimpleAction) actions.lookup_action (name)).set_enabled (!locked);
+        }
+    }
+
+    private void action_move_up () {move_lines (true);}
+    private void action_move_down () {move_lines (false);}
+
+    /**
+     * Moves the cursor's line, or the selected lines, one block up or down. The
+     * selection moves with them, numbered lists are renumbered, one undo step.
+     */
+    private void move_lines (bool up) {
+        if (!editable) {return;}
+        int first, last;
+        selected_lines (out first, out last);
+        Gtk.TextIter a, b;
+        buffer.get_selection_bounds (out a, out b);
+        int a_line = a.get_line (), a_col = a.get_line_offset ();
+        int b_line = b.get_line (), b_col = b.get_line_offset ();
+
+        int lo, hi, start, end;
+        var moved = Md.move_lines (list_buffer.lines (), first, last, up,
+                                   out lo, out hi, out start, out end);
+        if (moved == null) {
+            error_bell ();
+            return;
+        }
+        var shift = start - first;
+
+        Gtk.TextIter from, to;
+        buffer.get_iter_at_line (out from, lo);
+        buffer.get_iter_at_line (out to, hi);
+        if (!to.ends_line ()) {to.forward_to_line_end ();}
+        buffer.begin_user_action ();
+        list_buffer.replace_range (from.get_offset (), to.get_offset (), string.joinv ("\n", moved));
+        // The moved lines and the ones they passed may both be in a numbered list
+        list_buffer.apply_edits (Md.renumber (list_buffer.lines (), start));
+        list_buffer.apply_edits (Md.renumber (list_buffer.lines (), up ? end + 1 : lo));
+        buffer.end_user_action ();
+
+        Gtk.TextIter s, e;
+        buffer.get_iter_at_line_offset (out s, a_line + shift, int.min (a_col, line_length (a_line + shift)));
+        buffer.get_iter_at_line_offset (out e, b_line + shift, int.min (b_col, line_length (b_line + shift)));
+        buffer.select_range (e, s);
+        scroll_mark_onscreen (buffer.get_insert ());
+    }
+
+    private int line_length (int line) {
+        return list_buffer.line_text (line).char_count ();
     }
 
     ~TextView () {

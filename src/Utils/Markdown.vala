@@ -321,6 +321,75 @@ namespace Jorts.Md {
     }
 
     /**
+     * Ctrl+Shift+Up/Down: moves lines first..last past the block above or below. A list
+     * item takes the lines indented under it along, and a neighbouring list item is
+     * jumped over whole, with its own sub-items. Returns the new text of lines lo..hi, or
+     * null when there is nowhere to go. block_start is the line the moved lines begin at
+     * afterwards; first itself never changes, last may grow to take sub-items along.
+     */
+    public string[]? move_lines (string[] lines, int first, int last, bool up,
+                                 out int lo, out int hi, out int block_start, out int block_end) {
+        lo = hi = block_start = block_end = 0;
+        var n = lines.length;
+        if (first < 0 || last >= n || first > last) {return null;}
+        var lead = lead_of (lines[first]);
+        if (parse (lines[first]).kind != Kind.NONE) {
+            while (last + 1 < n && is_under (lines[last + 1], lead)) {last++;}
+        }
+
+        int a, b;   // the neighbouring block
+        if (up) {
+            if (first == 0) {return null;}
+            b = first - 1;
+            a = b;
+            while (a > 0 && is_under (lines[a], lead)) {a--;}
+        } else {
+            if (last + 1 >= n) {return null;}
+            a = last + 1;
+            b = a;
+            if (parse (lines[a]).kind != Kind.NONE) {
+                var lead_a = lead_of (lines[a]);
+                while (b + 1 < n && is_under (lines[b + 1], lead_a)) {b++;}
+            }
+        }
+
+        string[] result = {};
+        if (up) {
+            for (var i = first; i <= last; i++) {result += lines[i];}
+            for (var i = a; i <= b; i++) {result += lines[i];}
+            lo = a;
+            hi = last;
+            block_start = a;
+        } else {
+            for (var i = a; i <= b; i++) {result += lines[i];}
+            for (var i = first; i <= last; i++) {result += lines[i];}
+            lo = first;
+            hi = b;
+            block_start = first + (b - a + 1);
+        }
+        block_end = block_start + (last - first);
+
+        // In a numbered list the item that ends up on top takes the list's first number,
+        // so renumbering afterwards counts from where the list started
+        var was = parse (lines[lo]);
+        var now = parse (result[0]);
+        if (was.kind == Kind.NUMBER && now.kind == Kind.NUMBER && was.indent == now.indent && was.number != now.number) {
+            result[0] = now.indent + was.number.to_string () + result[0].substring (now.indent.length + now.number.to_string ().length);
+        }
+        return result;
+    }
+
+    private int lead_of (string line) {
+        var n = 0;
+        while (n < line.length && (line[n] == ' ' || line[n] == '\t')) {n++;}
+        return n;
+    }
+
+    private bool is_under (string line, int lead) {
+        return line.strip () != "" && lead_of (line) > lead;
+    }
+
+    /**
      * Bold, italic, strikethrough and code (Ctrl+B, I, Shift+X, E) on a line.
      * start and end are the selection in the line; with no selection, the word at the
      * cursor is used, and outside a word an empty pair is inserted with the cursor inside.

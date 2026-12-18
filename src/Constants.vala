@@ -54,6 +54,7 @@ namespace Jorts {
     const string KEY_HIDEBAR            = "hide-bar";
     const string KEY_AUTOFORMAT         = "format-as-you-type";   // sandbranch
     const string KEY_FORMATBAR          = "formatting-bar";       // sandbranch
+    const string KEY_SPELLCHECK         = "spell-check";          // sandbranch
     const string KEY_AUTOSTART          = "autostart";
 
     // Used by random_emote () for the emote selection menu

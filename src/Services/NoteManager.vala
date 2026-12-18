@@ -15,7 +15,6 @@ public class Jorts.NoteManager : Object {
 
     private static uint debounce_timer_id;
     private static bool saving_lock = true;
-    private static NoteData? last_deleted = null;
     private static Jorts.RandomBag random_bag;
 
     public Gee.ArrayList<unowned StickyNoteWindow> open_notes;
@@ -63,6 +62,33 @@ public class Jorts.NoteManager : Object {
         }
 
         saving_lock = false;
+
+        // sandbranch: reminders, checked every half minute (survives suspend and clock
+        // changes); one missed while Fästis was not running comes up at start
+        Timeout.add_seconds (30, () => {check_reminders (); return Source.CONTINUE;});
+        Idle.add (() => {check_reminders (); return Source.REMOVE;});
+    }
+
+    /**
+     * sandbranch: brings up the notes whose reminder is due, with a notification
+     */
+    public void check_reminders () {
+        var now = GLib.get_real_time () / 1000000;
+        foreach (unowned var note in open_notes) {
+            if (note.note_remind_at <= 0 || note.note_remind_at > now) {continue;}
+            note.note_remind_at = 0;
+
+            var title = note.note_title.strip ();
+            var notification = new GLib.Notification (title != "" ? title : _("Untitled note"));
+            var body = note.note_content.strip ();
+            if (body.char_count () > 200) {body = body.substring (0, body.index_of_nth_char (200)) + "…";}
+            notification.set_body (body);
+            notification.set_default_action_and_target_value (Application.ACTION_PREFIX + Application.ACTION_SHOW_NOTE,
+                                                              new Variant.string (note.note_id));
+            application.send_notification ("reminder-" + note.note_id, notification);
+            show_note (note);
+            save_all ();
+        }
     }
 
     /**
@@ -137,6 +163,18 @@ public class Jorts.NoteManager : Object {
         immediately_save ();
     }
 
+    /**
+     * sandbranch: hide every note if any is showing, otherwise show them all (the tray
+     * icon's click and fastis --toggle)
+     */
+    public void toggle_all () {
+        if (visible_count () > 0) {
+            hide_all ();
+        } else {
+            show_all ();
+        }
+    }
+
     public uint visible_count () {
         uint n = 0;
         foreach (unowned var note in open_notes) {
@@ -181,10 +219,8 @@ public class Jorts.NoteManager : Object {
 
         //debug ("Removing a note…");
 
-        last_deleted = note.packaged ();
-
-        var action_restore = application.lookup_action (Application.ACTION_RESTORE_LAST);
-        ((SimpleAction)action_restore).set_enabled (true);
+        // sandbranch: kept in notes/deleted/, for Ctrl+R and the tray's Recently deleted
+        storage.trash (note.packaged ());
 
         open_notes.remove (note);
         application.remove_window ((Gtk.Window)note);
@@ -236,22 +272,64 @@ public class Jorts.NoteManager : Object {
         create_note ();
     }
 
+    /**
+     * sandbranch: a new note holding the text on the clipboard. On Wayland an app may only
+     * see the clipboard while it has focus, so it is read now and, if that gave nothing,
+     * again when the new note gets focus.
+     */
+    public void new_note_from_clipboard () {
+        var note = create_note ();
+        paste_clipboard_into.begin (note, (obj, res) => {
+            if (paste_clipboard_into.end (res)) {return;}
+            ulong handler = 0;
+            handler = note.notify["is-active"].connect (() => {
+                if (!note.is_active) {return;}
+                note.disconnect (handler);
+                paste_clipboard_into.begin (note);
+            });
+        });
+    }
+
+    private async bool paste_clipboard_into (StickyNoteWindow note) {
+        string? text = null;
+        try {
+            text = yield note.get_clipboard ().read_text_async (null);
+        } catch (Error e) {
+            debug ("Clipboard: %s", e.message);
+        }
+        if (text == null || text.strip () == "") {return false;}
+        if (!open_notes.contains (note) || note.note_content != "") {return true;}
+        note.note_content = text;
+        return true;
+    }
+
+    /**
+     * sandbranch: deleted notes, newest first, from notes/deleted/ (so this survives a
+     * restart)
+     */
+    public Gee.List<DeletedNote> recently_deleted (int max) {
+        return storage.list_deleted (max);
+    }
+
     public void restore_last_deleted () {
         debug ("Restoring last deleted");
-
-        if (last_deleted == null) {
-            return;
+        var newest = storage.list_deleted (1);
+        if (newest.size > 0) {
+            restore_deleted (newest[0].data.id);
         }
+    }
 
-        last_deleted.hidden = false;
-        // sandbranch: its Nextcloud copy was deleted with it, so upload it as a new note
-        last_deleted.nc_id = 0;
-        last_deleted.nc_etag = "";
-        create_note (last_deleted);
-
-        var action_restore = application.lookup_action (Application.ACTION_RESTORE_LAST);
-        ((SimpleAction)action_restore).set_enabled (false);
-
-        last_deleted = null;
+    public void restore_deleted (string id) {
+        var data = storage.take_deleted (id);
+        if (data == null) {return;}
+        data.hidden = false;
+        // Its Nextcloud copy was deleted with it, so it goes up as a new note
+        data.nc_id = 0;
+        data.nc_etag = "";
+        data.nc_base = "";
+        data.nc_title_base = "";
+        data.nc_readonly = false;
+        create_note (data);
+        immediately_save ();
     }
 }
