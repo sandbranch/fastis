@@ -36,9 +36,16 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
   Hover over a picture, or click it, for four corner handles: drag one to
   resize it. The width is kept in the line as `![|300](...)` (Obsidian's
   convention, ignored by other apps); a picture is never larger than its note.
-  Its link shows, small, only while the cursor is on its line.
+  Its link shows, small, only while the cursor is on its line. Clicking a
+  picture opens a small bar: left, centre or right (kept as `|center` or
+  `|right` after the width), original size, and remove (one step; Ctrl+Z
+  brings it back).
 - A character card (Ω in the fold-out bar): arrows, maths signs, Greek
-  letters, marks, quotes and currencies, recently used first. Kaomoji are a
+  letters, marks, quotes, currencies, superscript and subscript, recently
+  used first.
+- Superscript and subscript as Unicode characters (x², H₂O, Fe³⁺), which show
+  everywhere and sync as plain text: Ctrl+Shift+P or Ctrl+Shift+B turns the
+  character before the cursor; pressed again, it comes back. Kaomoji are a
   section of their own in the emoji picker.
 
 - In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the

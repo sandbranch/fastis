@@ -54,35 +54,81 @@ namespace Jorts.Attachments {
         return null;
     }
 
+    public enum Align {LEFT, CENTER, RIGHT}
+
     /**
-     * The width asked for in a picture line, as in Obsidian: ![description|300](link).
-     * 0 when none.
+     * A picture's size and place, kept in its description after "|", as Obsidian keeps
+     * the width: ![description|300](link), ![description|300|center](link). Other apps
+     * ignore the description while they show the picture.
      */
+    private void parse (string alt, out string description, out int width, out Align align) {
+        description = alt;
+        width = 0;
+        align = Align.LEFT;
+        var parts = alt.split ("|");
+        var keep = parts.length;
+        // Options are the trailing parts: a number, left, center or right
+        for (var i = parts.length - 1; i >= 1; i--) {
+            var p = parts[i].strip ().down ();
+            int64 n;
+            if (int64.try_parse (p, out n) && n > 0 && n <= 10000 && width == 0) {
+                width = (int) n;
+            } else if (p == "center" || p == "centre") {
+                align = Align.CENTER;
+            } else if (p == "right") {
+                align = Align.RIGHT;
+            } else if (p == "left") {
+                align = Align.LEFT;
+            } else {
+                break;
+            }
+            keep = i;
+        }
+        description = string.joinv ("|", parts[0:keep]);
+    }
+
+    /** The width set for a picture line, 0 when none */
     public int width_on_line (string line) {
         if (image_on_line (line) == null) {return 0;}
         MatchInfo m;
         re_line.match (line, 0, out m);
-        var alt = m.fetch (2);
-        var bar = alt.last_index_of ("|");
-        if (bar < 0) {return 0;}
-        var digits = alt.substring (bar + 1).strip ();
-        int64 width;
-        if (!int64.try_parse (digits, out width) || width <= 0 || width > 10000) {return 0;}
-        return (int) width;
+        string d;
+        int w;
+        Align a;
+        parse (m.fetch (2), out d, out w, out a);
+        return w;
+    }
+
+    public Align align_on_line (string line) {
+        if (image_on_line (line) == null) {return Align.LEFT;}
+        MatchInfo m;
+        re_line.match (line, 0, out m);
+        string d;
+        int w;
+        Align a;
+        parse (m.fetch (2), out d, out w, out a);
+        return a;
     }
 
     /**
-     * The picture line with its width set (0: the width taken out again)
+     * The picture line with its width and place set. Width 0 and left leave them out.
      */
-    public string with_width (string line, int width) {
+    public string with_options (string line, int width, Align align) {
         if (image_on_line (line) == null) {return line;}
         MatchInfo m;
         re_line.match (line, 0, out m);
-        var alt = m.fetch (2);
-        var bar = alt.last_index_of ("|");
-        if (bar >= 0 && width_on_line (line) > 0) {alt = alt.substring (0, bar);}
-        if (width > 0) {alt = "%s|%d".printf (alt, width);}
+        string alt;
+        int w;
+        Align a;
+        parse (m.fetch (2), out alt, out w, out a);
+        if (width > 0) {alt += "|%d".printf (width);}
+        if (align == Align.CENTER) {alt += "|center";}
+        if (align == Align.RIGHT) {alt += "|right";}
         return m.fetch (1) + alt + m.fetch (3);
+    }
+
+    public string with_width (string line, int width) {
+        return with_options (line, width, align_on_line (line));
     }
 
     /**

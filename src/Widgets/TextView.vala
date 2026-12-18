@@ -132,7 +132,11 @@ public class Jorts.TextView : Jorts.HyperTextView {
         float x;      // where it was last drawn, in buffer coordinates
         float y;
         bool alone;   // its link is hidden: the picture fills the line's own height too
+        int shift;    // moved right by this much: centred or right-aligned
     }
+    private Gtk.Popover? picture_bar = null;   // align, original size, remove
+    private int bar_line = -1;
+    private Gtk.ToggleButton[] align_buttons = {};
     // Resizing by the corners
     private int hover_picture = -1;
     private int drag_picture = -1;
@@ -262,6 +266,13 @@ public class Jorts.TextView : Jorts.HyperTextView {
         resize.drag_update.connect (on_drag_update);
         resize.drag_end.connect (on_drag_end);
         add_controller (resize);
+        // A click on a picture (not a corner) opens its bar
+        var picture_click = new Gtk.GestureClick () {
+            button = Gdk.BUTTON_PRIMARY,
+            propagation_phase = Gtk.PropagationPhase.CAPTURE
+        };
+        picture_click.released.connect (on_picture_click);
+        add_controller (picture_click);
         buffer.notify["cursor-position"].connect (() => {
             if (pictures.length == 0) {return;}
             Gtk.TextIter it;
@@ -276,6 +287,10 @@ public class Jorts.TextView : Jorts.HyperTextView {
     }
 
     public override void dispose () {
+        if (picture_bar != null) {
+            picture_bar.unparent ();
+            picture_bar = null;
+        }
         if (pictures_changed_id != 0) {
             Attachments.events ().disconnect (pictures_changed_id);
             pictures_changed_id = 0;
@@ -493,13 +508,18 @@ public class Jorts.TextView : Jorts.HyperTextView {
             var tag = buffer.create_tag (null, "pixels-above-lines", int.max (0, room));
             buffer.apply_tag (tag, a, b);
             picture_tags += tag;
-            found += Picture () {line = i, width = w, height = h, texture = texture, alone = alone};
+            var align = Attachments.align_on_line (lines[i]);
+            var shift = align == Attachments.Align.LEFT ? 0
+                        : align == Attachments.Align.CENTER ? (avail - w) / 2 : avail - w;
+            found += Picture () {line = i, width = w, height = h, texture = texture, alone = alone,
+                                 shift = int.max (0, shift)};
         }
         pictures = found;
     }
 
     public override void size_allocate (int width, int height, int baseline) {
         base.size_allocate (width, height, baseline);
+        if (picture_bar != null) {picture_bar.present ();}
         // Pictures fit the note's width: a narrower note makes them smaller
         if (width != last_width || height != last_height) {
             last_width = width;
@@ -602,13 +622,13 @@ public class Jorts.TextView : Jorts.HyperTextView {
             get_iter_location (it, out at);
             Graphene.Rect rect = {};
             var top = picture.alone ? y + height - picture.height - PICTURE_GAP : y + PICTURE_GAP;
-            rect.init (at.x, top, picture.width, picture.height);
+            rect.init (at.x + picture.shift, top, picture.width, picture.height);
             Gsk.RoundedRect rounded = {};
             rounded.init_from_rect (rect, 6);
             snapshot.push_rounded_clip (rounded);
             snapshot.append_texture (picture.texture, rect);
             snapshot.pop ();
-            pictures[n].x = at.x;     // into the array: a struct taken out is a copy
+            pictures[n].x = at.x + picture.shift;     // into the array: a struct taken out is a copy
             pictures[n].y = top;
 
             // Four corner handles while the pointer is on it, it is being resized, or the
@@ -671,6 +691,101 @@ public class Jorts.TextView : Jorts.HyperTextView {
         }
         set_cursor_from_name (corner == 1 || corner == 4 ? "nwse-resize"
                               : corner == 2 || corner == 3 ? "nesw-resize" : null);
+    }
+
+    /* ---- the picture bar: align, original size, remove ---- */
+
+    private void on_picture_click (Gtk.GestureClick gesture, int n_press, double x, double y) {
+        if (!editable || n_press != 1) {return;}
+        int corner = 0;
+        var n = picture_at (x, y, out corner);
+        if (n < 0 || corner != 0) {return;}
+        show_picture_bar (n);
+    }
+
+    private void show_picture_bar (int n) {
+        if (picture_bar == null) {build_picture_bar ();}
+        var p = pictures[n];
+        bar_line = p.line;
+        var align = Attachments.align_on_line (list_buffer.line_text (p.line));
+        for (var i = 0; i < align_buttons.length; i++) {
+            align_buttons[i].active = i == (int) align;
+        }
+        int wx, wy;
+        buffer_to_window_coords (Gtk.TextWindowType.WIDGET, (int) p.x, (int) p.y, out wx, out wy);
+        picture_bar.pointing_to = Gdk.Rectangle () {x = wx, y = wy, width = p.width, height = 1};
+        picture_bar.popup ();
+    }
+
+    private void build_picture_bar () {
+        var row = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
+        var aligns = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 0);
+        aligns.add_css_class ("linked");
+        string[] icons = {"format-justify-left-symbolic", "format-justify-center-symbolic", "format-justify-right-symbolic"};
+        string[] tips = {_("Left"), _("Centre"), _("Right")};
+        Gtk.ToggleButton? first = null;
+        for (var i = 0; i < 3; i++) {
+            var b = new Gtk.ToggleButton () {icon_name = icons[i], tooltip_text = tips[i]};
+            if (first == null) {first = b;} else {b.group = first;}
+            var align = (Attachments.Align) i;
+            b.toggled.connect (() => {if (b.active) {set_picture_options (-1, align);}});
+            aligns.append (b);
+            align_buttons += b;
+        }
+        row.append (aligns);
+        var original = new Gtk.Button.from_icon_name ("zoom-original-symbolic") {
+            tooltip_text = _("Original size")
+        };
+        original.clicked.connect (() => {set_picture_options (0, null);});
+        row.append (original);
+        var remove = new Gtk.Button.from_icon_name ("user-trash-symbolic") {
+            tooltip_text = _("Remove the picture (Ctrl+Z brings it back)")
+        };
+        remove.add_css_class ("destructive-action");
+        remove.clicked.connect (remove_picture);
+        row.append (remove);
+
+        picture_bar = new Gtk.Popover () {
+            child = row,
+            position = Gtk.PositionType.TOP,
+            has_arrow = true
+        };
+        picture_bar.set_parent (this);
+    }
+
+    /** width -1: keep it; align null: keep it */
+    private void set_picture_options (int width, Attachments.Align? align) {
+        if (bar_line < 0 || bar_line >= buffer.get_line_count ()) {return;}
+        var line = list_buffer.line_text (bar_line);
+        if (Attachments.image_on_line (line) == null) {return;}
+        var w = width >= 0 ? width : Attachments.width_on_line (line);
+        var a = align ?? Attachments.align_on_line (line);
+        var changed = Attachments.with_options (line, w, a);
+        if (changed == line) {return;}
+        buffer.begin_user_action ();
+        list_buffer.replace_line (bar_line, changed);
+        buffer.end_user_action ();
+        queue_restyle ();
+        if (width == 0) {picture_bar.popdown ();}
+    }
+
+    /** The picture's whole line goes, as one undo step */
+    private void remove_picture () {
+        picture_bar.popdown ();
+        if (bar_line < 0 || bar_line >= buffer.get_line_count ()) {return;}
+        Gtk.TextIter a, b;
+        buffer.get_iter_at_line (out a, bar_line);
+        b = a;
+        if (!b.forward_line ()) {
+            // The last line: take the line break before it instead
+            b.forward_to_line_end ();
+            if (bar_line > 0) {a.backward_char ();}
+        }
+        buffer.begin_user_action ();
+        buffer.delete (ref a, ref b);
+        buffer.end_user_action ();
+        bar_line = -1;
+        grab_focus ();
     }
 
     private void on_drag_begin (Gtk.GestureDrag gesture, double x, double y) {
