@@ -283,7 +283,14 @@ public class Jorts.NextcloudSync : Object {
                 continue;
             }
 
-            if (r != null && note.nc_readonly != r.readonly) {note.nc_readonly = r.readonly;}
+            // Notes 6.1 lists a note shared read-only as writable; only its own page is
+            // right. So the list may only lock a note, and a locked one is asked directly.
+            if (r != null && r.readonly) {
+                note.nc_readonly = true;
+            } else if (r != null && note.nc_readonly) {
+                var single = yield fetch (note.nc_id);
+                if (single != null) {note.nc_readonly = single.readonly;}
+            }
             bool remote_changed = r != null && r.etag != note.nc_etag;
 
             if (remote_changed && !local_changed) {
@@ -315,7 +322,8 @@ public class Jorts.NextcloudSync : Object {
                 data.nc_etag = r.etag;
                 data.nc_base = r.content;
                 data.nc_title_base = r.title;
-                data.nc_readonly = r.readonly;
+                var single = yield fetch (r.id);
+                data.nc_readonly = single != null ? single.readonly : r.readonly;
                 manager.create_note (data);
             }
             var etag = list.response_headers.get_one ("ETag");
@@ -344,7 +352,7 @@ public class Jorts.NextcloudSync : Object {
         list_etag = "";
     }
 
-    private async void update_remote (StickyNoteWindow note, string title, string content) throws Error {
+    private async void update_remote (StickyNoteWindow note, string title, string content, bool retried = false) throws Error {
         var body = new Json.Object ();
         body.set_string_member ("title", title);
         body.set_string_member ("content", content);
@@ -353,8 +361,30 @@ public class Jorts.NextcloudSync : Object {
         var bytes = yield send (msg);
 
         if (msg.status_code == 412) {
-            // Changed on the server meanwhile: the answer is the server's version
-            yield keep_both (note, new Remote.from_json (parse_object (bytes)), title, content);
+            // Changed on the server meanwhile: the answer is the server's version. If its
+            // text is still what we last synced, only the etag differed (a shared note's
+            // etag in the list is not the one the server checks): try again with this one.
+            var r = new Remote.from_json (parse_object (bytes));
+            if (!retried && r.content == note.nc_base && r.title == note.nc_title_base) {
+                note.nc_etag = r.etag;
+                yield update_remote (note, title, content, true);
+                return;
+            }
+            yield keep_both (note, r, title, content);
+            return;
+        }
+        if (msg.status_code == 403) {
+            // Shared with us read-only: what was typed here becomes a note of our own, and
+            // this one shows the server's version again, locked
+            var copy = new NoteData ();
+            //TRANSLATORS: a note made from changes to a note shared with you read-only
+            copy.title = _("%s (my copy)").printf (title);
+            copy.content = content;
+            copy.theme = note.note_theme;
+            Application.note_manager.create_note (copy);
+            note.nc_readonly = true;
+            var server = yield fetch (note.nc_id);
+            if (server != null) {apply_remote (note, server);}
             return;
         }
         if (msg.status_code == 404) {
@@ -382,6 +412,16 @@ public class Jorts.NextcloudSync : Object {
 
         note.nc_etag = r.etag;
         yield update_remote (note, title, content);
+    }
+
+    /**
+     * One note, as the server has it, or null if it cannot be read
+     */
+    private async Remote? fetch (int64 id) throws Error {
+        var msg = request ("GET", notes_url ("/%lld".printf (id)), null);
+        var bytes = yield send (msg);
+        if (msg.status_code != 200) {return null;}
+        return new Remote.from_json (parse_object (bytes));
     }
 
     private void apply_remote (StickyNoteWindow note, Remote r) {

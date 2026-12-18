@@ -76,7 +76,12 @@ Each of these is a few hours at most and fits "simple and distraction free".
 2. Lock: Ctrl+J or the padlock in the note's menu (it hangs open while the note can
    be edited and closes when locked); a closed padlock on the note's title bar
    unlocks it. Text, title, formatting, ticking boxes and deleting are off while
-   locked. Nextcloud's `readonly` flag locks a note for good.
+   locked. A note shared with you read-only on Nextcloud is locked for good.
+   Found while testing that: Notes 6.1 lists such a note as writable (only the
+   note's own page says read-only), and gives a shared note a different etag in
+   the list than the one it checks on saving. Fästis now asks new and locked
+   notes one by one, retries a save whose only "conflict" was the etag, and on
+   a refused save keeps what was typed as a "(my copy)" note.
 3. `fastis --toggle` (and a `fastis` command beside `io.github.sandbranch.Fastis`).
 4. Recently deleted in the tray (8 newest; deleted notes keep their details in
    `notes/deleted/<id>.json`); Ctrl+R restores the newest, also after a restart.
@@ -95,7 +100,9 @@ Each of these is a few hours at most and fits "simple and distraction free".
 11. Spell checking with libspelling (the text view is a GtkSourceView now); off by
     default, in Preferences.
 
-Tested: `fastis-debs/test-format` (37 cases, typing on a virtual screen) and
+Tested: `fastis-debs/test-format` (37 cases, typing on a virtual screen),
+`fastis-debs/test-sync` (21 checks against a throwaway Nextcloud, now with notes
+shared read-only and with edit rights by a second user) and
 `fastis-debs/test-shell` (inside a headless GNOME Shell 50: positions and
 pinning). The GlobalShortcuts portal could not be tested end to end there (its
 GNOME backend needs a full session).
