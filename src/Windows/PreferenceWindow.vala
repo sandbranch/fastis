@@ -33,7 +33,7 @@ public class Jorts.PreferenceWindow : Gtk.Window {
 
         titlebar = new Gtk.HeaderBar () {
             title_widget = title_label,
-            show_title_buttons = false
+            show_title_buttons = true   // sandbranch: an X to close, like other GNOME windows
         };
         titlebar.add_css_class ("flat");
 

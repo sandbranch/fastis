@@ -156,22 +156,12 @@
             vexpand = false
         };
 
-        var close = new Gtk.Button () {
-            action_name = "window.close",
-            width_request = 96,
-            label = _("Close"),
-            tooltip_markup = Jorts.markup_accel_tooltip (
-                {"<Alt>F4"},
-                _("Close preferences")
-            )
-        };
-
+        // sandbranch: no Close button here, the title bar has an X
         var right_box = new Jorts.Box (HORIZONTAL, HALF) {
             halign = Gtk.Align.END,
             hexpand = true
         };
         right_box.append (restore_button);
-        right_box.append (close);
 
         actionbar.append (right_box);
 
