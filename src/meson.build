@@ -51,6 +51,7 @@ sources = files (
     'Services' / 'GlobalShortcut.vala',
     'Utils' / 'Welcome.vala',
     'Utils' / 'Markdown.vala',
+    'Utils' / 'Scripts.vala',
     'Widgets' / 'FormatBar.vala',
 
     'Widgets' / 'EditableLabel.vala',
@@ -67,6 +68,7 @@ sources = files (
     'Widgets' / 'PopoverWidgets' / 'NoteActionsBox.vala',
     'Widgets' / 'PopoverWidgets' / 'ReminderBox.vala',
     'Widgets' / 'PopoverWidgets' / 'CharacterPopover.vala',
+    'Widgets' / 'PopoverWidgets' / 'Kaomoji.vala',
     'Widgets' / 'PreferencesWidgets' / 'SettingsBox.vala',
     'Widgets' / 'Popover.vala',
 

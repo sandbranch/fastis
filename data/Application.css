@@ -305,3 +305,11 @@ button.charbutton label {
     min-width: 30px;
     font-size: 15px;
 }
+
+/* sandbranch: kaomoji in the emoji picker */
+button.kaomoji {
+    padding: 4px 2px;
+}
+button.kaomoji label {
+    font-size: 13px;
+}

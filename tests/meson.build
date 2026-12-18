@@ -52,6 +52,9 @@ unit_tests = {
     'Markdown': files (
         meson.project_source_root() + '/src/Utils/Markdown.vala',
     ),
+    'Scripts': files (
+        meson.project_source_root() + '/src/Utils/Scripts.vala',
+    ),
 }
 
 test_deps = [

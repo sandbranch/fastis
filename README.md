@@ -38,7 +38,8 @@ Colourful sticky notes for the desktop, for David's own use. Based on Jorts
   convention, ignored by other apps); a picture is never larger than its note.
   Its link shows, small, only while the cursor is on its line.
 - A character card (Ω in the fold-out bar): arrows, maths signs, Greek
-  letters, marks, quotes, currencies and kaomoji, recently used first.
+  letters, marks, quotes and currencies, recently used first. Kaomoji are a
+  section of their own in the emoji picker.
 
 - In each note's menu: lock it against changes (Ctrl+J; a padlock shows on the
   note), pin it on top and on every workspace (needs the GNOME Shell

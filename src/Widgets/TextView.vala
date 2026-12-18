@@ -49,7 +49,9 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public const string ACTION_MOVE_UP = "md_move_up";
     public const string ACTION_MOVE_DOWN = "md_move_down";
     public const string ACTION_IMAGE = "md_image";
-    public const string ACTION_INSERT = "insert_text";   // sandbranch: text at the cursor
+    public const string ACTION_INSERT = "insert_text";
+    public const string ACTION_SUPERSCRIPT = "md_superscript";
+    public const string ACTION_SUBSCRIPT = "md_subscript";   // sandbranch: text at the cursor
 
     private const GLib.ActionEntry[] ACTION_ENTRIES = {
         { ACTION_TOGGLE_LIST, toggle_list},
@@ -70,6 +72,8 @@ public class Jorts.TextView : Jorts.HyperTextView {
         { ACTION_MOVE_DOWN, action_move_down},
         { ACTION_IMAGE, action_image},
         { ACTION_INSERT, action_insert, "s"},
+        { ACTION_SUPERSCRIPT, action_superscript},
+        { ACTION_SUBSCRIPT, action_subscript},
     };
 
     /**
@@ -86,6 +90,8 @@ public class Jorts.TextView : Jorts.HyperTextView {
     public static string[] ACCELS_NUMBERS = {"<Control><Shift>7"};
     public static string[] ACCELS_TASK = {"<Control><Shift>9"};
     public static string[] ACCELS_DATE = {"<Control><Shift>d"};
+    public static string[] ACCELS_SUPERSCRIPT = {"<Control><Shift>p"};   // as in LibreOffice
+    public static string[] ACCELS_SUBSCRIPT = {"<Control><Shift>b"};
 
     // Styling
     private Gtk.TextTag tag_mark;
@@ -174,6 +180,8 @@ public class Jorts.TextView : Jorts.HyperTextView {
         app.set_accels_for_action (ACTION_PREFIX + ACTION_H2, {"<Control>2"});
         app.set_accels_for_action (ACTION_PREFIX + ACTION_H3, {"<Control>3"});
         app.set_accels_for_action (ACTION_PREFIX + ACTION_DATE, ACCELS_DATE);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_SUPERSCRIPT, ACCELS_SUPERSCRIPT);
+        app.set_accels_for_action (ACTION_PREFIX + ACTION_SUBSCRIPT, ACCELS_SUBSCRIPT);
 
         // Capture phase: before GtkSourceView's own key handling, which would take Tab and
         // the space that ends "* " for itself
@@ -1217,6 +1225,35 @@ public class Jorts.TextView : Jorts.HyperTextView {
         buffer.insert_at_cursor (param.get_string (), -1);
         buffer.end_user_action ();
         scroll_mark_onscreen (buffer.get_insert ());
+    }
+
+    private void action_superscript () {raise_or_lower (true);}
+    private void action_subscript () {raise_or_lower (false);}
+
+    /**
+     * The character just before the cursor goes up (or down); pressed again, it comes
+     * back. x2 then Ctrl+Shift+P gives x². A character Unicode has no form for: a bell.
+     */
+    private void raise_or_lower (bool up) {
+        if (!editable) {return;}
+        Gtk.TextIter end;
+        buffer.get_iter_at_mark (out end, buffer.get_insert ());
+        var start = end;
+        if (!start.backward_char ()) {
+            error_bell ();
+            return;
+        }
+        var c = start.get_char ();
+        var swapped = Scripts.plain (c, up);
+        if (swapped == 0) {swapped = Scripts.convert (c, up);}
+        if (swapped == 0) {
+            error_bell ();
+            return;
+        }
+        buffer.begin_user_action ();
+        buffer.delete (ref start, ref end);
+        buffer.insert (ref start, swapped.to_string (), -1);
+        buffer.end_user_action ();
     }
 
     private void action_date () {

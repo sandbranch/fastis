@@ -38,7 +38,7 @@ public class Jorts.FormatBar : Adw.Bin {
             height_request = ICON_SIZE,
             has_frame = false,
             focus_on_click = false,
-            tooltip_text = _("Characters: arrows, maths, Greek, marks, quotes, currencies, kaomoji")
+            tooltip_text = _("Characters: arrows, maths, Greek, marks, quotes, currencies, superscript and subscript")
         };
         chars.add_css_class (STYLE_THEMEDBUTTON);
         chars.add_css_class ("charbutton");

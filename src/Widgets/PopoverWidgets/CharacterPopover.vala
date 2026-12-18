@@ -5,7 +5,7 @@
 
 /**
  * sandbranch: characters that are hard to type: arrows, maths signs, Greek letters,
- * marks, typographic quotes, currencies and a few kaomoji. A click puts one at the
+ * marks, typographic quotes and currencies (kaomoji are in the emoji picker). A click puts one at the
  * cursor; the popover stays open, so several can go in a row. The recently used ones
  * come first.
  */
@@ -31,7 +31,8 @@ public class Jorts.CharacterPopover : Gtk.Popover {
             {"✓", _("Marks and symbols"), "✓ ✔ ✗ ✘ ☐ ☑ ☒ • ◦ ‣ ★ ☆ ♥ ♡ ♦ ♣ ♠ ● ○ ■ □ ▲ △ ▼ ▽ ◆ ◇ ☜ ☞ ✎ ✂ ☎ ⌛ ⚠ ☀ ☁ ☂ ❄ ♪ ♫ ⚡ ⌘ ⌥ ⇧ ⏎ ⌫", false},
             {"“", _("Quotes and typography"), "“ ” ‘ ’ „ ‚ « » ‹ › … ¶ § † ‡ © ® ™ № ¿ ¡ ¦ ‖", false},
             {"€", _("Currencies"), "€ £ $ ¥ ¢ ₹ ₽ ₩ ₺ ₪ ₫ ₴ ₿ ¤", false},
-            {"ツ", _("Kaomoji"), "¯\\_(ツ)_/¯ ☜(⌒▽⌒)☞ (｡◕‿◕｡) ʕ•ᴥ•ʔ (•‿•) ಠ_ಠ (╯°□°)╯︵┻━┻ ┬─┬ノ(º_ºノ) (ノ◕ヮ◕)ノ*:･ﾟ✧ (^_^) (^o^)/ (>_<) (T_T) (¬‿¬) (⊙_⊙) ♪(´▽｀) (っ˘ω˘ς) ✌(◕‿-)✌", true},
+            {"x²", _("Superscript (or Ctrl+Shift+P after a character)"), Scripts.all (true), false},
+            {"x₂", _("Subscript (or Ctrl+Shift+B after a character)"), Scripts.all (false), false},
         };
 
         var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 6) {

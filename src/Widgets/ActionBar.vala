@@ -85,6 +85,7 @@
             (b, from, ref to) => {to = from.get_boolean () ? "fastis-chevron-up-symbolic" : "fastis-chevron-down-symbolic"; return true;});
 
         emojichooser_popover = new Gtk.EmojiChooser ();
+        Kaomoji.extend (emojichooser_popover);   // sandbranch
         emoji_button = new Gtk.MenuButton () {
             popover = emojichooser_popover,
             icon_name = Jorts.Utils.random_emote (),
