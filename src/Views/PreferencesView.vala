@@ -141,7 +141,7 @@
             //autostart.fail.connect (toast.)
 
             var autostart_box = new Jorts.SettingsBox (
-                _("Show notes on log in"),
+                _("Start on log in"),
                 null,
                 autostart_toggle);
 
